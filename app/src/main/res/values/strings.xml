@@ -418,7 +418,7 @@
     <string name="tool_whistle_title">Whistle</string>
     <string name="action_inventory_clear_confirm">Clear all packed amounts?</string>
     <string name="inventory_empty_text">No items</string>
-    <string name="email" translatable="false">trailsense@protonmail.com</string>
+    <string name="email" translatable="false">you4am80jack@gmail.com</string>
     <string name="distance_from">From</string>
     <!--Used to convert from one unit to another and in map scales, ex. 1 cm to 1 km. Not a travel destination.-->
     <string name="distance_to">To</string>
