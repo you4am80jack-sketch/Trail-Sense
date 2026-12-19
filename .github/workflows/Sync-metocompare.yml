@@ -1,0 +1,71 @@
+name: Sync MeteoCompare
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Compose_teast
+
+      - name: Copy MeteoCompare code and strings
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/Pat0chat/meteocompare.git /tmp/meteo
+          SRC=/tmp/meteo/app/src/main/java/com/meteocompare/app
+          ls "$SRC"
+          DST=app/src/main/java/com/kylecorry/trail_sense/tools/meteocompare
+          mkdir -p "$DST"
+          rm -rf "$DST/core" "$DST/data" "$DST/domain" "$DST/ui"
+          for d in core data domain ui; do
+            if [ -d "$SRC/$d" ]; then cp -r "$SRC/$d" "$DST/"; else echo "MISSING: $d"; fi
+          done
+          find "$DST" -name "*.kt" -exec sed -i \
+            -e 's/com\.meteocompare\.app/com.kylecorry.trail_sense.tools.meteocompare/g' \
+            -e 's/com\.meteocompare/com.kylecorry.trail_sense.tools.meteocompare/g' \
+            -e 's/com\.kylecorry\.trail_sense\.tools\.meteocompare\.R\./com.kylecorry.trail_sense.R./g' \
+            -e 's/com\.kylecorry\.trail_sense\.tools\.meteocompare\.BuildConfig/com.kylecorry.trail_sense.BuildConfig/g' \
+            -e 's/import com\.kylecorry\.trail_sense\.tools\.meteocompare\.R$/import com.kylecorry.trail_sense.R/' \
+            {} +
+          python3 - <<'PY'
+          import os, re, glob
+          names = []
+          for src, out in [("strings.xml", "meteocompare_strings.xml"),
+                           ("plurals.xml", "meteocompare_plurals.xml"),
+                           ("arrays.xml", "meteocompare_arrays.xml")]:
+              p = f"/tmp/meteo/app/src/main/res/values/{src}"
+              if not os.path.exists(p):
+                  print("No", src); continue
+              text = open(p, encoding="utf-8").read()
+              found = re.findall(r'name="([A-Za-z0-9_]+)"', text)
+              names += found
+              text = re.sub(r'name="([A-Za-z0-9_]+)"', r'name="meteo_\1"', text)
+              text = re.sub(r'@(string|plurals|array)/([A-Za-z0-9_]+)', r'@\1/meteo_\2', text)
+              open(f"app/src/main/res/values/{out}", "w", encoding="utf-8").write(text)
+              print(out, len(found), "names")
+          for kt in glob.glob("app/src/main/java/com/kylecorry/trail_sense/tools/meteocompare/**/*.kt", recursive=True):
+              t = open(kt, encoding="utf-8").read()
+              for n in sorted(set(names), key=len, reverse=True):
+                  t = re.sub(r'R\.(string|plurals|array)\.' + n + r'\b', r'R.\1.meteo_' + n, t)
+              open(kt, "w", encoding="utf-8").write(t)
+          PY
+          echo "--- Files copied ---"
+          find "$DST" -name "*.kt" | sort
+          echo "--- Old package name left? ---"
+          grep -rn "com.meteocompare" "$DST" || echo "None. Clean."
+          echo "--- BuildConfig used where? ---"
+          grep -rn "BuildConfig" "$DST" || echo "Not used."
+          echo "--- Hilt annotations? ---"
+          grep -rn "HiltViewModel\|javax.inject" "$DST" | head -20 || echo "None."
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add app/src/main/java/com/kylecorry/trail_sense/tools/meteocompare app/src/main/res/values/
