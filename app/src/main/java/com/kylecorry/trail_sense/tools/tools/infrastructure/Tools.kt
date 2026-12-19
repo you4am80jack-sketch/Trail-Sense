@@ -289,7 +289,8 @@ object Tools {
     const val BALLISTICS = 44L
     const val DECLINATION = 46L
     const val MAP = 47L
-    const val MAGNIFIER = 48L
+    const val MAGNIFIER = 48L  
+    const val METEOCOMPARE = 49L
 
     const val QUICK_ACTION_NONE = -1
     const val QUICK_ACTION_FLASHLIGHT = 1
