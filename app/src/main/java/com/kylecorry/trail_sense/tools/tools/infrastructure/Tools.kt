@@ -38,6 +38,7 @@ import com.kylecorry.trail_sense.tools.level.BubbleLevelToolRegistration
 import com.kylecorry.trail_sense.tools.light.LightMeterToolRegistration
 import com.kylecorry.trail_sense.tools.lightning.LightningStrikeDistanceToolRegistration
 import com.kylecorry.trail_sense.tools.magnifier.MagnifierToolRegistration
+import com.kylecorry.trail_sense.tools.meteocompare.MeteoCompareToolRegistration
 import com.kylecorry.trail_sense.tools.map.MapToolRegistration
 import com.kylecorry.trail_sense.tools.metaldetector.MetalDetectorToolRegistration
 import com.kylecorry.trail_sense.tools.mirror.MirrorCameraToolRegistration
@@ -113,7 +114,8 @@ object Tools {
         BallisticsToolRegistration,
         DeclinationToolRegistration,
         MapToolRegistration,
-        MagnifierToolRegistration
+        MagnifierToolRegistration,
+        MeteoCompareToolRegistration
     )
     private val bus = EventBus<Bundle>()
 
