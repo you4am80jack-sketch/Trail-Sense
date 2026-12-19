@@ -3,8 +3,8 @@ plugins {
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.kotlin.parcelize) apply false
     alias(libs.plugins.ksp) apply false
-}
     alias(libs.plugins.kotlin.compose) apply false
+}
 
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
