@@ -841,6 +841,10 @@
         android:name="com.kylecorry.trail_sense.tools.magnifier.ui.ToolMagnifierFragment"
         android:label="ToolMagnifierFragment" />
     <fragment
+        android:id="@+id/meteocompareFragment"
+        android:name="com.kylecorry.trail_sense.tools.meteocompare.ui.ToolMeteoCompareFragment"
+        android:label="ToolMeteoCompareFragment" />
+    <fragment
         android:id="@+id/turnBackFragment"
         android:name="com.kylecorry.trail_sense.tools.turn_back.ui.TurnBackFragment"
         android:label="TurnBackFragment" />
