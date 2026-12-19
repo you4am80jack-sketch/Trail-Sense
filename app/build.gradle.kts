@@ -13,7 +13,7 @@ android {
 
     defaultConfig {
         vectorDrawables.useSupportLibrary = true
-        applicationId = "com.kylecorry.trail_sense"
+        applicationId = "com.awan.trail_sense_weather"
         minSdk = 24
         targetSdk = 37
         versionCode = 151
