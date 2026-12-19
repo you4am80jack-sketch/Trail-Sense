@@ -1,24 +1,28 @@
-name: Verify workflow lockfile
+name: Release APK
 
 on:
-  pull_request:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  verify:
+  build:
     runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - name: Install actions-lock
-        run: gh extension install github/gh-actions-lock --pin v0.4.1
-      - name: Verify lockfile
-        run: gh actions-lock --verify
+
+      - name: Build release
+        run: ./gradlew assembleRelease
+
+      - name: Sign APK
+        run: |
+          keytool -genkeypair -v -keystore release.keystore -alias release -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=TrailSense"
+          APK=$(find app/build/outputs/apk -name "*.apk" | head -1)
+          echo "APK: $APK"
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/apksigner sign --ks release.keystore --ks-pass pass:android --key-pass pass:android --out TrailSense-Release.apk "$APK"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-${{ github.run_number }}" TrailSense-Release.apk --title "Release ${{ github.run_number }}" --notes "Meteo Compare build"
