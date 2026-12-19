@@ -5,6 +5,7 @@ plugins {
     id("com.google.devtools.ksp")
     id("dev.detekt")
     id("kotlin-parcelize")
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -54,6 +55,7 @@ android {
         // Support for view binding
         viewBinding = true
         buildConfig = true
+        compose = true
     }
     buildTypes {
         // ------- RELEASES -------
@@ -133,7 +135,6 @@ android {
         }
     }
 
-
     lint {
         abortOnError = false
     }
@@ -160,6 +161,15 @@ dependencies {
     // Kotlin
     implementation(libs.kotlinx.coroutines.android)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+
+    // Compose
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.graphics)
+    implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.compose.material3)
+    implementation(libs.activity.compose)
+    debugImplementation(libs.compose.ui.tooling)
 
     // AndroidX
     implementation(libs.constraintlayout)
