@@ -3,6 +3,7 @@ import java.time.LocalDate
 plugins {
     id("com.android.application")
     id("com.google.devtools.ksp")
+    id("com.google.dagger.hilt.android") version "2.56.2"
     id("dev.detekt")
     id("kotlin-parcelize")
     alias(libs.plugins.kotlin.compose)
@@ -161,6 +162,7 @@ dependencies {
     // Kotlin
     implementation(libs.kotlinx.coroutines.android)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation("androidx.datastore:datastore-preferences:1.1.7")
 
     // Compose
         // Compose
