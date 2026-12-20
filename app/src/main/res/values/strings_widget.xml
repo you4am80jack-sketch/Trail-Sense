@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_color_picker_hint">Widget color</string>
+    <string name="widget_color_wheel_title">Pick a color</string>
+    <string name="widget_color_wheel_hint">Drag to choose a color</string>
+    <string name="widget_color_brightness">Brightness</string>
+    <string name="widget_color_hex_label">Hex</string>
+    <string name="widget_color_hex_hint">#RRGGBB</string>
+    <string name="widget_color_hex_invalid">Invalid color</string>
+    <string name="widget_color_apply">Apply</string>
+    <string name="widget_color_auto">Auto</string>
+    <string name="widget_color_white">White</string>
+    <string name="widget_color_black">Black</string>
+    <string name="widget_color_light_grey">Light grey</string>
+    <string name="widget_color_dark_grey">Dark grey</string>
+    <string name="widget_color_blue">Blue</string>
+    <string name="widget_color_teal">Teal</string>
+    <string name="widget_color_green">Green</string>
+    <string name="widget_color_orange">Orange</string>
+    <string name="widget_color_red">Red</string>
+    <string name="widget_color_purple">Purple</string>
+</resources>
