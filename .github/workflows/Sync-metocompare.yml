@@ -69,3 +69,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add app/src/main/java/com/kylecorry/trail_sense/tools/meteocompare app/src/main/res/values/
+          git diff --cached --quiet || git commit -m "Sync MeteoCompare"
+          git push origin HEAD:Compose_teast
