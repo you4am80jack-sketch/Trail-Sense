@@ -22,10 +22,13 @@ jobs:
           ls "$SRC"
           DST=app/src/main/java/com/kylecorry/trail_sense/tools/meteocompare
           mkdir -p "$DST"
-          rm -rf "$DST/core" "$DST/data" "$DST/domain" "$DST/ui"
-          for d in core data domain ui; do
+          FRAG="$DST/ui/ToolMeteoCompareFragment.kt"
+          [ -f "$FRAG" ] && cp "$FRAG" /tmp/ToolMeteoCompareFragment.kt || true
+          rm -rf "$DST/core" "$DST/data" "$DST/domain" "$DST/ui" "$DST/di" "$DST/notification" "$DST/widget"
+          for d in core data domain ui di notification widget; do
             if [ -d "$SRC/$d" ]; then cp -r "$SRC/$d" "$DST/"; else echo "MISSING: $d"; fi
           done
+          [ -f /tmp/ToolMeteoCompareFragment.kt ] && cp /tmp/ToolMeteoCompareFragment.kt "$DST/ui/" || true
           find "$DST" -name "*.kt" -exec sed -i \
             -e 's/com\.meteocompare\.app/com.kylecorry.trail_sense.tools.meteocompare/g' \
             -e 's/com\.meteocompare/com.kylecorry.trail_sense.tools.meteocompare/g' \
