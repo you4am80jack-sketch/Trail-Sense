@@ -5,8 +5,9 @@ import android.content.ComponentCallbacks2
 import android.util.Log
 import androidx.camera.camera2.Camera2Config
 import androidx.camera.core.CameraXConfig
+import dagger.hilt.android.HiltAndroidApp
 
-
+@HiltAndroidApp
 class TrailSenseApplication : Application(), CameraXConfig.Provider {
 
     override fun onCreate() {
