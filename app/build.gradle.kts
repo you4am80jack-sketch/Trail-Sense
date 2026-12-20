@@ -7,6 +7,7 @@ plugins {
     id("dev.detekt")
     id("kotlin-parcelize")
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
