@@ -289,15 +289,15 @@ internal object WidgetColorPalette {
      *      visuelle naturelle.
      */
     val Backgrounds: List<WidgetColorOption> = listOf(
-        WidgetColorOption(argb = null, labelRes = R.string.widget_color_auto),
-        WidgetColorOption(argb = 0xFFFAFAFA.toInt(), labelRes = R.string.widget_color_white),
-        WidgetColorOption(argb = 0xFF212121.toInt(), labelRes = R.string.widget_color_black),
-        WidgetColorOption(argb = 0xFF1976D2.toInt(), labelRes = R.string.widget_color_blue),
-        WidgetColorOption(argb = 0xFF00796B.toInt(), labelRes = R.string.widget_color_teal),
-        WidgetColorOption(argb = 0xFF388E3C.toInt(), labelRes = R.string.widget_color_green),
-        WidgetColorOption(argb = 0xFFF57C00.toInt(), labelRes = R.string.widget_color_orange),
-        WidgetColorOption(argb = 0xFFC62828.toInt(), labelRes = R.string.widget_color_red),
-        WidgetColorOption(argb = 0xFF7B1FA2.toInt(), labelRes = R.string.widget_color_purple)
+        WidgetColorOption(argb = null, labelRes = R.string.meteo_widget_color_auto),
+        WidgetColorOption(argb = 0xFFFAFAFA.toInt(), labelRes = R.string.meteo_widget_color_white),
+        WidgetColorOption(argb = 0xFF212121.toInt(), labelRes = R.string.meteo_widget_color_black),
+        WidgetColorOption(argb = 0xFF1976D2.toInt(), labelRes = R.string.meteo_widget_color_blue),
+        WidgetColorOption(argb = 0xFF00796B.toInt(), labelRes = R.string.meteo_widget_color_teal),
+        WidgetColorOption(argb = 0xFF388E3C.toInt(), labelRes = R.string.meteo_widget_color_green),
+        WidgetColorOption(argb = 0xFFF57C00.toInt(), labelRes = R.string.meteo_widget_color_orange),
+        WidgetColorOption(argb = 0xFFC62828.toInt(), labelRes = R.string.meteo_widget_color_red),
+        WidgetColorOption(argb = 0xFF7B1FA2.toInt(), labelRes = R.string.meteo_widget_color_purple)
     )
 
     /**
@@ -318,10 +318,10 @@ internal object WidgetColorPalette {
      * blanc/noir automatiquement.
      */
     val Texts: List<WidgetColorOption> = listOf(
-        WidgetColorOption(argb = null, labelRes = R.string.widget_color_auto),
-        WidgetColorOption(argb = 0xFFFFFFFF.toInt(), labelRes = R.string.widget_color_white),
-        WidgetColorOption(argb = 0xFF000000.toInt(), labelRes = R.string.widget_color_black),
-        WidgetColorOption(argb = 0xFFEEEEEE.toInt(), labelRes = R.string.widget_color_light_grey),
-        WidgetColorOption(argb = 0xFF424242.toInt(), labelRes = R.string.widget_color_dark_grey)
+        WidgetColorOption(argb = null, labelRes = R.string.meteo_widget_color_auto),
+        WidgetColorOption(argb = 0xFFFFFFFF.toInt(), labelRes = R.string.meteo_widget_color_white),
+        WidgetColorOption(argb = 0xFF000000.toInt(), labelRes = R.string.meteo_widget_color_black),
+        WidgetColorOption(argb = 0xFFEEEEEE.toInt(), labelRes = R.string.meteo_widget_color_light_grey),
+        WidgetColorOption(argb = 0xFF424242.toInt(), labelRes = R.string.meteo_widget_color_dark_grey)
     )
 }

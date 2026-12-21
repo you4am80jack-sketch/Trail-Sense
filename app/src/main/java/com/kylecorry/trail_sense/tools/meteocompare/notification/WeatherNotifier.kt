@@ -25,7 +25,7 @@ import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.kylecorry.trail_sense.tools.meteocompare.MainActivity
+import com.kylecorry.trail_sense.MainActivity
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.tools.meteocompare.core.locale.applyPersistedLocale
 import com.kylecorry.trail_sense.tools.meteocompare.core.locale.evolutionHighlightTitleRes

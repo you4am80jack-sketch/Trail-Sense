@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English translation of widget-related strings. Kept in sync with the
+    French default (values/strings_widget.xml). See that file's header for
+    context on file splitting.
+
+    Only two launcher picker labels are used: Weather and Key insight.
+    Their initial sizes are not part of their names because both resize.
+-->
+<resources>
+
+    <!-- Widget variant labels (shown in the picker) -->
+    <string name="meteo_widget_label_weather">Weather</string>
+    <string name="meteo_widget_resize_tip_title">One weather widget, every size</string>
+    <string name="meteo_widget_resize_tip_body">Android’s “2×1” label is only the starting size. After adding the widget, touch and hold it to resize (depending on your home screen). Choose 5-hour, 12-hour or 5-day forecasts below.</string>
+
+    <!-- Colors section in the config activity -->
+    <string name="meteo_widget_config_colors_section">Colors</string>
+    <string name="meteo_widget_config_colors_bg">Background</string>
+    <string name="meteo_widget_config_colors_text">Text</string>
+    <string name="meteo_widget_config_colors_note">Auto uses the system and wallpaper dynamic colors. Opacity remains customizable.</string>
+
+    <!-- Color names (used for TalkBack / contentDescription) -->
+    <string name="meteo_widget_color_auto">Auto</string>
+    <string name="meteo_widget_color_white">White</string>
+    <string name="meteo_widget_color_black">Black</string>
+    <string name="meteo_widget_color_blue">Blue</string>
+    <string name="meteo_widget_color_teal">Teal</string>
+    <string name="meteo_widget_color_green">Green</string>
+    <string name="meteo_widget_color_orange">Orange</string>
+    <string name="meteo_widget_color_red">Red</string>
+    <string name="meteo_widget_color_purple">Purple</string>
+    <string name="meteo_widget_color_light_grey">Light grey</string>
+    <string name="meteo_widget_color_dark_grey">Dark grey</string>
+
+    <!-- Convergence panel labels -->
+    <string name="meteo_widget_forecast_confidence">Model convergence</string>
+    <string name="meteo_widget_forecast_confidence_hint">convergence / models</string>
+
+    <!-- MeteoCompare editorial widget -->
+    <string name="meteo_widget_label_insight">Key insight</string>
+    <string name="meteo_widget_description_insight">Customizable, resizable summary of the next 24 hours of weather.</string>
+    <string name="meteo_widget_config_insight_horizon_note">The Key insight widget always analyses the next 24 hours.</string>
+    <string name="meteo_widget_config_insight_horizon">Next 24 hours</string>
+    <string name="meteo_widget_config_insight_horizon_descr">The main signal and its uncertainty are refreshed automatically.</string>
+    <string name="meteo_widget_value_models">%1$d models</string>
+    <string name="meteo_widget_value_now">Now</string>
+    <string name="meteo_widget_value_next">Next forecast</string>
+    <string name="meteo_widget_value_hour">%1$02d:00</string>
+    <string name="meteo_widget_value_temperature_range">%1$s–%2$s%3$s</string>
+    <string name="meteo_widget_value_probability_range">%1$d–%2$d%%</string>
+    <string name="meteo_widget_value_precip_range">%1$s–%2$s %3$s</string>
+    <string name="meteo_widget_value_wind_range">%1$s–%2$s %3$s</string>
+    <string name="meteo_widget_value_detail_range_consensus">%1$s · %2$d%% convergence</string>
+    <plurals name="meteo_widget_value_detail_range_models">
+        <item quantity="one">%1$s · %2$d model</item>
+        <item quantity="other">%1$s · %2$d models</item>
+    </plurals>
+    <string name="meteo_widget_value_detail_consensus">%1$d%% convergence between models</string>
+    <string name="meteo_widget_value_metric_temperature">Temperature</string>
+    <string name="meteo_widget_value_metric_precipitation">Rain</string>
+    <string name="meteo_widget_value_metric_wind">Wind</string>
+    <string name="meteo_widget_value_agreement_short">%1$d%%</string>
+    <string name="meteo_widget_value_no_comparison">Comparison unavailable</string>
+    <string name="meteo_widget_value_open_app">Open MeteoCompare</string>
+
+    <string name="meteo_widget_config_load_error">Unable to load this widget’s settings. Try again.</string>
+    <!-- Personnalisation libre des couleurs et de la forme -->
+    <string name="meteo_widget_color_picker_hint">Open the color wheel</string>
+    <string name="meteo_widget_config_appearance">Appearance</string>
+    <string name="meteo_widget_config_appearance_note">Customize shape, spacing, colors and transparency.</string>
+    <string name="meteo_widget_config_preview_title">Widget preview</string>
+    <string name="meteo_widget_config_corner_style">Widget corners</string>
+    <string name="meteo_widget_corner_rounded">Rounded</string>
+    <string name="meteo_widget_corner_square">Square</string>
+    <string name="meteo_widget_corner_soft">Soft</string>
+    <string name="meteo_widget_corner_pill">Pill</string>
+    <string name="meteo_widget_corner_custom">Custom</string>
+    <string name="meteo_widget_corner_radius">Radius: %1$d dp</string>
+    <string name="meteo_widget_config_spacing">Inner padding</string>
+    <string name="meteo_widget_spacing_large">Large</string>
+    <string name="meteo_widget_spacing_normal">Normal</string>
+    <string name="meteo_widget_spacing_compact">Compact</string>
+    <string name="meteo_widget_spacing_none">None</string>
+    <string name="meteo_widget_corner_launcher_note">The background fills the widget, with no outer inset. Your Android launcher may still clip or round the corners.</string>
+    <string name="meteo_widget_color_wheel_title">Choose a color</string>
+    <string name="meteo_widget_color_wheel_hint">Hue and saturation</string>
+    <string name="meteo_widget_color_brightness">Brightness</string>
+    <string name="meteo_widget_color_apply">Apply</string>
+    <string name="meteo_widget_color_hex_label">Hexadecimal color</string>
+    <string name="meteo_widget_color_hex_hint">Enter 6 hexadecimal digits (RRGGBB).</string>
+    <string name="meteo_widget_color_hex_invalid">Invalid color: use #RRGGBB.</string>
+    <string name="meteo_widget_opacity_manual_label">Value</string>
+    <string name="meteo_widget_config_show_current_conditions">Show current conditions</string>
+    <string name="meteo_widget_config_show_current_conditions_note">Turn off to hide current weather at the top of forecast widgets with two rows or more. Small widgets keep showing current conditions.</string>
+    <string name="meteo_widget_sun_minutes_short">%1$d min</string>
+    <string name="meteo_widget_sun_hours_short">%1$s h</string>
+    <string name="meteo_widget_forecast_convergence_compact">C %1$d%%</string>
+    <string name="meteo_widget_config_text_size">Text size</string>
+    <string name="meteo_widget_config_text_size_note">Auto increases text slightly when space allows. Manual sizes are limited in very small widgets to avoid clipping.</string>
+    <string name="meteo_widget_config_text_size_auto">Adjust automatically</string>
+    <string name="meteo_widget_config_text_size_value">%1$d %%</string>
+    <string name="meteo_widget_config_show_location_refresh">Show location refresh button</string>
+</resources>

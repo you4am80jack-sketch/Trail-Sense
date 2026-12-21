@@ -83,7 +83,7 @@ internal fun SunshineDetailsTrigger(
     content(
         Modifier.clickable { expanded = true }.testTag("timeline_sunshine_details"),
         sunshineInfoLabel(value, uncertain),
-        if (uncertain) "$label, ${stringResource(R.string.sunshine_uncertain)}" else label
+        if (uncertain) "$label, ${stringResource(R.string.meteo_sunshine_uncertain)}" else label
     )
     if (expanded) SunshineDetailsDialog(estimate, hourly, point.cloudCoverPercent, sky) { expanded = false }
 }
@@ -132,12 +132,12 @@ internal fun SunshineDetailsDialog(
                             Icon(Icons.Outlined.WbSunny, contentDescription = null, tint = solar,
                                 modifier = Modifier.size(36.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(stringResource(R.string.sunshine_visual_estimate), style = MaterialTheme.typography.labelMedium)
+                                Text(stringResource(R.string.meteo_sunshine_visual_estimate), style = MaterialTheme.typography.labelMedium)
                                 Text(duration(estimate.hours), style = MaterialTheme.typography.headlineMedium,
                                     color = solar, fontWeight = FontWeight.Bold)
                             }
                         }
-                        if (uncertain) Text(stringResource(R.string.sunshine_uncertain),
+                        if (uncertain) Text(stringResource(R.string.meteo_sunshine_uncertain),
                             color = colors.tertiary, style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold)
                         SunshineMeter(estimate.hours / maximum, solar, Modifier.testTag("sunshine_estimate_meter"))
@@ -145,19 +145,19 @@ internal fun SunshineDetailsDialog(
                     }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SunshineSectionTitle(stringResource(R.string.sunshine_visual_evidence))
+                    SunshineSectionTitle(stringResource(R.string.meteo_sunshine_visual_evidence))
                     val low = floor(estimate.lowerHours * 60).toInt() / 60.0
                     val high = ceil(estimate.upperHours * 60).toInt() / 60.0
                     SunshineRange(duration(low), duration(high), low, high, estimate.hours, maximum,
                         solar, Modifier.testTag("sunshine_evidence_chart"))
                     SunshineScale(duration(0.0), duration(maximum))
-                    Text(stringResource(R.string.sunshine_visual_range_note), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.meteo_sunshine_visual_range_note), style = MaterialTheme.typography.bodySmall)
                     if (estimate.extrapolated) Text(stringResource(R.string.meteo_sunshine_extrapolated),
                         style = MaterialTheme.typography.bodySmall)
                     val coverage = (estimate.familyCoverage * 100).roundToInt()
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(stringResource(R.string.sunshine_visual_coverage), Modifier.weight(1f),
+                        Text(stringResource(R.string.meteo_sunshine_visual_coverage), Modifier.weight(1f),
                             style = MaterialTheme.typography.labelMedium)
                         Text("$coverage%", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     }
@@ -169,13 +169,13 @@ internal fun SunshineDetailsDialog(
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Icon(Icons.Outlined.Cloud, null, tint = colors.onSurfaceVariant)
                                 Column(Modifier.weight(1f)) {
-                                    Text(stringResource(R.string.sunshine_visual_cloud_contrast), fontWeight = FontWeight.SemiBold)
+                                    Text(stringResource(R.string.meteo_sunshine_visual_cloud_contrast), fontWeight = FontWeight.SemiBold)
                                     if (cloudPercent != null) Text(stringResource(R.string.meteo_condition_calculation_cloud_value, "$cloudPercent%"),
                                         style = MaterialTheme.typography.labelMedium)
                                 }
                             }
                             if (cloudPercent != null && cloudPercent in 0..100) SunshineMeter(cloudPercent / 100.0, colors.onSurfaceVariant)
-                            Text(stringResource(R.string.sunshine_cloud_contrast), style = MaterialTheme.typography.bodySmall)
+                            Text(stringResource(R.string.meteo_sunshine_cloud_contrast), style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
@@ -183,9 +183,9 @@ internal fun SunshineDetailsDialog(
                 val max = estimate.familyMaxHours
                 if (estimate.familyHours.isNotEmpty() || (min != null && max != null)) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SunshineSectionTitle(stringResource(R.string.sunshine_visual_families))
+                        SunshineSectionTitle(stringResource(R.string.meteo_sunshine_visual_families))
                         if (min != null && max != null) {
-                            Text(stringResource(R.string.sunshine_visual_family_count, estimate.dispersionFamilyCount),
+                            Text(stringResource(R.string.meteo_sunshine_visual_family_count, estimate.dispersionFamilyCount),
                                 style = MaterialTheme.typography.labelMedium)
                             SunshineRange(duration(min), duration(max), min, max, null, maximum,
                                 colors.primary, Modifier.testTag("sunshine_family_range"))
@@ -201,7 +201,7 @@ internal fun SunshineDetailsDialog(
                             }
                         }
                         SunshineScale(duration(0.0), duration(maximum))
-                        if (wideDispersion) Text(stringResource(R.string.sunshine_wide_dispersion),
+                        if (wideDispersion) Text(stringResource(R.string.meteo_sunshine_wide_dispersion),
                             style = MaterialTheme.typography.bodySmall)
                     }
                 }
@@ -222,10 +222,10 @@ internal fun SunshineDetailsDialog(
                         Text(stringResource(R.string.meteo_summary_cloud_layers_not_sum), style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                val methodsState = stringResource(if (showMethods) R.string.sunshine_visual_expanded else R.string.sunshine_visual_collapsed)
+                val methodsState = stringResource(if (showMethods) R.string.meteo_sunshine_visual_expanded else R.string.meteo_sunshine_visual_collapsed)
                 TextButton(onClick = { showMethods = !showMethods }, modifier = Modifier.fillMaxWidth()
                     .testTag("sunshine_methods_toggle").semantics { stateDescription = methodsState }) {
-                    Text(stringResource(R.string.sunshine_visual_methods), Modifier.weight(1f))
+                    Text(stringResource(R.string.meteo_sunshine_visual_methods), Modifier.weight(1f))
                     Icon(if (showMethods) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null)
                 }
                 if (showMethods) {
@@ -294,7 +294,7 @@ private fun SunshineRange(
                 drawLine(marker, Offset(x(central), 1.dp.toPx()), Offset(x(central), size.height - 1.dp.toPx()), 2.dp.toPx())
             }
         }
-        if (central != null) Text(stringResource(R.string.sunshine_visual_marker), style = MaterialTheme.typography.labelSmall)
+        if (central != null) Text(stringResource(R.string.meteo_sunshine_visual_marker), style = MaterialTheme.typography.labelSmall)
     }
 }
 

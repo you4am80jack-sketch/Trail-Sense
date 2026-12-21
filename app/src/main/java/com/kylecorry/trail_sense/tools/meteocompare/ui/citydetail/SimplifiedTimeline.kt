@@ -853,9 +853,9 @@ internal fun HistoricalDayColumn(date: LocalDate, day: HistoricalDay?, width: Dp
     }
     val label = remember(date, locale) { date.format(DateTimeFormatter.ofPattern("EEE d", locale)).replaceFirstChar { it.uppercase() } }
     TimelinePointColumn(point = point, mode = DisplayMode.DAILY, label = label,
-        contextLabel = if (!forecastMode) stringResource(R.string.history_past) else
-            point.pastForecastLeadDays?.let { stringResource(R.string.history_snapshot_lead_short, it) }
-                ?: stringResource(R.string.history_snapshot_missing_short), events = emptyList(),
+        contextLabel = if (!forecastMode) stringResource(R.string.meteo_history_past) else
+            point.pastForecastLeadDays?.let { stringResource(R.string.meteo_history_snapshot_lead_short, it) }
+                ?: stringResource(R.string.meteo_history_snapshot_missing_short), events = emptyList(),
         precipitationAccent = precipitationMetricAccent(), windAccent = windMetricAccent(),
         isFirst = isFirst, isLast = isLast, isFocused = false, isToday = false,
         showDailyRanges = ranges, zone = zone, showRainPeak = showRainPeak, showCape = showCape,
@@ -949,7 +949,7 @@ private fun TimelinePointColumn(
             .width(columnWidth)
             .then(periodModifier)
             .then(if (historical) Modifier.clickable(role = Role.Button,
-                onClickLabel = stringResource(if (pastForecastMode) R.string.history_mode_forecast else R.string.history_verification), onClick = requireNotNull(onHistoricalClick)) else Modifier)
+                onClickLabel = stringResource(if (pastForecastMode) R.string.meteo_history_mode_forecast else R.string.meteo_history_verification), onClick = requireNotNull(onHistoricalClick)) else Modifier)
             .then(focusModifier)
             .drawBehind {
                 // The daily axis and rounded period surfaces replace hard vertical rules.
@@ -970,7 +970,7 @@ private fun TimelinePointColumn(
             contentAlignment = Alignment.Center
         ) {
             val periodLabel = if (dailyPhase == DailyColumnPhase.PAST || dailyPhase == null) contextLabel
-                else stringResource(R.string.history_forecast)
+                else stringResource(R.string.meteo_history_forecast)
             periodLabel?.let {
                 Text(
                     text = it,
@@ -1250,7 +1250,7 @@ private fun TimelinePointColumn(
                 ) {
                     Icon(Icons.Outlined.Info, contentDescription = null,
                         tint = colors.onSurfaceVariant, modifier = Modifier.size(13.dp))
-                    Text(stringResource(if (pastForecastMode) R.string.history_snapshot_missing_short else R.string.history_review_short), style = MaterialTheme.typography.labelSmall,
+                    Text(stringResource(if (pastForecastMode) R.string.meteo_history_snapshot_missing_short else R.string.meteo_history_review_short), style = MaterialTheme.typography.labelSmall,
                         color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }

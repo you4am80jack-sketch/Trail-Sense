@@ -627,9 +627,9 @@ private fun ChronoDateLane(
                     modifier = Modifier.padding(horizontal = 6.dp)
                 ) {
                     (if (pastDate != null) {
-                        if (!pastForecastMode) stringResource(R.string.history_past)
-                        else point.pastForecastLeadDays?.let { stringResource(R.string.history_snapshot_lead_short, it) }
-                            ?: stringResource(R.string.history_snapshot_missing_short)
+                        if (!pastForecastMode) stringResource(R.string.meteo_history_past)
+                        else point.pastForecastLeadDays?.let { stringResource(R.string.meteo_history_snapshot_lead_short, it) }
+                            ?: stringResource(R.string.meteo_history_snapshot_missing_short)
                     } else labels.contextLabel)?.let { context ->
                         Text(
                             text = context,
@@ -1338,7 +1338,7 @@ private fun ChronoAgreementLane(
                 val date = point.date
                 ChronoCell(modifier = if (date != null && onPastDayClick != null)
                     Modifier.clickable(role = Role.Button) { onPastDayClick(date) } else Modifier) {
-                    Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.history_verification), tint = scheme.onSurfaceVariant)
+                    Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.meteo_history_verification), tint = scheme.onSurfaceVariant)
                 }
                 return@forEachIndexed
             }

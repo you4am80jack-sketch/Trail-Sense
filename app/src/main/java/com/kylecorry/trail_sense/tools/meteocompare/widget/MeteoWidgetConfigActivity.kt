@@ -380,7 +380,7 @@ private fun WidgetConfigScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             if (loadFailed) {
-                Text(stringResource(R.string.widget_config_load_error))
+                Text(stringResource(R.string.meteo_widget_config_load_error))
                 Button(onClick = { loadAttempt++ }) { Text(stringResource(R.string.meteo_action_retry)) }
             } else {
                 CircularProgressIndicator()
@@ -490,13 +490,13 @@ private fun WidgetConfigForm(
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(
-                        text = stringResource(R.string.widget_resize_tip_title),
+                        text = stringResource(R.string.meteo_widget_resize_tip_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = stringResource(R.string.widget_resize_tip_body),
+                        text = stringResource(R.string.meteo_widget_resize_tip_body),
                         modifier = Modifier.testTag(TAG_WIDGET_RESIZE_TIP),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -572,7 +572,7 @@ private fun WidgetConfigForm(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(R.string.widget_config_show_location_refresh),
+                    text = stringResource(R.string.meteo_widget_config_show_location_refresh),
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.bodyLarge
                 )
@@ -594,7 +594,7 @@ private fun WidgetConfigForm(
         )
         Text(
             text = stringResource(
-                if (insightMode) R.string.widget_config_insight_horizon_note
+                if (insightMode) R.string.meteo_widget_config_insight_horizon_note
                 else R.string.meteo_widget_config_forecast_mode_note
             ),
             style = MaterialTheme.typography.bodySmall,
@@ -677,13 +677,13 @@ private fun WidgetConfigForm(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = stringResource(R.string.widget_config_show_current_conditions),
+                            text = stringResource(R.string.meteo_widget_config_show_current_conditions),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Medium
                         )
                         Spacer(Modifier.height(3.dp))
                         Text(
-                            text = stringResource(R.string.widget_config_show_current_conditions_note),
+                            text = stringResource(R.string.meteo_widget_config_show_current_conditions_note),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -698,20 +698,20 @@ private fun WidgetConfigForm(
 
         // ─── Apparence : forme, espacement, palette et opacité ─────────
         Text(
-            text = stringResource(R.string.widget_config_appearance),
+            text = stringResource(R.string.meteo_widget_config_appearance),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.SemiBold
         )
         Spacer(Modifier.height(3.dp))
         Text(
-            text = stringResource(R.string.widget_config_appearance_note),
+            text = stringResource(R.string.meteo_widget_config_appearance_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.height(16.dp))
         // Forme sans marge EXTERNE : le fond occupe toujours 100 % du widget.
         Text(
-            text = stringResource(R.string.widget_config_corner_style),
+            text = stringResource(R.string.meteo_widget_config_corner_style),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Medium
         )
@@ -725,35 +725,35 @@ private fun WidgetConfigForm(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             WidgetCornerOption(
-                label = stringResource(R.string.widget_corner_rounded),
+                label = stringResource(R.string.meteo_widget_corner_rounded),
                 selected = cornerStyle == WidgetCornerStyle.ROUNDED,
                 radiusDp = 20,
                 tag = TAG_WIDGET_CORNER_ROUNDED,
                 onClick = { cornerStyle = WidgetCornerStyle.ROUNDED }
             )
             WidgetCornerOption(
-                label = stringResource(R.string.widget_corner_square),
+                label = stringResource(R.string.meteo_widget_corner_square),
                 selected = cornerStyle == WidgetCornerStyle.SQUARE,
                 radiusDp = 0,
                 tag = TAG_WIDGET_CORNER_SQUARE,
                 onClick = { cornerStyle = WidgetCornerStyle.SQUARE }
             )
             WidgetCornerOption(
-                label = stringResource(R.string.widget_corner_soft),
+                label = stringResource(R.string.meteo_widget_corner_soft),
                 selected = cornerStyle == WidgetCornerStyle.SOFT,
                 radiusDp = 9,
                 tag = TAG_WIDGET_CORNER_SOFT,
                 onClick = { cornerStyle = WidgetCornerStyle.SOFT }
             )
             WidgetCornerOption(
-                label = stringResource(R.string.widget_corner_pill),
+                label = stringResource(R.string.meteo_widget_corner_pill),
                 selected = cornerStyle == WidgetCornerStyle.PILL,
                 radiusDp = 20,
                 tag = TAG_WIDGET_CORNER_PILL,
                 onClick = { cornerStyle = WidgetCornerStyle.PILL }
             )
             WidgetCornerOption(
-                label = stringResource(R.string.widget_corner_custom),
+                label = stringResource(R.string.meteo_widget_corner_custom),
                 selected = cornerStyle == WidgetCornerStyle.CUSTOM,
                 radiusDp = cornerRadiusDp.toInt(),
                 tag = TAG_WIDGET_CORNER_CUSTOM,
@@ -764,7 +764,7 @@ private fun WidgetConfigForm(
             Spacer(Modifier.height(10.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(R.string.widget_corner_radius, cornerRadiusDp.toInt()),
+                    stringResource(R.string.meteo_widget_corner_radius, cornerRadiusDp.toInt()),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(Modifier.width(12.dp))
@@ -779,7 +779,7 @@ private fun WidgetConfigForm(
         }
         Spacer(Modifier.height(14.dp))
         Text(
-            text = stringResource(R.string.widget_config_spacing),
+            text = stringResource(R.string.meteo_widget_config_spacing),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Medium
         )
@@ -789,10 +789,10 @@ private fun WidgetConfigForm(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             listOf(
-                WidgetContentSpacing.LARGE to R.string.widget_spacing_large,
-                WidgetContentSpacing.NORMAL to R.string.widget_spacing_normal,
-                WidgetContentSpacing.COMPACT to R.string.widget_spacing_compact,
-                WidgetContentSpacing.NONE to R.string.widget_spacing_none
+                WidgetContentSpacing.LARGE to R.string.meteo_widget_spacing_large,
+                WidgetContentSpacing.NORMAL to R.string.meteo_widget_spacing_normal,
+                WidgetContentSpacing.COMPACT to R.string.meteo_widget_spacing_compact,
+                WidgetContentSpacing.NONE to R.string.meteo_widget_spacing_none
             ).forEach { (option, labelRes) ->
                 WidgetSpacingOption(
                     label = stringResource(labelRes),
@@ -804,12 +804,12 @@ private fun WidgetConfigForm(
         }
         Spacer(Modifier.height(16.dp))
         Text(
-            text = stringResource(R.string.widget_config_text_size),
+            text = stringResource(R.string.meteo_widget_config_text_size),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Medium
         )
         Text(
-            text = stringResource(R.string.widget_config_text_size_note),
+            text = stringResource(R.string.meteo_widget_config_text_size_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -821,13 +821,13 @@ private fun WidgetConfigForm(
                 onValueChange = { autoTextSize = it }
             ).testTag(TAG_WIDGET_TEXT_SIZE_AUTO)
         ) {
-            Text(stringResource(R.string.widget_config_text_size_auto), modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.meteo_widget_config_text_size_auto), modifier = Modifier.weight(1f))
             Switch(checked = autoTextSize, onCheckedChange = null)
         }
         if (!autoTextSize) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(R.string.widget_config_text_size_value, textSizePct.toInt()),
+                    stringResource(R.string.meteo_widget_config_text_size_value, textSizePct.toInt()),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(Modifier.width(10.dp))
@@ -843,7 +843,7 @@ private fun WidgetConfigForm(
         }
         Spacer(Modifier.height(6.dp))
         Text(
-            text = stringResource(R.string.widget_corner_launcher_note),
+            text = stringResource(R.string.meteo_widget_corner_launcher_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -866,19 +866,19 @@ private fun WidgetConfigForm(
         // (calcule blanc/noir selon la luminance du fond choisi) — la plupart
         // des users ne toucheront jamais la palette texte.
         Text(
-            text = stringResource(R.string.widget_config_colors_section),
+            text = stringResource(R.string.meteo_widget_config_colors_section),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Medium
         )
         Text(
-            text = stringResource(R.string.widget_config_colors_note),
+            text = stringResource(R.string.meteo_widget_config_colors_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.height(12.dp))
 
         Text(
-            text = stringResource(R.string.widget_config_colors_bg),
+            text = stringResource(R.string.meteo_widget_config_colors_bg),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Medium
         )
@@ -892,14 +892,14 @@ private fun WidgetConfigForm(
         Spacer(Modifier.height(8.dp))
         WidgetCustomColorButton(
             color = bgColorArgb,
-            labelRes = R.string.widget_config_colors_bg,
+            labelRes = R.string.meteo_widget_config_colors_bg,
             tag = TAG_WIDGET_CUSTOM_BG,
             onClick = { editingColor = "bg" }
         )
 
         Spacer(Modifier.height(20.dp))
         Text(
-            text = stringResource(R.string.widget_config_colors_text),
+            text = stringResource(R.string.meteo_widget_config_colors_text),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Medium
         )
@@ -912,7 +912,7 @@ private fun WidgetConfigForm(
         Spacer(Modifier.height(8.dp))
         WidgetCustomColorButton(
             color = textColorArgb,
-            labelRes = R.string.widget_config_colors_text,
+            labelRes = R.string.meteo_widget_config_colors_text,
             tag = TAG_WIDGET_CUSTOM_TEXT,
             onClick = { editingColor = "text" }
         )
@@ -959,13 +959,13 @@ private fun WidgetConfigForm(
                 isError = !opacityIsValid,
                 suffix = { Text("%") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                label = { Text(stringResource(R.string.widget_opacity_manual_label)) }
+                label = { Text(stringResource(R.string.meteo_widget_opacity_manual_label)) }
             )
         }
 
         Spacer(Modifier.height(14.dp))
         Text(
-            text = stringResource(R.string.widget_config_preview_title),
+            text = stringResource(R.string.meteo_widget_config_preview_title),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Medium
         )
@@ -1031,13 +1031,13 @@ internal fun FixedInsightHorizonRow() {
         Spacer(Modifier.width(8.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = stringResource(R.string.widget_config_insight_horizon),
+                text = stringResource(R.string.meteo_widget_config_insight_horizon),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.SemiBold
             )
             Spacer(Modifier.height(3.dp))
             Text(
-                text = stringResource(R.string.widget_config_insight_horizon_descr),
+                text = stringResource(R.string.meteo_widget_config_insight_horizon_descr),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1221,10 +1221,10 @@ private fun OpacityPreview(
                     fontWeight = FontWeight.Medium
                 )
                 val spacingLabel = when (contentSpacing) {
-                    WidgetContentSpacing.LARGE -> R.string.widget_spacing_large
-                    WidgetContentSpacing.NONE -> R.string.widget_spacing_none
-                    WidgetContentSpacing.COMPACT -> R.string.widget_spacing_compact
-                    WidgetContentSpacing.NORMAL -> R.string.widget_spacing_normal
+                    WidgetContentSpacing.LARGE -> R.string.meteo_widget_spacing_large
+                    WidgetContentSpacing.NONE -> R.string.meteo_widget_spacing_none
+                    WidgetContentSpacing.COMPACT -> R.string.meteo_widget_spacing_compact
+                    WidgetContentSpacing.NORMAL -> R.string.meteo_widget_spacing_normal
                 }
                 Text(
                     text = stringResource(spacingLabel),

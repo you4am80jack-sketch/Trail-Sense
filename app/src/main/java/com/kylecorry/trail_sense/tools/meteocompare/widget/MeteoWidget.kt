@@ -1725,7 +1725,7 @@ private fun ModernConfidencePanel(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = ctx.getString(R.string.widget_forecast_confidence),
+                    text = ctx.getString(R.string.meteo_widget_forecast_confidence),
                     modifier = GlanceModifier.defaultWeight(),
                     style = TextStyle(
                         color = onContainer,
@@ -1735,7 +1735,7 @@ private fun ModernConfidencePanel(
                     maxLines = 1
                 )
                 Text(
-                    text = ctx.getString(R.string.widget_forecast_confidence_hint),
+                    text = ctx.getString(R.string.meteo_widget_forecast_confidence_hint),
                     style = TextStyle(
                         color = onContainerMuted,
                         fontSize = (if (compact) 6.sp else 7.sp).widgetScaled(),
@@ -2163,19 +2163,19 @@ private fun ForecastTimelineItem(
                     val minutes = (requireNotNull(item.estimatedSunHours) * 60.0)
                         .roundToInt().coerceAtLeast(0)
                     value = if (minutes < 60) {
-                        ctx.getString(R.string.widget_sun_minutes_short, minutes)
+                        ctx.getString(R.string.meteo_widget_sun_minutes_short, minutes)
                     } else {
                         val displayHours = String.format(
                             ctx.resources.configuration.locales[0], "%.1f", minutes / 60.0
                         )
-                        ctx.getString(R.string.widget_sun_hours_short, displayHours)
+                        ctx.getString(R.string.meteo_widget_sun_hours_short, displayHours)
                     }.let { sunshineInfoLabel(it, item.sunshineUncertain, compact = true) }
                     color = onContainerMuted
                 }
                 WidgetForecastMetric.CONVERGENCE -> {
                     val pct = requireNotNull(item.forecastConfidencePct).coerceIn(0, 100)
                     // Conserve le symbole localisé « C » / « K » de la traduction.
-                    val label = ctx.getString(R.string.widget_forecast_convergence_compact, pct)
+                    val label = ctx.getString(R.string.meteo_widget_forecast_convergence_compact, pct)
                     icon = label.substringBefore(' ')
                     value = label.substringAfter(' ', label)
                     color = confidenceTextColor(pct)
@@ -2184,7 +2184,7 @@ private fun ForecastTimelineItem(
             Row(
                 modifier = (if (metricLayout.columns == 2) GlanceModifier.defaultWeight()
                     else GlanceModifier).then(if (metric == WidgetForecastMetric.SUNSHINE && item.sunshineUncertain)
-                        GlanceModifier.semantics { contentDescription = ctx.getString(R.string.sunshine_uncertain) + ": " + value }
+                        GlanceModifier.semantics { contentDescription = ctx.getString(R.string.meteo_sunshine_uncertain) + ": " + value }
                     else GlanceModifier),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalAlignment = Alignment.CenterHorizontally

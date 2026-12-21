@@ -317,7 +317,7 @@ private fun InsightWidgetLayout(
         ValueWidgetHeader(
             title = data.cityName.orEmpty(),
             trailing = if (data.modelCount > 0) {
-                context.getString(R.string.widget_value_models, data.modelCount)
+                context.getString(R.string.meteo_widget_value_models, data.modelCount)
             } else null,
             colors = colors
         )
@@ -425,7 +425,7 @@ private fun InsightSurface(
         Spacer(GlanceModifier.width(9.dp))
         Column(modifier = GlanceModifier.defaultWeight()) {
             Text(
-                text = insight?.title ?: context.getString(R.string.widget_value_no_comparison),
+                text = insight?.title ?: context.getString(R.string.meteo_widget_value_no_comparison),
                 style = TextStyle(
                     color = colors.foreground,
                     fontSize = (if (compact) 11.sp else 13.sp).widgetScaled(),
@@ -513,7 +513,7 @@ private fun MetricConsensusPill(
         Spacer(GlanceModifier.width(4.dp))
         Text(
             text = metric.consensusPercent?.let {
-                context.getString(R.string.widget_value_agreement_short, it)
+                context.getString(R.string.meteo_widget_value_agreement_short, it)
             } ?: "—",
             style = TextStyle(
                 color = if (metric.divergent) colors.warning else colors.foreground,
@@ -535,12 +535,12 @@ private fun ValueWidgetError(
     val (title, detail) = when (data.error) {
         WidgetError.NotConfigured ->
             context.getString(R.string.meteo_widget_error_not_configured) to
-                context.getString(R.string.widget_value_open_app)
+                context.getString(R.string.meteo_widget_value_open_app)
         WidgetError.Loading ->
             context.getString(R.string.meteo_widget_error_loading) to data.cityName.orEmpty()
         WidgetError.CityNoLongerInFavorites ->
             context.getString(R.string.meteo_widget_error_city_gone) to
-                context.getString(R.string.widget_value_open_app)
+                context.getString(R.string.meteo_widget_value_open_app)
         WidgetError.Fetch ->
             (data.cityName ?: context.getString(R.string.meteo_app_name)) to
                 context.getString(R.string.meteo_widget_error_fetch)
@@ -602,7 +602,7 @@ private fun metricIconRes(type: WidgetMetricType): Int = when (type) {
 }
 
 private fun metricLabelRes(type: WidgetMetricType): Int = when (type) {
-    WidgetMetricType.TEMPERATURE -> R.string.widget_value_metric_temperature
-    WidgetMetricType.PRECIPITATION -> R.string.widget_value_metric_precipitation
-    WidgetMetricType.WIND -> R.string.widget_value_metric_wind
+    WidgetMetricType.TEMPERATURE -> R.string.meteo_widget_value_metric_temperature
+    WidgetMetricType.PRECIPITATION -> R.string.meteo_widget_value_metric_precipitation
+    WidgetMetricType.WIND -> R.string.meteo_widget_value_metric_wind
 }

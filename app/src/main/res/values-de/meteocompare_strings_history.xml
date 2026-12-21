@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meteo_history_title">Verlauf</string>
+    <string name="meteo_history_past">Vergangen</string>
+    <string name="meteo_history_reference">Historische Referenz</string>
+    <string name="meteo_history_provisional">Vorläufige Modellschätzung</string>
+    <string name="meteo_history_calibration">Kalibrierungsreferenz</string>
+    <string name="meteo_history_missing">Daten nicht verfügbar</string>
+    <string name="meteo_history_reference_explanation">Geschätzte Referenz, keine Stationsmessung. Vorläufige Schätzungen werden nicht zur Fehlerberechnung verwendet.</string>
+    <string name="meteo_history_load">Laden / aktualisieren</string>
+    <string name="meteo_history_verification">Vorhersageprüfung</string>
+    <string name="meteo_history_lead">T+%1$d</string>
+    <string name="meteo_history_tmax">Max. Temp.</string>
+    <string name="meteo_history_rain">Regen</string>
+    <string name="meteo_history_wind">Wind</string>
+    <string name="meteo_history_fixed_lead">Fehler = Vorhersage − Referenz. Fester Vorlauf von 24 Stunden je Tag (Previous Runs).</string>
+    <string name="meteo_history_no_pairs">Zu wenige Vorhersage-Referenz-Paare.</string>
+    <string name="meteo_history_fetch_archived">Archivierte Vorhersagen laden</string>
+    <string name="meteo_history_local_evolution">Lokal gespeicherter Verlauf</string>
+    <string name="meteo_history_no_snapshots">Keine frühere Momentaufnahme verfügbar.</string>
+    <string name="meteo_history_engine_snapshots">Historischer Vergleich der vier Engines</string>
+    <string name="meteo_history_no_engines">Keine gemeinsame Aufnahme aller vier Engines.</string>
+    <string name="meteo_history_statistics">Genauigkeitsstatistik</string>
+    <string name="meteo_history_days">%1$d T</string>
+    <string name="meteo_history_off">Aus</string>
+    <string name="meteo_history_bias">Bias</string>
+    <string name="meteo_history_stats_explanation">MAE: mittlerer absoluter Fehler (kleiner = näher). Bias: mittlerer vorzeichenbehafteter Fehler. Nur vergleichbare Tage zählen.</string>
+    <string name="meteo_history_today">Heute</string>
+    <string name="meteo_history_predicted">Prognose</string>
+    <string name="meteo_history_reference_short">Ref.</string>
+    <string name="meteo_history_fetch_window">Daten für %1$d Tage ergänzen</string>
+    <string name="meteo_history_tab_models">Modelle</string>
+    <string name="meteo_history_tab_evolution">Verlauf</string>
+    <string name="meteo_history_tab_statistics">Statistik</string>
+    <string name="meteo_history_lead_title">Vorhersagevorlauf</string>
+    <string name="meteo_history_mae">MAE</string>
+    <string name="meteo_history_coverage">%1$d / %2$d vergleichbare Tage</string>
+    <string name="meteo_history_under">Unterschätzt</string>
+    <string name="meteo_history_over">Überschätzt</string>
+    <string name="meteo_history_snapshot_count">%1$d lokale Momentaufnahmen</string>
+    <string name="meteo_history_gust_short">Böen</string>
+    <string name="meteo_history_model_summary_hint">Balken derselben Messgröße sind vergleichbar. Tippen Sie auf ein Modell, um Werte und Referenz zu sehen.</string>
+    <string name="meteo_history_stats_summary_hint">Unter jedem Fehler: vergleichbare Tage / Zeitraum. Tippen Sie auf ein Modell, um dessen Bias zu sehen.</string>
+    <string name="meteo_history_forecast">Prognose</string>
+    <string name="meteo_history_review_short">Bilanz</string>
+    <string name="meteo_history_mode_weather">Historisches Wetter</string>
+    <string name="meteo_history_mode_forecast">Frühere Prognosen</string>
+    <string name="meteo_history_forecast_hint">Der Konsens wird vor dem Zieldatum lokal gespeichert. Die letzte verfügbare Prognose bleibt erhalten; vergangene Daten werden nicht rekonstruiert.</string>
+    <string name="meteo_history_snapshot_lead">Prognose T−%1$d</string>
+    <string name="meteo_history_snapshot_lead_short">T−%1$d</string>
+    <string name="meteo_history_snapshot_missing_short">Nicht archiviert</string>
+    <string name="meteo_history_snapshot_missing">Für dieses Datum wurde kein Konsens gespeichert. Öffnen Sie regelmäßig die Stadtdetails, um den Verlauf aufzubauen.</string>
+    <string name="meteo_history_snapshot_captured">Gespeichert am %1$s</string>
+    <string name="meteo_history_snapshot_fetched">Daten abgerufen am %1$s</string>
+    <string name="meteo_history_snapshot_read_error">Gespeicherte Prognosen können nicht gelesen werden.</string>
+    <string name="meteo_history_compare_cached">Mit gespeicherter Referenz vergleichen</string>
+    <string name="meteo_history_compare_missing">Keine gespeicherte Referenz für dieses Datum. Öffnen Sie Historisches Wetter, um sie abzurufen.</string>
+    <string name="meteo_history_compare_error">Lokale Referenz konnte nicht gelesen werden.</string>
+    <string name="meteo_history_compare_delta">Abweichung = Vorhersage − Referenz. Für vorläufige Schätzungen wird keine Abweichung berechnet.</string>
+    <string name="meteo_history_consensus_score">Konvergenz</string>
+    <string name="meteo_history_weather_details">Wetterdetails</string>
+</resources>

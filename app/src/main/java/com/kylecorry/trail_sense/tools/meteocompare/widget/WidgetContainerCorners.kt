@@ -16,7 +16,7 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
 import androidx.glance.unit.ColorProvider
-import com.kylecorry.trail_sense.tools.meteocompare.MainActivity
+import com.kylecorry.trail_sense.MainActivity
 import kotlin.math.sqrt
 
 /**

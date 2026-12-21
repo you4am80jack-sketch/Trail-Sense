@@ -76,8 +76,8 @@ private fun measureText(@StringRes id: Int): MeasureText? = when (id) {
     R.string.meteo_a11y_models_divided -> MeasureText(WeatherUnit.PRECIPITATION, intArrayOf(2, 3), 1, false, true)
     R.string.meteo_mini_forecast_a11y_no_rain -> MeasureText(WeatherUnit.TEMPERATURE, intArrayOf(0, 1), 0, spoken = true)
     R.string.meteo_mini_forecast_a11y_with_rain -> MeasureText(WeatherUnit.TEMPERATURE, intArrayOf(0, 1), 0, spoken = true)
-    R.string.widget_value_temperature_range -> MeasureText(WeatherUnit.TEMPERATURE_COMPACT, intArrayOf(0, 1), 0)
-    R.string.widget_value_precip_range -> MeasureText(WeatherUnit.PRECIPITATION, intArrayOf(0, 1), 1)
-    R.string.widget_value_wind_range -> MeasureText(WeatherUnit.WIND_SPEED, intArrayOf(0, 1), 0)
+    R.string.meteo_widget_value_temperature_range -> MeasureText(WeatherUnit.TEMPERATURE_COMPACT, intArrayOf(0, 1), 0)
+    R.string.meteo_widget_value_precip_range -> MeasureText(WeatherUnit.PRECIPITATION, intArrayOf(0, 1), 1)
+    R.string.meteo_widget_value_wind_range -> MeasureText(WeatherUnit.WIND_SPEED, intArrayOf(0, 1), 0)
     else -> null
 }

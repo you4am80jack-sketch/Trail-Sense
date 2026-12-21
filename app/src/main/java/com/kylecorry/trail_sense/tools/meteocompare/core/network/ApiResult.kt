@@ -56,17 +56,17 @@ suspend inline fun <T> apiCall(
  */
 fun Throwable.toUserMessage(context: Context): String = when (networkErrorCategory()) {
     NetworkErrorCategory.OFFLINE -> context.getString(R.string.meteo_error_no_network)
-    NetworkErrorCategory.DNS -> context.getString(R.string.error_network_dns)
-    NetworkErrorCategory.CONNECT -> context.getString(R.string.error_network_connect)
-    NetworkErrorCategory.TLS -> context.getString(R.string.error_network_tls)
+    NetworkErrorCategory.DNS -> context.getString(R.string.meteo_error_network_dns)
+    NetworkErrorCategory.CONNECT -> context.getString(R.string.meteo_error_network_connect)
+    NetworkErrorCategory.TLS -> context.getString(R.string.meteo_error_network_tls)
     NetworkErrorCategory.TIMEOUT -> context.getString(R.string.meteo_error_timeout)
     NetworkErrorCategory.HTTP -> networkHttpStatus()?.let {
         context.getString(R.string.meteo_error_server, it)
     } ?: context.getString(R.string.meteo_error_unknown)
-    NetworkErrorCategory.PROTOCOL -> context.getString(R.string.error_network_protocol)
-    NetworkErrorCategory.RESPONSE_READ -> context.getString(R.string.error_network_read)
-    NetworkErrorCategory.INVALID_RESPONSE -> context.getString(R.string.error_network_invalid_response)
+    NetworkErrorCategory.PROTOCOL -> context.getString(R.string.meteo_error_network_protocol)
+    NetworkErrorCategory.RESPONSE_READ -> context.getString(R.string.meteo_error_network_read)
+    NetworkErrorCategory.INVALID_RESPONSE -> context.getString(R.string.meteo_error_network_invalid_response)
     // An I/O error is not proof that Android has no Internet connection.
-    NetworkErrorCategory.IO -> context.getString(R.string.error_connection_unreachable)
+    NetworkErrorCategory.IO -> context.getString(R.string.meteo_error_connection_unreachable)
     NetworkErrorCategory.UNKNOWN, NetworkErrorCategory.CANCELLED -> context.getString(R.string.meteo_error_unknown)
 }

@@ -27,7 +27,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.graphics.createBitmap
-import com.kylecorry.trail_sense.tools.meteocompare.MainActivity
+import com.kylecorry.trail_sense.MainActivity
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.tools.meteocompare.core.locale.WeatherTimeFormat
 import com.kylecorry.trail_sense.tools.meteocompare.core.locale.applyPersistedLocale

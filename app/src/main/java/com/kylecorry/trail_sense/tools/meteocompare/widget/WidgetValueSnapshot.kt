@@ -91,7 +91,7 @@ internal fun buildWidgetValueSnapshot(
             WidgetKeyInsight(
                 title = context.getString(R.string.meteo_forecast_insight_title_stable_compact),
                 detail = snapshot.overallConsensusPercent?.let { percent ->
-                    context.getString(R.string.widget_value_detail_consensus, percent)
+                    context.getString(R.string.meteo_widget_value_detail_consensus, percent)
                 } ?: context.getString(R.string.meteo_forecast_insight_detail_stable_compact),
                 timeLabel = snapshot.atLabel,
                 level = ForecastInsightLevel.POSITIVE,
@@ -135,18 +135,18 @@ private fun ForecastInsight.toWidgetKeyInsight(
     val models = evidence?.contributingModelCount?.takeIf { it > 0 }
     val detail = when {
         range != null && consensus != null -> context.getString(
-            R.string.widget_value_detail_range_consensus,
+            R.string.meteo_widget_value_detail_range_consensus,
             range,
             consensus
         )
         range != null && models != null -> context.resources.getQuantityString(
-            R.plurals.widget_value_detail_range_models,
+            R.plurals.meteo_widget_value_detail_range_models,
             models,
             range,
             models
         )
         consensus != null -> context.getString(
-            R.string.widget_value_detail_consensus,
+            R.string.meteo_widget_value_detail_consensus,
             consensus
         )
         kind == ForecastInsightKind.HIGH_AGREEMENT ->
@@ -190,14 +190,14 @@ private fun widgetEvidenceRange(context: Context, insight: ForecastInsight, unit
     return when (evidence.metric) {
         ForecastMetric.TEMPERATURE -> if (min != null && max != null) {
             weatherString(context.resources, units,
-                R.string.widget_value_temperature_range,
+                R.string.meteo_widget_value_temperature_range,
                 min,
                 max
             )
         } else null
         ForecastMetric.WIND -> if (min != null && max != null) {
             weatherString(context.resources, units,
-                R.string.widget_value_wind_range,
+                R.string.meteo_widget_value_wind_range,
                 min,
                 max
             )
@@ -207,12 +207,12 @@ private fun widgetEvidenceRange(context: Context, insight: ForecastInsight, unit
             val pMax = evidence.probabilityMaximum
             when {
                 pMin != null && pMax != null -> context.getString(
-                    R.string.widget_value_probability_range,
+                    R.string.meteo_widget_value_probability_range,
                     pMin,
                     pMax
                 )
                 min != null && max != null -> weatherString(context.resources, units,
-                    R.string.widget_value_precip_range,
+                    R.string.meteo_widget_value_precip_range,
                     min,
                     max
                 )
@@ -234,7 +234,7 @@ private fun widgetInsightTimeLabel(
         DisplayMode.HOURLY -> {
             val instant = point.instant ?: return null
             val zone = resolveWidgetZone(overview.timezone)
-            context.getString(R.string.widget_value_hour, instant.atZone(zone).hour)
+            context.getString(R.string.meteo_widget_value_hour, instant.atZone(zone).hour)
         }
         DisplayMode.DAILY -> {
             val date = point.date ?: return null
@@ -305,17 +305,17 @@ private fun comparisonTimeLabel(
     DisplayMode.HOURLY -> {
         val instant = point.instant
         if (instant != null && abs(instant.toEpochMilli() - now.toEpochMilli()) <= 90 * 60 * 1000L) {
-            context.getString(R.string.widget_value_now)
+            context.getString(R.string.meteo_widget_value_now)
         } else if (instant != null) {
             val hour = instant.atZone(resolveWidgetZone(overview.timezone)).hour
-            context.getString(R.string.widget_value_hour, hour)
+            context.getString(R.string.meteo_widget_value_hour, hour)
         } else {
-            context.getString(R.string.widget_value_next)
+            context.getString(R.string.meteo_widget_value_next)
         }
     }
     DisplayMode.DAILY -> point.date?.format(
         DateTimeFormatter.ofPattern("EEE d", currentLocale(context))
-    ) ?: context.getString(R.string.widget_value_next)
+    ) ?: context.getString(R.string.meteo_widget_value_next)
 }
 
 private fun resolveWidgetZone(timezone: String?): ZoneId = resolveZoneOrUtc(timezone)

@@ -200,7 +200,7 @@ private fun MiniForecastHour(
     sunshineUncertain: Boolean = false
 ) {
     val currentHourA11y = stringResource(R.string.meteo_mini_forecast_current_hour_a11y)
-    val uncertaintyLabel = if (sunshineUncertain) stringResource(R.string.sunshine_uncertain) else null
+    val uncertaintyLabel = if (sunshineUncertain) stringResource(R.string.meteo_sunshine_uncertain) else null
 
     Column(
         modifier = modifier.padding(vertical = 5.dp),

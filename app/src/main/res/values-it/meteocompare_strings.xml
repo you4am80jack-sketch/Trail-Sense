@@ -1,0 +1,1463 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="meteo_app_name">MeteoCompare</string>
+    <!-- Favorite locality comparison -->
+    <string name="meteo_compare_localities_title">Confronta località</string>
+
+    <string name="meteo_compare_localities_add_cities">Aggiungi almeno due località preferite per confrontarle.</string>
+
+    <string name="meteo_compare_metric_heading">Indicatori</string>
+    <string name="meteo_compare_temperature">Temperatura min. / max.</string>
+    <string name="meteo_compare_rain">Pioggia totale</string>
+    <string name="meteo_compare_rain_probability">Probabilità di pioggia</string>
+    <string name="meteo_compare_cloud_cover">Nuvolosità media</string>
+    <string name="meteo_compare_wind">Vento massimo</string>
+    <!-- Estimated sunshine durations: values are formatted locally, not in decimal hours. -->
+    <string name="meteo_sunshine_duration_minutes">%1$s min</string>
+    <string name="meteo_sunshine_duration_hours">%1$s h</string>
+    <string name="meteo_sunshine_duration_hours_minutes">%1$s h %2$s min</string>
+    <string name="meteo_sunshine_duration_minute_unit">min</string>
+    <string name="meteo_compare_sunshine">Sole stimato</string>
+    <string name="meteo_compare_agreement">Accordo tra modelli</string>
+    <string name="meteo_compare_loading">Caricamento previsioni…</string>
+    <string name="meteo_compare_unavailable">Dati non disponibili</string>
+    <string name="meteo_compare_no_dates">Nessuna data di previsione disponibile.</string>
+
+    <string name="meteo_compare_rain_cloud_disclaimer">Probabilità di pioggia stimata dal consenso dei modelli, non calibrata. Nuvolosità: mediana delle medie orarie di ogni modello per il giorno locale; i giorni con dati insufficienti sono esclusi.</string>
+    <string name="meteo_compare_sunshine_disclaimer">Sole previsto: prima la durata del soleggiamento del modello, poi la radiazione diretta e, in mancanza, una stima dai vari strati nuvolosi. Non è una misura osservata; le nubi alte possono lasciar filtrare il sole.</string>
+    <string name="meteo_compare_agreement_disclaimer">L’accordo rappresenta la convergenza tra modelli, non la probabilità di correttezza della previsione. Ogni data è riferita al giorno locale della città.</string>
+
+    <string name="meteo_compare_chart_x_axis">Ora locale</string>
+    <string name="meteo_compare_chart_touch_hint">Tocca o trascina sul grafico</string>
+
+    <string name="meteo_compare_hour_local_disclaimer">Gli orari sono locali a ciascuna città. Alcune ore possono mancare con il passaggio all’ora legale.</string>
+    <string name="meteo_compare_hour_temperature">Temperatura</string>
+    <string name="meteo_compare_hour_rain">Pioggia (ora precedente)</string>
+    <string name="meteo_compare_hour_cloud_cover">Nuvolosità</string>
+    <string name="meteo_compare_hour_wind">Vento medio</string>
+    <string name="meteo_compare_hour_agreement">Accordo (temperatura)</string>
+    <string name="meteo_compare_uv_max">Indice UV massimo</string>
+    <string name="meteo_compare_uv_hour">Indice UV</string>
+    <string name="meteo_compare_no_data_for_hour">Nessuna previsione per questa ora</string>
+    <string name="meteo_compare_hour_rain_cloud_disclaimer">Pioggia oraria: mediana dei modelli disponibili. Rischio di pioggia stimato non calibrato; nuvolosità per l’ora scelta.</string>
+    <string name="meteo_compare_hour_agreement_disclaimer">L’accordo orario misura la convergenza delle temperature tra modelli, non la probabilità di correttezza. Orari locali.</string>
+    <string name="meteo_compare_uv_disclaimer">L’indice UV deriva da una previsione indipendente, non dall’accordo fra modelli. Le assenze restano vuote.</string>
+
+
+
+
+    <string name="meteo_nav_back">Indietro</string>
+    <string name="meteo_action_refresh">Aggiorna</string>
+    <string name="meteo_action_settings">Impostazioni</string>
+    <string name="meteo_action_add_city">Aggiungi una città</string>
+    <string name="meteo_action_cancel">Annulla</string>
+
+    <string name="meteo_widget_description">Un widget ridimensionabile: previsioni di 5 o 12 ore o di 5 giorni in base alle dimensioni.</string>
+    <string name="meteo_widget_config_title">Configura widget</string>
+    <string name="meteo_widget_config_subtitle">Scegli la città da visualizzare e l’opacità dello sfondo.</string>
+    <string name="meteo_widget_config_pick_city">Città da visualizzare</string>
+    <string name="meteo_widget_config_no_favorites">Aggiungi prima una città in MeteoCompare, poi riconfigura il widget.</string>
+    <string name="meteo_widget_config_opacity">Opacità dello sfondo</string>
+    <string name="meteo_widget_config_opacity_preview">Anteprima dello sfondo</string>
+    <string name="meteo_widget_config_forecast_mode">Previsione estesa</string>
+    <string name="meteo_widget_config_forecast_mode_note">La visualizzazione si adatta allo spazio disponibile quando ridimensioni il widget.</string>
+    <string name="meteo_widget_config_forecast_mode_hourly">Prossime 5 ore</string>
+    <string name="meteo_widget_config_forecast_mode_daily">Prossimi 5 giorni</string>
+    <string name="meteo_widget_config_forecast_mode_hourly_descr">Mostra la previsione per le prossime 5 ore.</string>
+    <string name="meteo_widget_config_forecast_mode_daily_descr">Mostra la previsione per i prossimi 5 giorni.</string>
+    <string name="meteo_widget_config_save">Aggiungi</string>
+    <string name="meteo_title_detail_fallback">Dettaglio</string>
+    <string name="meteo_tablet_detail_placeholder_title">Previsioni dettagliate</string>
+    <string name="meteo_tablet_detail_placeholder_subtitle">Seleziona una località nella colonna a sinistra.</string>
+
+    <string name="meteo_settings_appearance">Aspetto</string>
+    <string name="meteo_settings_clock_format">Formato orario</string>
+    <string name="meteo_settings_clock_format_desc">Scegli il formato per tutte le lingue e i widget.</string>
+    <string name="meteo_settings_clock_auto">Automatico (in base alla lingua)</string>
+    <string name="meteo_settings_clock_12">12 ore (AM/PM)</string>
+    <string name="meteo_settings_clock_24">24 ore</string>
+    <string name="meteo_settings_language">Lingua</string>
+
+    <string name="meteo_settings_refresh_interval_title">Intervallo di aggiornamento</string>
+    <string name="meteo_settings_refresh_interval_desc">Frequenza di aggiornamento di widget e app. Più frequente = dati più recenti, ma più batteria e rete. Manuale solo su richiesta.</string>
+    <string name="meteo_refresh_interval_15_min">15 min</string>
+    <string name="meteo_refresh_interval_30_min">30 min</string>
+    <string name="meteo_refresh_interval_1_hour">1 h</string>
+    <string name="meteo_refresh_interval_3_hours">3 h</string>
+    <string name="meteo_refresh_interval_6_hours">6 h</string>
+    <string name="meteo_refresh_interval_manual">Manuale</string>
+    <string name="meteo_settings_models_title">Modelli meteorologici</string>
+    <string name="meteo_settings_models_desc">Scegli i modelli da confrontare. Più modelli arricchiscono il confronto, ma richiedono più dati. Le modifiche vengono applicate insieme quando esci dalle Impostazioni.</string>
+    <string name="meteo_settings_models_min_warning">Deve rimanere attivo almeno un modello.</string>
+    <string name="meteo_settings_about_title">Informazioni</string>
+    <string name="meteo_settings_about_version">Versione %s</string>
+    <string name="meteo_settings_about_data_source">Dati meteorologici: Open-Meteo. MeteoCompare aggrega e trasforma questi dati per produrre confronti, scenari e indicatori.</string>
+    <string name="meteo_open_meteo_attribution">Dati: Open-Meteo · CC BY 4.0 · aggregati e trasformati da MeteoCompare</string>
+    <string name="meteo_open_meteo_attribution_open">Apri la licenza Open-Meteo</string>
+    <string name="meteo_open_meteo_link_label">Licenza Open-Meteo</string>
+    <string name="meteo_settings_about_models_credit">Modelli: AROME e ARPEGE di Météo-France, ICON di DWD, GFS, HRRR e AIGFS di NOAA, ECMWF e AIFS del Centro Europeo, UKMO del UK Met Office, GEM di Environment Canada, GSM di JMA, MET Nordic di MET Norway, HARMONIE di KNMI e DMI, ICON-CH di MeteoSwiss, ACCESS del Bureau of Meteorology (Australia), GRAPES di CMA (Cina).</string>
+    <string name="meteo_settings_bias_refresh_title">Monitoraggio del bias</string>
+    <string name="meteo_settings_bias_refresh_desc">Recupera fino a 3 settimane di storico D+1 per avviare l’affidabilità locale. I modelli senza archivio si calibrano gradualmente.</string>
+    <string name="meteo_settings_bias_refresh_action">Inizializza o aggiorna</string>
+    <string name="meteo_settings_bias_refresh_queued">Aggiornamento avviato. I giorni archiviati disponibili verranno elaborati in background; alcuni modelli potrebbero richiedere ancora una raccolta graduale.</string>
+    <string name="meteo_settings_privacy_title">Privacy</string>
+    <string name="meteo_settings_privacy_body">Questa app non utilizza analisi, tracciamento pubblicitario o annunci. Le ricerche dei luoghi e le previsioni vengono inviate a Open-Meteo con la località o le sue coordinate. Preferiti e impostazioni sono memorizzati localmente e possono essere inclusi nel backup Android o nel trasferimento del dispositivo quando la funzione è attiva.</string>
+    <string name="meteo_theme_system">Sistema</string>
+    <string name="meteo_theme_light">Chiaro</string>
+    <string name="meteo_theme_dark">Scuro</string>
+    <string name="meteo_language_system">Sistema</string>
+    <string name="meteo_language_french">Francese</string>
+    <string name="meteo_language_english">Inglese</string>
+    <string name="meteo_language_spanish">Spagnolo</string>
+    <string name="meteo_language_german">Tedesco</string>
+    <string name="meteo_language_italian">Italiano</string>
+    <string name="meteo_language_turkish">Turco</string>
+    <string name="meteo_language_russian">Russo</string>
+    <string name="meteo_language_system_short">SYS</string>
+    <string name="meteo_language_french_short">FR</string>
+    <string name="meteo_language_english_short">EN</string>
+    <string name="meteo_language_spanish_short">ES</string>
+    <string name="meteo_language_german_short">DE</string>
+    <string name="meteo_language_italian_short">IT</string>
+    <string name="meteo_language_turkish_short">TR</string>
+    <string name="meteo_language_russian_short">RU</string>
+
+    <string name="meteo_models_analysed_one">%d modello analizzato</string>
+    <string name="meteo_models_analysed_many">%d modelli analizzati</string>
+
+    <string name="meteo_models_unavailable">Modelli non disponibili</string>
+    <string name="meteo_no_daily_data">Nessun dato giornaliero</string>
+    <string name="meteo_forecast_error_no_today">Nessun dato di previsione per oggi</string>
+
+    <string name="meteo_metric_temperature">Temperatura</string>
+    <string name="meteo_metric_precipitation">Precipitazioni</string>
+    <string name="meteo_metric_wind">Vento</string>
+
+    <string name="meteo_model_sort_zone">Zona</string>
+    <string name="meteo_model_sort_family">Famiglia</string>
+    <string name="meteo_model_sort_finesse">Risoluzione</string>
+
+    <string name="meteo_chart_normals_legend_temp_max">Riferimento massimo su 10 anni</string>
+    <string name="meteo_chart_normals_legend_temp_min">Riferimento minimo su 10 anni</string>
+    <string name="meteo_chart_normals_legend_precip">Pioggia media su 10 anni</string>
+    <string name="meteo_chart_normals_legend_wind">Riferimento vento massimo su 10 anni</string>
+
+    <string name="meteo_widget_config_forecast_mode_conf_all">Convergenza dei modelli</string>
+    <string name="meteo_widget_config_forecast_mode_conf_all_note">Mostra la convergenza dei modelli per temperatura e pioggia negli stessi giorni.</string>
+
+    <string name="meteo_widget_confidence_now_short">Ora</string>
+
+    <string name="meteo_widget_metric_temperature">T°</string>
+    <string name="meteo_widget_metric_precipitation">Pioggia</string>
+    <string name="meteo_widget_metric_wind">Vento</string>
+
+    <string name="meteo_widget_error_not_configured">Configura
+la città</string>
+    <string name="meteo_widget_error_loading">Caricamento…</string>
+    <string name="meteo_widget_error_city_gone">Città
+rimossa</string>
+    <string name="meteo_widget_error_fetch">Nessun
+dato</string>
+
+    <string name="meteo_display_mode_hourly">Oraria</string>
+    <string name="meteo_display_mode_daily">Giornaliera</string>
+
+    <string name="meteo_no_hourly_data">Nessun dato orario</string>
+
+    <string name="meteo_updated_just_now">Ora</string>
+    <string name="meteo_updated_min_ago">%d min fa</string>
+    <string name="meteo_updated_hour_ago">%d h fa</string>
+    <string name="meteo_updated_day_ago">%d g fa</string>
+
+    <string name="meteo_chart_zoom_hint">Pizzica per ingrandire • Doppio tocco per reimpostare</string>
+    <string name="meteo_chart_zoom_a11y_zoomed">Grafico ingrandito, doppio tocco per reimpostare</string>
+
+    <string name="meteo_chart_not_enough_data">Dati insufficienti per calcolare una banda</string>
+    <string name="meteo_chart_confidence_band_desc">Più la banda è ampia, più i modelli divergono. Il colore mostra il livello di convergenza.</string>
+    <string name="meteo_chart_confidence_band_precip_desc">La banda mostra l’intervallo della quantità di precipitazione del motore selezionato. Il colore indica l’accordo tra le famiglie di modelli sulla probabilità di pioggia.</string>
+    <string name="meteo_chart_confidence_now">Convergenza ora: %d%%</string>
+    <string name="meteo_chart_confidence_ahead">a D+%1$d: %2$d%%</string>
+
+    <string name="meteo_precip_legend_light">debole</string>
+    <string name="meteo_precip_legend_moderate">moderata</string>
+    <string name="meteo_precip_legend_strong">forte</string>
+    <string name="meteo_precip_legend_very_strong">molto forte</string>
+
+    <string name="meteo_wind_legend_light">debole</string>
+    <string name="meteo_wind_legend_moderate">moderato</string>
+    <string name="meteo_wind_legend_strong">forte</string>
+    <string name="meteo_wind_legend_storm">tempesta</string>
+
+    <string name="meteo_temp_legend_above_normal">&gt; riferimento su 10 anni + %1$s</string>
+    <string name="meteo_temp_legend_below_normal">&lt; riferimento su 10 anni − %1$s</string>
+
+    <string name="meteo_var_temp_max">Temperatura massima</string>
+    <string name="meteo_var_temp_min">Temperatura minima</string>
+    <string name="meteo_today_summary_temp_min_short">Min</string>
+    <string name="meteo_today_summary_temp_max_short">Max</string>
+    <string name="meteo_var_wind_max">Vento massimo a %1$s</string>
+    <string name="meteo_var_wind_gust_max">Raffiche massime a %1$s</string>
+    <string name="meteo_var_precipitation">Precipitazioni</string>
+
+    <string name="meteo_refresh_success">Previsione aggiornata</string>
+    <string name="meteo_refresh_error">Aggiornamento non riuscito: %s</string>
+    <string name="meteo_toast_dismiss">Chiudi</string>
+    <string name="meteo_toast_city_added">%1$s aggiunta ai preferiti</string>
+    <string name="meteo_toast_city_add_error">Impossibile aggiungere %1$s ai preferiti</string>
+    <string name="meteo_toast_city_removed">%1$s rimossa dai preferiti</string>
+    <string name="meteo_toast_city_removed_generic">Città rimossa dai preferiti</string>
+    <string name="meteo_toast_city_removed_notification_warning">Città rimossa, ma non è stato possibile aggiornare le relative impostazioni di notifica.</string>
+    <string name="meteo_toast_city_remove_error">Impossibile rimuovere questa città</string>
+    <string name="meteo_toast_city_refresh_success">Previsione per %1$s aggiornata</string>
+    <string name="meteo_toast_refresh_all_success">Tutte le previsioni sono aggiornate</string>
+    <string name="meteo_toast_refresh_all_partial">Non è stato possibile aggiornare alcune città</string>
+    <string name="meteo_toast_refresh_all_error">Non è stato possibile aggiornare alcuna città: %1$s</string>
+    <string name="meteo_toast_theme_updated">Tema aggiornato</string>
+    <string name="meteo_toast_refresh_interval_updated">Intervallo di aggiornamento aggiornato</string>
+    <string name="meteo_toast_forecast_engine_updated">Motore di previsione aggiornato</string>
+    <string name="meteo_toast_models_updated">Selezione dei modelli meteo salvata</string>
+    <string name="meteo_toast_notifications_daily_enabled">Riepilogo meteo giornaliero attivato</string>
+    <string name="meteo_toast_notifications_daily_disabled">Riepilogo meteo giornaliero disattivato</string>
+    <string name="meteo_toast_notifications_time_updated">Ora del riepilogo giornaliero aggiornata</string>
+    <string name="meteo_toast_notifications_divergence_enabled">Avvisi di divergenza dei modelli attivati</string>
+    <string name="meteo_toast_notifications_divergence_disabled">Avvisi di divergenza dei modelli disattivati</string>
+    <string name="meteo_toast_notifications_change_enabled">Avvisi di variazione delle previsioni attivati</string>
+    <string name="meteo_toast_notifications_change_disabled">Avvisi di variazione delle previsioni disattivati</string>
+    <string name="meteo_toast_notifications_city_enabled">%1$s aggiunta alle città seguite per le notifiche</string>
+    <string name="meteo_toast_notifications_city_disabled">%1$s rimossa dalle città seguite per le notifiche</string>
+    <string name="meteo_toast_notifications_cities_updated">Città seguite per le notifiche aggiornate</string>
+    <string name="meteo_toast_notifications_schedule_warning">Impostazione salvata, ma non è stato possibile aggiornare la pianificazione delle notifiche. Verrà ritentata automaticamente.</string>
+    <string name="meteo_toast_notifications_permission_denied">Notifiche non attivate: autorizzazione negata</string>
+    <string name="meteo_toast_notification_settings_open_error">Impossibile aprire le impostazioni di notifica del sistema</string>
+    <string name="meteo_toast_widget_refresh_delayed">Impostazione salvata. Il widget si aggiornerà al prossimo aggiornamento.</string>
+    <string name="meteo_toast_settings_save_error">Impossibile salvare questa impostazione</string>
+    <string name="meteo_toast_action_error">Impossibile completare l’azione</string>
+    <string name="meteo_toast_open_link_error">Impossibile aprire questo link</string>
+    <string name="meteo_refresh_city_not_found">Città non trovata</string>
+    <string name="meteo_error_no_network">Nessuna connessione Internet</string>
+    <string name="meteo_error_timeout">Tempo massimo della richiesta scaduto</string>
+    <string name="meteo_error_server">Errore del server (HTTP %d)</string>
+    <string name="meteo_error_unknown">Errore sconosciuto</string>
+    <string name="meteo_error_model_out_of_range">Dati non disponibili per questo modello</string>
+    <string name="meteo_error_location_not_supported_by_model">Non supportata dal modello selezionato</string>
+    <string name="meteo_error_location_not_supported_by_models">Non supportata dai modelli selezionati</string>
+    <string name="meteo_error_no_model_available">Nessun dato di modello disponibile per questa città</string>
+    <string name="meteo_city_not_found_in_favorites">Città non trovata nei preferiti</string>
+
+    <string name="meteo_empty_favorites_title">Nessuna città</string>
+    <string name="meteo_empty_favorites_subtitle">Tocca + per aggiungerne una e confrontare le previsioni di più modelli.</string>
+    <string name="meteo_action_retry">Riprova</string>
+    <string name="meteo_action_remove_from_favorites">Rimuovi dai preferiti</string>
+    <string name="meteo_action_more_options">Opzioni</string>
+    <string name="meteo_precip_dry">Secco</string>
+    <string name="meteo_metric_home_temperature">Temperatura</string>
+    <string name="meteo_metric_home_precipitation">Precipitazioni</string>
+    <string name="meteo_metric_home_wind">Vento</string>
+    <string name="meteo_metric_home_gusts">Raffiche</string>
+    <string name="meteo_metric_agreement">%1$d%% di convergenza</string>
+    <string name="meteo_metric_precip_if_rain">%1$s se piove</string>
+    <string name="meteo_metric_gust_supporting">Raffica %1$s</string>
+    <string name="meteo_metric_precip_models_short">%1$d/%2$d modelli</string>
+    <string name="meteo_metric_precip_models_rain">%1$d di %2$d modelli</string>
+    <string name="meteo_metric_detail_wind">Vento</string>
+    <string name="meteo_metric_detail_gusts">Raffiche</string>
+    <string name="meteo_metric_precip_central_scenario">Scenario centrale</string>
+    <string name="meteo_metric_calc_engine_label">Motore scelto: %1$s</string>
+    <string name="meteo_metric_calc_engine_multi">Multiconsenso</string>
+    <string name="meteo_metric_calc_engine_calibration">Calibrazione</string>
+    <string name="meteo_metric_calc_engine_scenarios">Scenari</string>
+    <string name="meteo_metric_calc_engine_adaptive">Adattivo</string>
+
+    <string name="meteo_metric_calc_temperature_formula">T ≈ Σ(wᵢ × Tᵢ) / Σwᵢ</string>
+    <string name="meteo_metric_calc_wind_formula">V ≈ Σ(wᵢ × Vᵢ) / Σwᵢ</string>
+    <string name="meteo_metric_calc_rain_step_risk">1 · Stimare il rischio di pioggia</string>
+    <string name="meteo_metric_calc_rain_formula">P ≈ Σ(wᵢ × pᵢ) / Σwᵢ</string>
+    <string name="meteo_metric_calc_rain_step_scenario">2 · Scegliere lo scenario centrale</string>
+    <string name="meteo_metric_calc_chart_title">Confrontare i modelli</string>
+    <string name="meteo_metric_calc_chart_legend">Punti = previsioni dei modelli · linea scura = valore centrale · intervallo = minimo–massimo. L’accordo non è certezza.</string>
+    <string name="meteo_metric_calc_models_title">Valori per modello</string>
+    <string name="meteo_metric_calc_how_title">Come si calcola il risultato</string>
+    <string name="meteo_metric_calc_temperature">I modelli sono ponderati per famiglie e i valori estremi contano meno. Il motore scelto può modificare questa base.</string>
+    <string name="meteo_metric_calc_wind">Si combinano i massimi giornalieri di vento (o raffiche), bilanciando i pesi delle famiglie. Il motore può adattare questa base.</string>
+    <string name="meteo_metric_calc_rain_method">Ogni modello contribuisce secondo il proprio peso. Senza probabilità nativa, pᵢ vale 1 oltre 0,1 mm, altrimenti 0. Il motore può poi calibrare il rischio.</string>
+    <string name="meteo_metric_calc_rain_rule" formatted="false">P &lt; 50 % → 0 mm; P ≥ 50 % → quantità se piove. Decisione prima dell’arrotondamento.</string>
+    <string name="meteo_metric_calc_rain_probability">Rischio pioggia</string>
+    <string name="meteo_metric_calc_rain_wet_models">Modelli piovosi</string>
+    <string name="meteo_metric_calc_rain_expected">Quantità media probabilizzata: %1$s (rischio × quantità se piove)</string>
+    <string name="meteo_metric_calc_rain_conditional">Quantità se piove: %1$s</string>
+    <string name="meteo_metric_calc_rain_dry_rounding" formatted="false">Il rischio visualizzato è arrotondato al 50 %, ma il calcolo non arrotondato mantiene lo scenario asciutto.</string>
+    <string name="meteo_metric_calc_rain_dry_with_rain">Rischio &lt; 50 %: scenario asciutto anche se alcuni modelli prevedono pioggia.</string>
+    <string name="meteo_metric_calc_rain_dry">Scenario asciutto non significa pioggia impossibile.</string>
+    <string name="meteo_metric_calc_rain_wet">Scenario piovoso: quantità rappresentativa dei modelli con pioggia, non media di tutti.</string>
+    <string name="meteo_metric_calc_rain_probability_fallback">Rischio stimato dai modelli, non calibrato.</string>
+    <string name="meteo_metric_calc_rain_no_amount" formatted="false">Rischio ≥ 50 %, ma quantità ignota: 0 mm non significa rischio nullo.</string>
+    <string name="meteo_metric_calc_rain_probability_unknown">Rischio pioggia non disponibile.</string>
+    <string name="meteo_metric_calc_rain_agreement">Accordo fra famiglie: pioggia %1$s · quantità %2$s (non è il rischio).</string>
+    <string name="meteo_metric_calc_rain_points">Punti = accumuli dei modelli · linea scura = scenario centrale. Le percentuali sono le probabilità native massime del giorno.</string>
+    <string name="meteo_metric_calc_model_probability">P max %1$d %%</string>
+    <string name="meteo_metric_summary_average">Consenso centrale</string>
+    <string name="meteo_metric_summary_range">Intervallo %1$s</string>
+
+    <plurals name="meteo_metric_summary_models_count">
+        <item quantity="one">%d modello</item>
+        <item quantity="many">%d modelli</item>
+        <item quantity="other">%d modelli</item>
+    </plurals>
+    <string name="meteo_metric_summary_max_model_precip">Modello più alto %1$s %2$s</string>
+
+    <string name="meteo_search_city_placeholder">Cerca una città…</string>
+    <string name="meteo_search_no_results">Nessuna città trovata</string>
+
+    <string name="meteo_action_support_dev">Sostieni lo sviluppo</string>
+    <string name="meteo_donations_dialog_title">Sostieni lo sviluppo</string>
+    <string name="meteo_donations_dialog_body">MeteoCompare è gratuita, senza analisi, tracciamento pubblicitario o annunci. Se vuoi sostenere lo sviluppo:</string>
+    <string name="meteo_donations_dialog_disclaimer">Ai donatori non viene concesso alcun privilegio. Il codice sorgente e l’app restano identici per tutti.</string>
+    <string name="meteo_donations_liberapay_desc">Contributi periodici, adatti al software libero</string>
+    <string name="meteo_donations_github_sponsors_desc">Supporto ricorrente tramite GitHub Sponsors</string>
+    <string name="meteo_donations_kofi_desc">Donazione una tantum, «offrimi un caffè»</string>
+    <string name="meteo_donations_dialog_close">Chiudi</string>
+
+    <string name="meteo_a11y_confidence_high">Convergenza alta</string>
+    <string name="meteo_a11y_confidence_medium">Convergenza media</string>
+    <string name="meteo_a11y_confidence_low">Convergenza bassa</string>
+    <string name="meteo_a11y_open_confidence_explanation">%d%% di convergenza tra modelli, apri la spiegazione dettagliata</string>
+    <string name="meteo_a11y_temp_single">%1$s %2$s</string>
+    <string name="meteo_a11y_temp_range">tra %1$s e %2$s %3$s</string>
+    <string name="meteo_a11y_temp_with_confidence">%1$s, %2$s, %3$d percento</string>
+    <string name="meteo_a11y_no_rain">Nessuna pioggia prevista, convergenza del %d percento</string>
+    <string name="meteo_a11y_no_rain_no_convergence">Nessuna pioggia prevista</string>
+    <string name="meteo_a11y_rain_no_convergence">Pioggia prevista, tra %1$s e %2$s %3$s</string>
+    <string name="meteo_a11y_rain">Pioggia prevista, tra %1$s e %2$s %4$s, convergenza del %3$d percento</string>
+    <string name="meteo_a11y_models_divided">Modelli divisi sulla pioggia: %1$d su %2$d prevedono pioggia, tra %3$s e %4$s %5$s</string>
+    <string name="meteo_a11y_city_loading">Caricamento delle previsioni.</string>
+    <string name="meteo_a11y_city_error">Errore: %1$s.</string>
+    <string name="meteo_a11y_now_temp">Ora %1$s %2$s</string>
+    <string name="meteo_a11y_temperature_prefix">Temperatura</string>
+    <string name="meteo_a11y_overall_confidence">Convergenza complessiva del %d percento</string>
+    <string name="meteo_a11y_hourly_empty">Grafico vuoto, dati insufficienti</string>
+    <string name="meteo_a11y_hourly_template">Banda di convergenza oraria su %1$d giorni. Temperatura centrale di %2$s %7$s ora e %3$s %7$s alla fine dell’orizzonte. Divergenza tra modelli %4$s. Convergenza del %5$d percento ora e del %6$d percento a D più %1$d.</string>
+    <string name="meteo_a11y_divergence_strong">in forte aumento</string>
+    <string name="meteo_a11y_divergence_increasing">in aumento</string>
+    <string name="meteo_a11y_divergence_stable">complessivamente stabile</string>
+    <string name="meteo_a11y_today_summary_one">Riepilogo di oggi, %d modello analizzato</string>
+    <string name="meteo_a11y_today_summary_many">Riepilogo di oggi, %d modelli analizzati</string>
+    <string name="meteo_a11y_temp_max_label">Temperatura massima</string>
+    <string name="meteo_a11y_temp_min_label">Temperatura minima</string>
+    <string name="meteo_a11y_wind_max_label">Vento massimo a %1$s</string>
+    <string name="meteo_a11y_kmh_unit">chilometri orari</string>
+
+    <string name="meteo_confidence_explanation_title">Perché questa convergenza?</string>
+    <string name="meteo_confidence_explanation_invalid_date">Data non valida</string>
+    <string name="meteo_confidence_overall_label">Convergenza complessiva</string>
+    <string name="meteo_confidence_verdict_high">I modelli convergono nettamente. Questo descrive la loro coerenza, non garantisce ciò che verrà effettivamente osservato.</string>
+    <string name="meteo_confidence_verdict_medium">La convergenza dei modelli è parziale. I valori esatti restano incerti.</string>
+    <string name="meteo_confidence_verdict_low">I modelli divergono nettamente. Interpreta i valori esatti con cautela.</string>
+
+
+
+    <string name="meteo_confidence_precip_all_rain">Tutti prevedono pioggia: tra %1$s e %2$s %3$s</string>
+
+
+
+
+
+
+
+
+    <string name="meteo_confidence_section_why">Perché i modelli differiscono</string>
+    <string name="meteo_confidence_why_resolution_body">La risoluzione di un modello è la dimensione di ogni cella della griglia di calcolo. Più è fine, meglio il modello può rappresentare fenomeni locali come rovesci convettivi, effetti del rilievo o brezze marine. Ma ha un costo: i modelli ad altissima risoluzione richiedono molte risorse e hanno un orizzonte di previsione più breve.</string>
+    <string name="meteo_confidence_why_resolution_tip">Regola pratica: i modelli regionali descrivono più dettagli locali nel breve termine, mentre quelli globali coprono orizzonti più lunghi. Una griglia più fine da sola non garantisce una previsione migliore.</string>
+
+    <string name="meteo_weather_clear">Cielo sereno</string>
+    <string name="meteo_weather_mainly_clear">Prevalentemente sereno</string>
+    <string name="meteo_weather_partly_cloudy">Parzialmente nuvoloso</string>
+        <string name="meteo_weather_veiled">Cielo velato</string>
+<string name="meteo_weather_overcast">Coperto</string>
+    <string name="meteo_weather_fog">Nebbia</string>
+    <string name="meteo_weather_drizzle">Pioggia debole</string>
+    <string name="meteo_weather_rain">Pioggia</string>
+    <string name="meteo_weather_freezing_rain">Pioggia gelata</string>
+    <string name="meteo_weather_snow">Neve</string>
+    <string name="meteo_weather_rain_showers">Rovesci di pioggia</string>
+    <string name="meteo_weather_snow_showers">Rovesci di neve</string>
+    <string name="meteo_weather_thunderstorm">Temporale</string>
+    <string name="meteo_weather_unknown">Sconosciuto</string>
+
+    <string name="meteo_weather_legend_clear">Soleggiato</string>
+    <string name="meteo_weather_legend_partly_cloudy">Parzialmente nuvoloso</string>
+        <string name="meteo_weather_legend_veiled">Velato</string>
+<string name="meteo_weather_legend_overcast">Coperto</string>
+    <string name="meteo_weather_legend_rain">Pioggia</string>
+    <string name="meteo_weather_legend_snow">Neve</string>
+    <string name="meteo_weather_legend_thunderstorm">Temporale</string>
+
+    <string name="meteo_weather_legend_percent_note" formatted="false">La % sotto un’icona = copertura nuvolosa (nuvoloso/coperto) o probabilità di precipitazione (pioggia/neve/temporale).</string>
+
+    <string name="meteo_bias_chip_content_description">Questo modello %1$s %2$s di %3$s in media su %4$d giorni. Tocca per i dettagli.</string>
+
+    <string name="meteo_bias_verb_overestimates">sovrastima</string>
+    <string name="meteo_bias_verb_underestimates">sottostima</string>
+    <string name="meteo_bias_verb_neutral">rimane calibrato per</string>
+
+    <string name="meteo_bias_variable_temperature">temperatura massima</string>
+    <string name="meteo_bias_variable_precipitation">precipitazione totale</string>
+    <string name="meteo_bias_variable_wind_speed">vento massimo</string>
+
+    <string name="meteo_bias_sheet_eyebrow">%1$s  ·  %2$s  ·  %3$d giorni</string>
+    <string name="meteo_bias_sheet_variable_temperature">Bias della temperatura massima</string>
+    <string name="meteo_bias_sheet_variable_precipitation">Bias del totale di pioggia</string>
+    <string name="meteo_bias_sheet_variable_wind_speed">Bias del vento massimo</string>
+
+    <string name="meteo_bias_sheet_title_prefix">Deviazione media </string>
+    <string name="meteo_bias_sheet_title_suffix"> rispetto al riferimento storico.</string>
+
+    <string name="meteo_bias_history_preparing">Affidabilità locale in preparazione. Ogni giorno la previsione emessa il giorno prima (D+1) da ciascun modello viene confrontata con una rianalisi. I suoi indicatori compaiono dopo %1$d giorni confrontati; il contatore sotto il nome ne segue l’avanzamento.</string>
+    <string name="meteo_bias_history_partial">Indicatori di affidabilità disponibili per %1$d modelli su %2$d. Gli altri si completano ogni giorno; il contatore sotto il loro nome ne segue l’avanzamento.</string>
+    <string name="meteo_bias_history_best_progress">Modello più avanzato: %1$d/%2$d giorni confrontati.</string>
+    <string name="meteo_bias_history_fetch_action">Recupera la cronologia ora</string>
+    <string name="meteo_bias_history_fetch_requested">Recupero in background…</string>
+    <string name="meteo_bias_history_fetch_queued">Recupero in attesa…</string>
+
+    <string name="meteo_bias_chip_calibrating_content_description">Monitoraggio del bias in corso per questo modello: i dati storici non sono ancora sufficienti per valutarne l’accuratezza.</string>
+
+    <string name="meteo_bias_sparkline_label_past">%1$d g fa</string>
+    <string name="meteo_bias_sparkline_label_today">Oggi</string>
+
+    <string name="meteo_bias_sparkline_legend_observation">riferimento storico</string>
+    <string name="meteo_bias_sparkline_legend_forecast">previsione</string>
+
+    <string name="meteo_bias_explainer_opener">%1$s %2$s sistematicamente %3$s qui negli ultimi %4$d giorni.</string>
+    <string name="meteo_bias_explainer_calibrated">%1$s rimane vicino al riferimento storico per %2$s in questa località. Negli ultimi %3$d giorni D+1 disponibili, la deviazione media resta entro il rumore giornaliero.</string>
+
+    <string name="meteo_bias_stability_high">Il bias è coerente negli ultimi 30 giorni.</string>
+    <string name="meteo_bias_stability_moderate">Il bias è visibile ma moderato.</string>
+    <string name="meteo_bias_stability_not_significant">Deviazione vicina al rumore giornaliero.</string>
+
+    <string name="meteo_bias_reliability_title">Affidabilità locale D+1</string>
+    <string name="meteo_bias_reliability_local_index">Indice di affidabilità locale</string>
+    <string name="meteo_bias_reliability_score_suffix">/ 100</string>
+    <string name="meteo_bias_reliability_rank">Posizione locale %1$d / %2$d</string>
+    <string name="meteo_bias_reliability_score_explanation">Sintesi educativa delle previsioni acquisite il giorno precedente, confrontate con i dati storici di rianalisi Open-Meteo.</string>
+    <string name="meteo_bias_reliability_level_excellent">Eccellente</string>
+    <string name="meteo_bias_reliability_level_good">Buona</string>
+    <string name="meteo_bias_reliability_level_fair">Discreta</string>
+    <string name="meteo_bias_reliability_level_limited">Limitata</string>
+    <string name="meteo_bias_reliability_summary">%1$s ha un errore assoluto medio di %2$s per questa città. %3$s</string>
+    <string name="meteo_bias_reliability_summary_calibrated">Il bias con segno rimane ridotto.</string>
+    <string name="meteo_bias_reliability_summary_over">Rimane visibile una tendenza a sovrastimare.</string>
+    <string name="meteo_bias_reliability_summary_under">Rimane visibile una tendenza a sottostimare.</string>
+    <string name="meteo_bias_reliability_section_performance">Prestazioni locali</string>
+    <string name="meteo_bias_reliability_section_history">Previsione rispetto al riferimento</string>
+    <string name="meteo_bias_reliability_section_rain">Rilevamento delle precipitazioni</string>
+    <string name="meteo_bias_reliability_section_bias">Come leggere il bias</string>
+    <string name="meteo_bias_reliability_mae">Errore assoluto medio</string>
+    <string name="meteo_bias_reliability_rmse_support">RMSE %1$s · penalizza maggiormente gli errori grandi</string>
+    <string name="meteo_bias_reliability_mean_bias">Bias con segno</string>
+    <string name="meteo_bias_reliability_direction_calibrated">nessuna correzione sistematica</string>
+    <string name="meteo_bias_reliability_direction_over">tende a sovrastimare</string>
+    <string name="meteo_bias_reliability_direction_under">tende a sottostimare</string>
+    <string name="meteo_bias_reliability_close_days">Giorni vicini</string>
+    <string name="meteo_bias_reliability_close_days_support">errore minore o uguale a %1$s</string>
+    <string name="meteo_bias_reliability_variability">Variabilità</string>
+    <string name="meteo_bias_reliability_variability_support">dispersione degli errori giornalieri</string>
+    <string name="meteo_bias_reliability_recent_trend">Tendenza recente dell’errore</string>
+    <string name="meteo_bias_reliability_trend_improving">In miglioramento</string>
+    <string name="meteo_bias_reliability_trend_stable">Stabile</string>
+    <string name="meteo_bias_reliability_trend_declining">In peggioramento</string>
+    <string name="meteo_bias_reliability_trend_insufficient">Cronologia insufficiente</string>
+    <string name="meteo_bias_reliability_trend_values">%1$s → %2$s</string>
+    <string name="meteo_bias_reliability_baseline_title">Confronto con la media multimodello</string>
+    <string name="meteo_bias_reliability_baseline_similar">Accuratezza simile alla media</string>
+    <string name="meteo_bias_reliability_baseline_better">Errore inferiore del %1$d %%</string>
+    <string name="meteo_bias_reliability_baseline_worse">Errore superiore del %1$d %%</string>
+    <string name="meteo_bias_reliability_baseline_values">Questo modello: %1$s · media: %2$s</string>
+    <string name="meteo_bias_reliability_rain_detection">Giorni piovosi osservati rilevati</string>
+    <string name="meteo_bias_reliability_rain_false_alarms">Falsi allarmi di pioggia</string>
+    <string name="meteo_bias_reliability_rain_wet_days">Giorni piovosi</string>
+    <string name="meteo_bias_reliability_rain_misses">Eventi piovosi mancati</string>
+    <string name="meteo_bias_reliability_not_available">Non disponibile</string>
+    <string name="meteo_bias_reliability_rain_samples">%1$d giorni piovosi nel riferimento · %2$d previsti</string>
+    <string name="meteo_bias_reliability_rain_detection_support">%1$d giorni piovosi rilevati su %2$d nel riferimento</string>
+    <string name="meteo_bias_reliability_rain_false_alarms_support">%1$d falsi allarmi su %2$d giorni piovosi previsti</string>
+    <string name="meteo_bias_reliability_rain_misses_support">%1$d eventi mancati su %2$d giorni piovosi di riferimento</string>
+    <string name="meteo_bias_reliability_rain_volume_support">Riferimento %1$d · previsione %2$d</string>
+    <string name="meteo_bias_reliability_balance_under_badge">%1$d%% sotto</string>
+    <string name="meteo_bias_reliability_balance_close_badge">%1$d%% vicino</string>
+    <string name="meteo_bias_reliability_balance_over_badge">%1$d%% sopra</string>
+    <string name="meteo_bias_reliability_direction_balance">%1$d%% sopra · %2$d%% vicino · %3$d%% sotto</string>
+    <string name="meteo_bias_reliability_sample_coverage">Cronologia usata: %1$d giorni in una finestra di %2$d giorni.</string>
+    <string name="meteo_bias_reliability_method_note">Indice locale basato su previsioni D+1 salvate e rianalisi Open-Meteo su date confrontabili. Giorno piovoso da %1$s. Indicativo, non ufficiale.</string>
+    <string name="meteo_bias_chip_calibrating_progress_a11y">Calibrazione: %1$d di %2$d campioni raccolti</string>
+
+    <string name="meteo_sun_times_a11y">Alba alle %1$s, tramonto alle %2$s</string>
+    <string name="meteo_mini_forecast_a11y_no_data">Previsione a 24 h non disponibile</string>
+    <string name="meteo_mini_forecast_a11y_no_rain">Previsione a 24 h: tra %1$s e %2$s %3$s, nessuna pioggia prevista</string>
+    <string name="meteo_mini_forecast_a11y_with_rain">Previsione a 24 h: tra %1$s e %2$s %4$s, pioggia prevista per %3$d ore</string>
+
+    <string name="meteo_widget_config_forecast_mode_mini_12h">Mini previsione a 12 ore</string>
+    <string name="meteo_widget_config_forecast_mode_mini_12h_descr">Mostra le previsioni di temperatura e precipitazioni per le prossime 12 ore.</string>
+    <string name="meteo_widget_config_forecast_mode_heatmap_12h">Mappa di calore a 12 ore</string>
+    <string name="meteo_widget_config_forecast_mode_heatmap_12h_descr">Mostra una mappa di calore di 12 ore con icone meteo, temperature e intensità della pioggia.</string>
+    <string name="meteo_widget_config_forecast_mode_heatmap_trend_12h">Mappa di calore del trend a 12 ore</string>
+    <string name="meteo_widget_config_forecast_mode_heatmap_trend_12h_descr">Mostra una versione più moderna con icone meteo e una linea di tendenza più marcata.</string>
+    <string name="meteo_detail_table_model_header">Modello</string>
+    <string name="meteo_local_ranking_view_all">Vedi classifica</string>
+    <string name="meteo_local_ranking_sheet_title">Classifica locale</string>
+    <string name="meteo_local_ranking_sheet_explanation">I modelli vengono confrontati sulle stesse date comuni, quindi ordinati per punteggio di affidabilità locale e, in caso di parità, per errore assoluto medio.</string>
+    <string name="meteo_local_ranking_temperature_short">Temp. max</string>
+    <string name="meteo_local_ranking_precipitation_short">Pioggia tot.</string>
+    <string name="meteo_local_ranking_wind_short">Vento max</string>
+    <string name="meteo_local_ranking_selected_model">Modello visualizzato</string>
+    <string name="meteo_local_ranking_standard_support">MAE %1$s · bias %2$s</string>
+    <string name="meteo_local_ranking_rain_support">MAE %1$s · %2$d falsi allarmi</string>
+    <string name="meteo_local_ranking_empty_title">Classifica non disponibile</string>
+    <string name="meteo_local_ranking_empty_body">Servono almeno due modelli con 14 giorni comuni per classificare questa variabile.</string>
+    <string name="meteo_local_ranking_method_note">Classifica locale sulle stesse date (minimo 14). Indicativa, non è una valutazione ufficiale.</string>
+    <string name="meteo_local_ranking_open_content_description">Apri la classifica locale dei modelli</string>
+    <string name="meteo_forecast_tables_section">Previsioni dettagliate</string>
+    <string name="meteo_forecast_tables_subtitle">Confronta i modelli per variabile e orizzonte di previsione.</string>
+    <string name="meteo_timeline_title_hourly">Prossime 24 ore</string>
+    <string name="meteo_timeline_title_daily">Prossimi giorni</string>
+    <string name="meteo_timeline_subtitle_hourly">Punti di riferimento ogni ora</string>
+    <string name="meteo_timeline_subtitle_daily">Consenso dei modelli disponibili per i prossimi giorni</string>
+    <string name="meteo_timeline_layout_aria">Visualizzazione della cronologia</string>
+    <string name="meteo_timeline_layout_columns">Colonne</string>
+    <string name="meteo_timeline_show_ranges">Mostra intervalli</string>
+    <string name="meteo_timeline_layout_chrono">Linea temporale</string>
+    <string name="meteo_timeline_date_label">Data</string>
+    <string name="meteo_timeline_disagreement_hint">Il valore mostra la convergenza; le icone segnalano le variabili divergenti.</string>
+    <string name="meteo_timeline_convergence_info_title">Informazioni sulla convergenza</string>
+    <string name="meteo_timeline_convergence_open_info">Informazioni sul punteggio di convergenza</string>
+    <string name="meteo_timeline_now">Ora</string>
+    <string name="meteo_timeline_today">Oggi</string>
+    <string name="meteo_timeline_tomorrow">Domani</string>
+    <string name="meteo_timeline_tomorrow_at">Domani · %1$s</string>
+    <string name="meteo_timeline_precip_amount">%1$s %2$s</string>
+    <string name="meteo_timeline_precip_amount_if_rain">%1$s %2$s se piove</string>
+    <string name="meteo_timeline_wind_gust">Raffica %1$s %2$s</string>
+    <string name="meteo_wind_gust_abbreviation">R</string>
+    <string name="meteo_wind_table_legend">Vento a %1$s · R = raffiche · %2$s</string>
+    <string name="meteo_timeline_consensus_high">Convergenza alta</string>
+    <string name="meteo_timeline_consensus_medium">Convergenza media</string>
+    <string name="meteo_timeline_consensus_low">Convergenza bassa</string>
+    <string name="meteo_timeline_consensus_limited">Confronto limitato</string>
+    <string name="meteo_timeline_consensus_accessibility">%1$s: %2$d%%</string>
+    <string name="meteo_timeline_divergence_rain">Pioggia</string>
+    <string name="meteo_timeline_divergence_wind">Vento</string>
+    <string name="meteo_timeline_divergence_temperature">Temp.</string>
+    <string name="meteo_timeline_divergence_condition">Condizioni</string>
+    <string name="meteo_timeline_divergence_variables_accessibility">Variabili divergenti: %1$s</string>
+    <string name="meteo_section_state_expanded">Espanso</string>
+    <string name="meteo_section_state_collapsed">Compresso</string>
+    <string name="meteo_offline_data_title">Modalità offline</string>
+    <string name="meteo_offline_data_message">Dati salvati · %1$s</string>
+    <string name="meteo_offline_data_age_unknown">Ultimo aggiornamento sconosciuto</string>
+    <string name="meteo_offline_list_message">I dati salvati restano disponibili. Ogni città mostra l’ultimo aggiornamento.</string>
+    <string name="meteo_offline_saved_data_age_inline">Offline · %1$s</string>
+    <plurals name="meteo_forecast_insights_models">
+        <item quantity="one">%d modello</item>
+        <item quantity="many">%d modelli</item>
+        <item quantity="other">%d modelli</item>
+    </plurals>
+    <string name="meteo_forecast_insights_subtitle_hourly">Riepilogo delle prossime 24 ore · %1$s</string>
+    <string name="meteo_forecast_insights_subtitle_daily">Riepilogo dei prossimi giorni · %1$s</string>
+    <string name="meteo_forecast_insights_subtitle_generic">Riepilogo di tendenze e incertezze dei modelli</string>
+    <string name="meteo_forecast_insights_timeline_hint">Tocca un messaggio per visualizzarne l’orario nella cronologia.</string>
+    <string name="meteo_forecast_insights_title">Da ricordare</string>
+    <string name="meteo_forecast_insight_level_alert">Attenzione</string>
+    <string name="meteo_forecast_insight_level_watch">Da monitorare</string>
+    <string name="meteo_forecast_insight_level_info">Cambiamento rilevante</string>
+    <string name="meteo_forecast_insight_level_positive">Previsione stabile</string>
+    <string name="meteo_forecast_insight_title_high_agreement">Modelli coerenti nel breve termine</string>
+    <string name="meteo_forecast_insight_detail_high_agreement">Poca dispersione nei primi passi temporali.</string>
+    <string name="meteo_forecast_insight_title_weather_worsening">Tempo in peggioramento</string>
+    <string name="meteo_forecast_insight_title_weather_change">Tempo in cambiamento</string>
+    <string name="meteo_forecast_insight_title_weather_improving">Tempo in miglioramento</string>
+    <string name="meteo_forecast_insight_title_weather_fog">Nebbia prevista</string>
+    <string name="meteo_forecast_insight_title_weather_thunderstorm">Rischio di temporali</string>
+    <string name="meteo_forecast_insight_title_weather_freezing_rain">Rischio di pioggia gelata</string>
+    <string name="meteo_forecast_insight_title_weather_snow">Neve possibile</string>
+    <string name="meteo_forecast_insight_detail_weather_transition">%1$s → %2$s</string>
+    <string name="meteo_forecast_insight_metric_consensus">%1$d%% di convergenza</string>
+    <string name="meteo_forecast_insight_metric_probability">%1$d%%</string>
+    <string name="meteo_forecast_insight_metric_model_ratio">%1$d/%2$d modelli</string>
+    <string name="meteo_forecast_insight_metric_coverage">%1$d/%2$d modelli</string>
+    <string name="meteo_forecast_insight_metric_wind">%1$s %2$s</string>
+    <string name="meteo_forecast_insight_metric_temperature_range">%1$s%3$s → %2$s%3$s</string>
+    <string name="meteo_forecast_insight_title_disagreement">Previsione incerta</string>
+    <string name="meteo_forecast_insight_title_disagreement_multiple">Previsione molto incerta</string>
+    <string name="meteo_forecast_insight_title_disagreement_rain">Divergenza sulla pioggia</string>
+    <string name="meteo_forecast_insight_title_disagreement_wind">Divergenza sul vento</string>
+    <string name="meteo_forecast_insight_title_disagreement_temperature">Divergenza sulla temperatura</string>
+    <string name="meteo_forecast_insight_title_disagreement_condition">Condizioni meteorologiche incerte</string>
+    <string name="meteo_forecast_insight_detail_disagreement">Gli scenari si disperdono chiaramente in questo momento.</string>
+    <string name="meteo_forecast_insight_detail_disagreement_multiple">I modelli differiscono su più variabili.</string>
+    <string name="meteo_forecast_insight_detail_disagreement_rain">Gli scenari differiscono sulla presenza o sull’intensità della pioggia.</string>
+    <string name="meteo_forecast_insight_detail_disagreement_wind">La dispersione della velocità del vento tra i modelli diventa significativa.</string>
+    <string name="meteo_forecast_insight_detail_disagreement_temperature">L’intervallo di temperatura si amplia sensibilmente.</string>
+    <string name="meteo_forecast_insight_detail_disagreement_condition">I modelli non concordano sulla condizione meteorologica dominante.</string>
+    <string name="meteo_forecast_insight_title_rain_likely">Pioggia probabile</string>
+    <string name="meteo_forecast_insight_title_rain_strengthening">Pioggia sempre più probabile</string>
+    <string name="meteo_forecast_insight_title_rain_uncertain">Pioggia incerta</string>
+    <string name="meteo_forecast_insight_detail_rain_strengthening">Il segnale si rafforza nelle prossime ore.</string>
+    <string name="meteo_forecast_insight_detail_rain_persistent">Il segnale persiste fino alle %1$s.</string>
+    <string name="meteo_forecast_insight_detail_rain_likely_short">Un segnale forte ma isolato.</string>
+    <string name="meteo_forecast_insight_detail_rain_thunderstorm">Uno scenario temporalesco emerge chiaramente.</string>
+    <string name="meteo_forecast_insight_detail_rain_freezing">Un rischio di pioggia gelata emerge chiaramente.</string>
+    <string name="meteo_forecast_insight_detail_rain_snow">Uno scenario nevoso emerge chiaramente.</string>
+    <string name="meteo_forecast_insight_detail_rain_uncertain_persistent">L’incertezza persiste fino alle %1$s.</string>
+    <string name="meteo_forecast_insight_title_wind_rising">Vento in aumento sensibile</string>
+    <string name="meteo_forecast_insight_title_wind_strong">Vento sostenuto</string>
+    <string name="meteo_forecast_insight_title_wind_very_strong">Vento molto forte</string>
+    <string name="meteo_forecast_insight_detail_wind_rising_short">Si sviluppa rapidamente un picco.</string>
+    <string name="meteo_forecast_insight_detail_wind_strong">I livelli restano elevati per più passi temporali.</string>
+    <string name="meteo_forecast_insight_detail_wind_peak">È previsto un picco marcato.</string>
+    <string name="meteo_local_reliability_title">Convergenza e affidabilità storica</string>
+    <string name="meteo_local_reliability_subtitle_with_confidence">Convergenza attuale: %1$d%% · %2$d famiglie indipendenti</string>
+    <string name="meteo_local_reliability_subtitle_models">%1$d famiglie indipendenti confrontate</string>
+    <string name="meteo_local_reliability_best_model">Miglior modello locale</string>
+    <string name="meteo_detail_tab_conditions">Condizioni</string>
+    <string name="meteo_detail_tab_temperature">Temperatura</string>
+    <string name="meteo_detail_tab_precipitation">Pioggia</string>
+    <string name="meteo_detail_tab_wind">Vento</string>
+    <string name="meteo_detail_no_data">Nessun dato disponibile per questa vista.</string>
+    <string name="meteo_forecast_insight_title_stable_compact">Nulla di rilevante nelle prossime 24 ore</string>
+    <string name="meteo_forecast_insight_detail_stable_compact">I modelli restano nel complesso coerenti.</string>
+    <string name="meteo_forecast_insight_metric_probability_range">%1$d–%2$d%%</string>
+    <string name="meteo_forecast_insight_metric_wind_range">%1$s–%2$s %3$s</string>
+    <string name="meteo_forecast_insight_metric_temperature_scenarios">%1$s–%2$s%3$s</string>
+    <string name="meteo_forecast_insight_detail_rain_fused_uncertainty">Emerge un episodio, ma intensità o tempistica variano tra i modelli.</string>
+    <string name="meteo_forecast_insight_detail_rain_thunderstorm_uncertain">Emerge un rischio di temporali, con tempistica ancora incerta.</string>
+    <string name="meteo_forecast_insight_title_temperature_frost">Rischio di gelo</string>
+
+
+    <string name="meteo_forecast_insight_title_temperature_uncertain">Temperatura incerta</string>
+    <string name="meteo_forecast_insight_title_temperature_unusual_cooling">Raffreddamento insolito</string>
+    <string name="meteo_forecast_insight_title_temperature_unusual_warming">Riscaldamento insolito</string>
+    <string name="meteo_forecast_insight_detail_temperature_frost">Le temperature potrebbero raggiungere o scendere sotto %1$s.</string>
+
+    <string name="meteo_forecast_insight_detail_temperature_uncertain">Gli scenari dei modelli mostrano un ampio intervallo di temperature.</string>
+    <string name="meteo_forecast_insight_detail_temperature_unusual">Un cambiamento insolito per questa ora del giorno.</string>
+    <string name="meteo_forecast_insight_metric_precipitation">%1$s %2$s</string>
+    <string name="meteo_forecast_insight_metric_precipitation_range">%1$s–%2$s %3$s</string>
+    <string name="meteo_timeline_event_marker_precipitation">Episodio di pioggia</string>
+    <string name="meteo_timeline_event_marker_wind">Episodio di vento</string>
+    <string name="meteo_timeline_event_marker_temperature">Episodio di temperatura</string>
+    <string name="meteo_timeline_event_marker_weather">Cambiamento del tempo</string>
+    <string name="meteo_timeline_event_marker_uncertainty">Previsione incerta</string>
+    <string name="meteo_model_coverage_france">Francia</string>
+    <string name="meteo_model_coverage_europe">Europa</string>
+    <string name="meteo_model_coverage_united_states">Stati Uniti</string>
+    <string name="meteo_model_coverage_global">Globale</string>
+    <string name="meteo_model_horizon_days">%1$d g</string>
+    <string name="meteo_model_horizon_days_decimal">%1$.1f g</string>
+    <string name="meteo_model_horizon_hours">%1$d h</string>
+
+    <plurals name="meteo_home_locations_followed">
+        <item quantity="one">%d località seguita</item>
+        <item quantity="many">%d località seguite</item>
+        <item quantity="other">%d località seguite</item>
+    </plurals>
+    <string name="meteo_home_cloud_cover">Copertura nuvolosa %d%%</string>
+    <string name="meteo_home_agreement_label">Convergenza</string>
+    <plurals name="meteo_home_scenarios_count">
+        <item quantity="one">%d scenario</item>
+        <item quantity="many">%d scenari</item>
+        <item quantity="other">%d scenari</item>
+    </plurals>
+    <string name="meteo_home_scenario_gust_short">raffiche %1$s</string>
+    <string name="meteo_home_scenarios_show">Mostra scenari meteorologici</string>
+    <string name="meteo_home_scenarios_hide">Nascondi scenari meteorologici</string>
+    <string name="meteo_home_scenario_clear">Asciutto e prevalentemente sereno</string>
+    <string name="meteo_home_scenario_variable_sky">Asciutto con nuvolosità variabile</string>
+    <string name="meteo_home_scenario_dry_unspecified">Asciutto, condizioni del cielo non disponibili</string>
+    <string name="meteo_home_scenario_overcast">Asciutto e prevalentemente coperto</string>
+    <string name="meteo_home_scenario_showers_early">Rovesci all’inizio del periodo</string>
+    <string name="meteo_home_scenario_showers_middle">Rovesci verso metà periodo</string>
+    <string name="meteo_home_scenario_showers_late">Rovesci più tardi</string>
+    <string name="meteo_home_scenario_showers_throughout">Rovesci nel corso del periodo</string>
+    <string name="meteo_home_scenario_rain_early">Pioggia soprattutto all’inizio</string>
+    <string name="meteo_home_scenario_rain_middle">Pioggia verso metà periodo</string>
+    <string name="meteo_home_scenario_rain_late">Pioggia soprattutto più tardi</string>
+    <string name="meteo_home_scenario_rain_throughout">Pioggia nel corso del periodo</string>
+    <string name="meteo_home_scenario_snow">Scenario di neve</string>
+    <string name="meteo_home_scenario_freezing_rain">Rischio di pioggia gelata</string>
+    <string name="meteo_home_scenario_thunderstorm">Scenario temporalesco</string>
+    <string name="meteo_home_scenario_other">Altre varianti</string>
+
+    <string name="meteo_forecast_evolution_title">Evoluzione della previsione</string>
+    <string name="meteo_forecast_evolution_subtitle">Confronto con previsioni salvate ~24 / 48 / 72 h prima</string>
+    <string name="meteo_forecast_evolution_loading">Lettura dello storico locale…</string>
+    <string name="meteo_forecast_evolution_loading_detail">Lo storico viene letto in background senza bloccare la previsione attuale.</string>
+    <string name="meteo_forecast_evolution_view_models">Vedi modelli</string>
+    <string name="meteo_forecast_evolution_model_direction">%1$d modelli su %2$d seguono la tendenza da H−%3$d</string>
+    <string name="meteo_forecast_evolution_method_hint">H−N = previsioni salvate circa 24, 48 o 72 h prima. Stesso gruppo di modelli; dati mancanti esclusi. Tendenze indicative.</string>
+    <string name="meteo_forecast_evolution_now">Attuale</string>
+    <string name="meteo_forecast_evolution_day_ago_short">H−%1$d</string>
+    <string name="meteo_forecast_evolution_sheet_title">Evoluzione per modello</string>
+    <string name="meteo_forecast_evolution_sheet_subtitle">%1$s · attuale vs H−%2$d</string>
+    <string name="meteo_forecast_evolution_model">Modello</string>
+    <string name="meteo_forecast_evolution_previous">Prima</string>
+    <string name="meteo_forecast_evolution_temp_up">Scenario più caldo</string>
+    <string name="meteo_forecast_evolution_temp_down">Scenario più fresco</string>
+    <string name="meteo_forecast_evolution_precip_up">Scenario più piovoso</string>
+    <string name="meteo_forecast_evolution_precip_down">Scenario più secco</string>
+    <string name="meteo_forecast_evolution_wind_up">Vento rivisto al rialzo</string>
+    <string name="meteo_forecast_evolution_wind_down">Vento rivisto al ribasso</string>
+    <string name="meteo_forecast_evolution_volatile">Revisioni discordanti tra i modelli</string>
+    <string name="meteo_forecast_evolution_stable">Previsione nel complesso stabile</string>
+    <string name="meteo_forecast_evolution_insufficient">Modelli confrontabili insufficienti</string>
+    <string name="meteo_forecast_evolution_highlight_temp_up">La temperatura prevista è in aumento</string>
+    <string name="meteo_forecast_evolution_highlight_temp_down">La temperatura prevista è in diminuzione</string>
+    <string name="meteo_forecast_evolution_highlight_precip_up">Lo scenario di pioggia si rafforza</string>
+    <string name="meteo_forecast_evolution_highlight_precip_down">Lo scenario di pioggia si indebolisce</string>
+    <string name="meteo_forecast_evolution_highlight_wind_up">Lo scenario ventoso si rafforza</string>
+    <string name="meteo_forecast_evolution_highlight_wind_down">Il vento previsto si attenua</string>
+    <string name="meteo_forecast_evolution_highlight_volatile">I modelli rivedono la previsione in direzioni diverse</string>
+    <string name="meteo_forecast_evolution_highlight_detail">%1$d/%2$d modelli si muovono nella stessa direzione da H−%3$d</string>
+    <string name="meteo_forecast_evolution_highlight_detail_volatile">%1$d modelli confrontabili, senza una chiara direzione dominante da H−%2$d</string>
+    <string name="meteo_forecast_evolution_history_building">Creazione dello storico locale</string>
+
+    <string name="meteo_forecast_evolution_history_building_detail">Le previsioni vengono salvate localmente. Il primo confronto appare dopo circa 24 h, senza richieste di rete aggiuntive.</string>
+
+    <string name="meteo_forecast_evolution_model_direction_volatile">%1$d modelli confrontabili, senza direzione dominante da H−%2$d</string>
+
+    <string name="meteo_forecast_evolution_metric_temperature_max">T° max</string>
+
+    <string name="meteo_forecast_evolution_metric_precipitation_sum">Pioggia tot.</string>
+
+    <string name="meteo_forecast_evolution_metric_wind_max">Vento max</string>
+
+    <string name="meteo_forecast_evolution_metric_a11y">%1$s: %2$s</string>
+
+    <string name="meteo_action_activate_marine">Attiva Mare / costa</string>
+    <string name="meteo_action_refresh_marine">Aggiorna Mare / costa</string>
+    <string name="meteo_marine_enabled">Modalità Mare / costa attivata</string>
+    <string name="meteo_marine_refreshed">Dati Mare / costa aggiornati</string>
+    <string name="meteo_marine_not_coastal">Non è stato trovato alcun punto di griglia marino affidabile entro %1$s da questa città.</string>
+    <string name="meteo_marine_error">Impossibile caricare i dati marini: %1$s</string>
+    <string name="meteo_marine_title">Mare / costa</string>
+    <string name="meteo_marine_intro">Onde, swell, mare e maree</string>
+    <string name="meteo_marine_current_conditions">Condizioni attuali</string>
+    <string name="meteo_marine_distance">Dati marini a %1$s %2$s</string>
+    <string name="meteo_marine_wave_height">Altezza onde</string>
+    <string name="meteo_marine_wave_period">Periodo</string>
+    <string name="meteo_marine_swell_height">Swell</string>
+    <string name="meteo_marine_sea_temp">Temp. mare</string>
+    <string name="meteo_marine_wave_evolution">Evoluzione onde</string>
+    <string name="meteo_marine_next_48h">48 h</string>
+    <string name="meteo_marine_daily_outlook">7 giorni</string>
+    <string name="meteo_marine_tides">Maree</string>
+    <string name="meteo_marine_tides_intro">Alte/basse maree stimate nelle 72 h</string>
+    <string name="meteo_marine_unavailable">Non disponibile</string>
+    <string name="meteo_marine_trend_rising">In aumento</string>
+    <string name="meteo_marine_trend_falling">In diminuzione</string>
+    <string name="meteo_marine_trend_steady">Quasi stabile</string>
+    <string name="meteo_marine_current_level">Livello ora</string>
+    <string name="meteo_marine_reference_msl">Livello medio del mare (MSL)</string>
+    <string name="meteo_marine_next_extremum">Prossima marea</string>
+    <string name="meteo_marine_high_water">Alta marea</string>
+    <string name="meteo_marine_low_water">Bassa marea</string>
+    <string name="meteo_marine_tide_unavailable">Dati insufficienti</string>
+    <string name="meteo_marine_tide_range_short">Escursione</string>
+    <string name="meteo_marine_next_24h">24 h</string>
+    <string name="meteo_marine_tide_datum_note">Livelli rispetto al livello medio del mare (MSL), non allo zero idrografico di un porto.</string>
+    <string name="meteo_marine_disclaimer">Solo indicativo — non usare per navigazione.</string>
+    <string name="meteo_marine_source">Fonte: Open-Meteo Marine API</string>
+    <string name="meteo_marine_chart_unavailable">Grafico non disponibile: dati insufficienti.</string>
+
+    <string name="meteo_settings_about_marine">Mare / costa: onde, swell, temperatura e livello del mare via Open-Meteo Marine. Livelli indicativi, non per la navigazione.</string>
+
+    <string name="meteo_historical_confidence_title">Affidabilità storica locale</string>
+    <string name="meteo_historical_confidence_meta">Prestazioni D+1 osservate · %1$d famiglie</string>
+    <string name="meteo_home_scenario_family_support">%1$d%% di supporto</string>
+    <string name="meteo_metric_precip_probability_only">Rischio pioggia %1$d%%</string>
+
+    <string name="meteo_settings_forecast_engine_title">Motore di previsione</string>
+    <string name="meteo_settings_forecast_engine_desc">Scegli come MeteoCompare trasforma i modelli in una previsione centrale. Il motore selezionato controlla Home, widget e Dettagli.</string>
+    <string name="meteo_forecast_engine_multi_consensus">Multi-consenso</string>
+    <string name="meteo_forecast_engine_multi_consensus_desc">Aggregazione robusta per famiglie di modelli, resistente ai valori isolati.</string>
+    <string name="meteo_forecast_engine_calibration">Calibrazione</string>
+    <string name="meteo_forecast_engine_calibration_desc">Corregge i bias locali e regola i pesi usando lo storico osservato; torna automaticamente al multi-consenso se lo storico non è sufficiente.</string>
+    <string name="meteo_forecast_engine_scenarios">Scenari</string>
+    <string name="meteo_forecast_engine_scenarios_desc">Rileva gruppi di previsione distinti e privilegia lo scenario dominante invece di mediare scenari incompatibili.</string>
+    <string name="meteo_forecast_engine_adaptive">Adattivo</string>
+    <string name="meteo_forecast_engine_adaptive_desc">Sceglie dinamicamente tra consenso robusto, calibrazione e scenari in base a dati, storico e multimodalità.</string>
+    <!-- Vue graphique 7 jours -->
+    <string name="meteo_graphic_view_title">Vista grafica</string>
+    <string name="meteo_graphic_view_open">Apri vista grafica</string>
+    <string name="meteo_graphic_view_intro">Esplora i prossimi 10 giorni ora per ora</string>
+    <string name="meteo_graphic_view_subtitle">10 giorni · ora per ora</string>
+    <string name="meteo_graphic_view_touch_hint">Tocca un’ora sul grafico per visualizzare i valori dettagliati.</string>
+    <string name="meteo_graphic_view_show_convergence">Mostra convergenza</string>
+    <string name="meteo_graphic_view_no_data">Dati orari non disponibili.</string>
+    <string name="meteo_graphic_view_central_forecast">Previsione centrale</string>
+    <string name="meteo_graphic_view_models_count">%1$d modelli</string>
+    <string name="meteo_graphic_view_temperature">Temperatura</string>
+    <string name="meteo_graphic_view_rain">Pioggia</string>
+    <string name="meteo_graphic_view_wind">Vento</string>
+    <string name="meteo_graphic_view_gust_short">raff.</string>
+    <string name="meteo_graphic_view_gusts">Raffiche</string>
+    <string name="meteo_graphic_view_dispersion">Dispersione min–max</string>
+    <string name="meteo_graphic_view_night">Notte</string>
+    <string name="meteo_graphic_view_divergence">Divergenza</string>
+    <string name="meteo_graphic_view_strong_agreement">Accordo forte</string>
+    <string name="meteo_graphic_view_time">Tempo</string>
+    <string name="meteo_graphic_view_hour_day">ora · giorno</string>
+    <string name="meteo_graphic_view_day_hour">giorno · ora</string>
+    <string name="meteo_graphic_view_vigilance">Allerte</string>
+    <string name="meteo_graphic_view_official">ufficiale</string>
+    <string name="meteo_graphic_view_no_vigilance">Nessuna allerta nel periodo visualizzato</string>
+
+    <string name="meteo_engine_comparison_title">Confronto motori</string>
+    <string name="meteo_engine_comparison_intro">Visualizza come i quattro motori interpretano gli stessi modelli e individua subito i giorni in cui le previsioni divergono.</string>
+    <string name="meteo_engine_comparison_selected">Motore attivo: %1$s</string>
+    <string name="meteo_engine_comparison_metric">Variabile confrontata</string>
+    <string name="meteo_engine_comparison_divergence_title">Sequenza delle divergenze</string>
+    <string name="meteo_engine_comparison_divergence_desc">Ogni giorno riassume lo scarto tra i quattro motori per temperatura, pioggia, vento e nuvolosità.</string>
+    <string name="meteo_engine_divergence_variable_temperature">Temperatura</string>
+    <string name="meteo_engine_divergence_variable_rain">Pioggia</string>
+    <string name="meteo_engine_divergence_variable_wind">Vento</string>
+    <string name="meteo_engine_divergence_variable_cloud">Nuvole</string>
+    <string name="meteo_engine_comparison_details_title">Dettaglio giornaliero</string>
+    <string name="meteo_engine_comparison_science_note">Intervalli e scarti sono descrittivi, non probabilità calibrate. La convergenza resta calcolata dalle uscite grezze dei modelli.</string>
+    <string name="meteo_engine_comparison_chart_scroll_hint">Scorri orizzontalmente per esplorare i giorni</string>
+    <string name="meteo_engine_comparison_chart_spread">Scarto tra motori: %1$s</string>
+    <string name="meteo_engine_comparison_not_enough_data">Dati insufficienti per tracciare le curve.</string>
+    <string name="meteo_engine_comparison_open">Apri confronto motori</string>
+    <string name="meteo_engine_divergence_low">Scarto ridotto</string>
+    <string name="meteo_engine_divergence_medium">Scarto moderato</string>
+    <string name="meteo_engine_divergence_high">Scarto marcato</string>
+    <string name="meteo_engine_metric_temp_max">T° max</string>
+    <string name="meteo_engine_metric_temp_min">T° min</string>
+    <string name="meteo_engine_metric_precipitation">Pioggia</string>
+    <string name="meteo_engine_metric_wind">Vento</string>
+    <string name="meteo_engine_metric_gust">Raffiche</string>
+    <string name="meteo_engine_metric_cloud">Nuvole</string>
+
+    <string name="meteo_engine_table_metric">Misura</string>
+    <string name="meteo_engine_table_probability">Rischio pioggia</string>
+    <string name="meteo_engine_table_expected_rain">Pioggia attesa</string>
+    <string name="meteo_engine_table_condition">Condizioni</string>
+    <string name="meteo_forecast_evolution_stable_axis">Zona stabile ± %1$s</string>
+    <string name="meteo_forecast_evolution_notable_axis">Soglia rilevante ± %1$s</string>
+
+    <string name="meteo_action_how_it_works">Come funziona MeteoCompare</string>
+    <string name="meteo_help_title">Come funziona MeteoCompare?</string>
+    <string name="meteo_help_contents_menu_title">Indice</string>
+    <string name="meteo_help_menu_models">Modelli meteo</string>
+    <string name="meteo_help_menu_engines">Quattro metodi</string>
+    <string name="meteo_help_menu_conditions">Condizioni</string>
+    <string name="meteo_help_menu_statuses">Stati delle icone</string>
+    <string name="meteo_help_menu_agreement">Convergenza</string>
+    <string name="meteo_help_menu_sunshine">Sole</string>
+    <string name="meteo_help_subtitle">Confronta più modelli meteo per capire meglio convergenze, divergenze e incertezza.</string>
+    <string name="meteo_help_section_1_title">Fonti dei modelli</string>
+    <string name="meteo_help_section_1_body">MeteoCompare confronta le previsioni di più modelli, disponibili anche tramite Open-Meteo (AROME, ICON, ECMWF, GFS…). Ogni modello è una simulazione, non un dato osservato certo. I modelli della stessa famiglia non contano come pareri del tutto indipendenti.</string>
+    <string name="meteo_help_section_2_title">4 motori di calcolo</string>
+    <string name="meteo_help_section_2_body">Per i valori numerici (temperatura, pioggia, vento…) quattro strategie usano le previsioni disponibili. Producono un valore centrale e, quando possibile, un intervallo di dispersione, senza modificare i dati originali.</string>
+    <string name="meteo_help_engine_multi_title">Multi-consensus</string>
+    <string name="meteo_help_engine_multi_body">Consenso robusto tra modelli per ricavare un valore centrale e un intervallo plausibile.</string>
+    <string name="meteo_help_engine_calibration_title">Calibrazione</string>
+    <string name="meteo_help_engine_calibration_body">Corregge alcuni bias storici locali quando è disponibile abbastanza archivio.</string>
+    <string name="meteo_help_engine_scenarios_title">Scenari</string>
+    <string name="meteo_help_engine_scenarios_body">Mette in evidenza più evoluzioni possibili invece di un solo valore medio.</string>
+    <string name="meteo_help_engine_adaptive_title">Adattivo</string>
+    <string name="meteo_help_engine_adaptive_body">Combina dinamicamente gli altri tre motori in base al contesto e alla qualità dei dati.</string>
+    <string name="meteo_help_section_3_title">Condizioni meteo</string>
+    <string name="meteo_help_section_3_body">L’icona meteo segue un calcolo diverso da quello dei valori numerici: il motore interpreta ogni modello separatamente, poi cerca un accordo tra famiglie indipendenti. Per giorno e notte aggrega le ore in base alla durata reale e segnala periodi incompleti.</string>
+    <string name="meteo_help_hierarchical_dry">Senza precipitazioni</string>
+    <string name="meteo_help_hierarchical_dry_body">Il motore distingue poi tra sereno, poco nuvoloso, parzialmente nuvoloso, coperto o nebbia a partire dai segnali disponibili.</string>
+    <string name="meteo_help_hierarchical_precip">Precipitazioni</string>
+    <string name="meteo_help_hierarchical_precip_body">Le situazioni piovose o invernali vengono prima raggruppate e poi risolte tra pioggia, pioviggine, neve, pioggia gelata, rovesci o temporali.</string>
+    <string name="meteo_help_hierarchical_note" formatted="false">Esempio schematico di voti tra famiglie (72% / 28%), non una probabilità di pioggia. Un codice WMO giornaliero può indicare il fenomeno più intenso e non quello dominante.</string>
+    <string name="meteo_help_section_4_title">Accordo tra modelli</string>
+    <string name="meteo_help_section_4_body">La convergenza misura l’accordo tra modelli, non la probabilità di una previsione corretta. Tocca l’indicatore circolare di convergenza nei dettagli del giorno per aprire la spiegazione. Il punteggio globale è la media delle dimensioni disponibili tra sette: temperature massima e minima, presenza e quantità di precipitazioni, vento medio massimo, raffiche massime e tipo massimo di precipitazione WMO (escluso il tempo asciutto).\n\nScorri la matrice oraria e seleziona un’ora per consultare i valori e gli strati nuvolosi. I grafici confrontano i modelli con il valore centrale del motore scelto. La probabilità di pioggia è distinta dall’accordo sulla presenza o quantità.\n\nGli intervalli min–max (pressione, umidità, punto di rugiada, nubi, ecc.) descrivono la dispersione, non intervalli di probabilità. Temperatura percepita, condizioni, CAPE e soleggiamento aggiungono informazioni. Gli UV e l’affidabilità storica hanno origine o significato diversi. Un trattino indica un accordo non calcolabile, non un valore nullo.</string>
+    <string name="meteo_help_convergence_strong_title">Convergenza forte</string>
+    <string name="meteo_help_convergence_strong_body">I modelli sono vicini per la dimensione considerata. Anche un forte accordo non garantisce una previsione corretta.</string>
+    <string name="meteo_help_convergence_uncertain_title">Divergenza / incertezza</string>
+    <string name="meteo_help_convergence_uncertain_body">I modelli divergono per la dimensione considerata. Un basso accordo sulla quantità di pioggia può coesistere con un alto accordo sulla presenza.</string>
+    <string name="meteo_help_footer_note">MeteoCompare è uno strumento di supporto all’analisi meteo. Evidenzia convergenze e divergenze tra modelli, ma non sostituisce l’esperienza umana.</string>
+
+    <string name="meteo_help_condition_step_native">Prima si usa il codice WMO orario del modello: cielo, pioggia, neve, nebbia, temporale…</string>
+    <string name="meteo_help_condition_step_derived">Se manca, stima prudente da pioggia e nuvole dello stesso modello; vicino a 0 °C la fase pioggia/neve può restare incerta.</string>
+    <string name="meteo_help_condition_step_consensus">Confronto tra famiglie indipendenti. Un vero pareggio mantiene alternative; non si mescolano mediane di modelli diversi.</string>
+    <string name="meteo_help_convergence_example_note" formatted="false">86% e 43% sono esempi illustrativi di accordo tra modelli, non probabilità di previsione corretta.</string>
+    <string name="meteo_help_section_5_title">Come si calcolano le ore di sole?</string>
+    <string name="meteo_help_section_5_body">La durata prevista del sole indica il tempo di sole diretto tra alba e tramonto. Il motore preferisce la durata fornita dal modello; in mancanza la stima è più incerta. Una mediana può riassumere diversi modelli.</string>
+    <string name="meteo_help_sunshine_window_title">Prima, le ore di luce</string>
+    <string name="meteo_help_sunshine_window_body">Alba e tramonto del modello o calcolo astronomico alternativo. La notte non contribuisce alle ore di sole.</string>
+    <string name="meteo_help_sunshine_source_title">Durata prevista del sole</string>
+    <string name="meteo_help_sunshine_source_body">La variabile sunshine_duration ha priorità: secondi di sole diretto nell’ora precedente (soglia di irradianza normale diretta: 120 W/m²).</string>
+    <string name="meteo_help_sunshine_irradiance_title">Radiazione solare</string>
+    <string name="meteo_help_sunshine_irradiance_body">Senza durata, l’irradianza normale diretta oraria consente solo una stima; una media oraria non rivela i minuti esatti di sole.</string>
+    <string name="meteo_help_sunshine_clouds_title">Nuvolosità come ultima risorsa</string>
+    <string name="meteo_help_sunshine_clouds_body">Nubi basse, medie, alte e copertura totale permettono una stima ottica prudente. Un dato mancante non equivale mai a zero.</string>
+    <string name="meteo_help_sunshine_note">Le ore sono allineate ai loro intervalli reali. Una stima giornaliera richiede dati per tutte le ore di luce e una maggioranza delle famiglie di modelli. Radiazione e nuvole offrono solo approssimazioni, anche con cielo coperto. Non è una misura al suolo. Tocca la durata del soleggiamento nel riepilogo di oggi per aprire i grafici e i metodi di calcolo.</string>
+    <string name="meteo_help_section_6_title">Comprendere le previsioni</string>
+    <string name="meteo_help_section_6_body">I simboli descrivono la presentazione della previsione e la qualità dei dati. Tocca un’icona per leggere la diagnosi. Una seconda icona può indicare un evento aggiuntivo, non una previsione concorrente.</string>
+    <string name="meteo_help_engines_compute_variables">Questi motori calcolano poi le variabili</string>
+    <plurals name="meteo_home_scenario_hidden_variants">
+        <item quantity="one">+ %1$d altra variante non mostrata · %2$d/%3$d modelli</item>
+        <item quantity="other">+ %1$d altre varianti non mostrate · %2$d/%3$d modelli</item>
+        <item quantity="many">+ %1$d altre varianti non mostrate · %2$d/%3$d modelli</item>
+    </plurals>
+    <string name="meteo_mini_forecast_current_hour_a11y">Ora corrente</string>
+
+    <string name="meteo_vigilance_title">Vigilanza Météo-France</string>
+    <string name="meteo_vigilance_official_source">Informazione ufficiale</string>
+    <string name="meteo_vigilance_source_cached_short">Météo-France · cache</string>
+    <string name="meteo_vigilance_updated_at">Aggiornato %1$s</string>
+    <string name="meteo_vigilance_timing_approximate">Orari approssimativi</string>
+    <string name="meteo_vigilance_cached_warning">Dati in cache: verifica l’aggiornamento se la connessione non è disponibile.</string>
+    <string name="meteo_vigilance_marine_title">Vigilanza %1$s · costa</string>
+    <string name="meteo_vigilance_marine_timing">Onde / sommersione costiera · %1$s</string>
+    <string name="meteo_vigilance_color_green">verde</string>
+    <string name="meteo_vigilance_color_yellow">gialla</string>
+    <string name="meteo_vigilance_color_orange">arancione</string>
+    <string name="meteo_vigilance_color_red">rossa</string>
+    <string name="meteo_vigilance_phenomenon_wind">Vento</string>
+    <string name="meteo_vigilance_phenomenon_rain_flood">Pioggia / allagamenti</string>
+    <string name="meteo_vigilance_phenomenon_thunderstorms">Temporali</string>
+    <string name="meteo_vigilance_phenomenon_floods">Piene</string>
+    <string name="meteo_vigilance_phenomenon_snow_ice">Neve / ghiaccio</string>
+    <string name="meteo_vigilance_phenomenon_heatwave">Ondata di calore</string>
+    <string name="meteo_vigilance_phenomenon_extreme_cold">Freddo intenso</string>
+    <string name="meteo_vigilance_phenomenon_avalanches">Valanghe</string>
+    <string name="meteo_vigilance_phenomenon_coastal_flooding">Onde / sommersione costiera</string>
+    <string name="meteo_vigilance_phenomenon_unknown">Fenomeno meteorologico</string>
+    <string name="meteo_home_temperature_trend_rising">Tendenza temperatura: in aumento verso %1$s%2$s</string>
+    <string name="meteo_home_temperature_trend_falling">Tendenza temperatura: in calo verso %1$s%2$s</string>
+    <string name="meteo_home_temperature_trend_stable">Tendenza temperatura: stabile intorno a %1$s%2$s</string>
+
+    <!-- Notifications météo locales -->
+    <string name="meteo_settings_notifications_title">Notifiche</string>
+    <string name="meteo_settings_notifications_desc">Calcolate sul dispositivo a partire dai tuoi modelli e dal tuo motore di previsione, senza server né account. Le previsioni vengono aggiornate con l’intervallo scelto sopra.</string>
+    <string name="meteo_settings_notifications_daily">Riepilogo giornaliero</string>
+    <string name="meteo_settings_notifications_daily_desc">Ogni giorno circa all’ora scelta: la giornata in corso. Android può ritardare l’invio in base ai vincoli di sistema.</string>
+    <string name="meteo_settings_notifications_daily_time">Ora approssimativa del riepilogo: %1$s</string>
+    <string name="meteo_settings_notifications_time_confirm">OK</string>
+    <string name="meteo_settings_notifications_divergence">Divergenza dei modelli</string>
+    <string name="meteo_settings_notifications_divergence_desc" formatted="false">Quando la convergenza dei modelli scende sotto il 50 % per oggi o domani.</string>
+    <string name="meteo_settings_notifications_change">Revisioni delle previsioni</string>
+    <string name="meteo_settings_notifications_change_desc">Un avviso «Da ricordare» quando una previsione cambia nettamente rispetto a circa 24 ore prima. Prima deve formarsi uno storico locale.</string>
+    <string name="meteo_settings_notifications_cities">Città seguite</string>
+    <string name="meteo_settings_notifications_no_city">Aggiungi una città ai preferiti per ricevere notifiche.</string>
+    <string name="meteo_settings_notifications_blocked">Le notifiche di MeteoCompare sono disattivate su questo dispositivo.</string>
+    <string name="meteo_settings_notifications_open_system">Consenti</string>
+    <string name="meteo_notification_channel_daily">Riepilogo giornaliero</string>
+    <string name="meteo_notification_channel_daily_desc">Riepilogo della giornata per le città seguite, circa all’ora scelta.</string>
+    <string name="meteo_notification_channel_divergence">Divergenza dei modelli</string>
+    <string name="meteo_notification_channel_divergence_desc">Quando i modelli sono in netto disaccordo per oggi o domani.</string>
+    <string name="meteo_notification_channel_change">Da ricordare · Revisioni</string>
+    <string name="meteo_notification_channel_change_desc">Quando una previsione a breve termine viene rivista nettamente.</string>
+    <string name="meteo_notification_daily_title_today">%1$s · oggi</string>
+    <string name="meteo_notification_daily_title_tomorrow">%1$s · domani</string>
+    <string name="meteo_notification_daily_temperatures">%1$s / %2$s</string>
+    <string name="meteo_notification_daily_precipitation">Pioggia %1$d %%</string>
+    <string name="meteo_notification_daily_precipitation_with_amount">Pioggia %1$d %% · %2$s %3$s</string>
+    <string name="meteo_notification_daily_precipitation_amount">Pioggia %1$s %2$s</string>
+    <string name="meteo_notification_divergence_title">%1$s · previsione incerta</string>
+    <string name="meteo_notification_change_title">%1$s · Da ricordare</string>
+
+    <!-- Contenu enrichi des notifications -->
+    <string name="meteo_notification_daily_temperature_range">Temperature · min %1$s · max %2$s</string>
+    <string name="meteo_notification_daily_agreement">Accordo dei modelli · %1$d %%</string>
+    <string name="meteo_notification_daily_wind">Vento · %1$s %2$s</string>
+    <string name="meteo_notification_day_today">Oggi</string>
+    <string name="meteo_notification_day_tomorrow">Domani</string>
+    <string name="meteo_notification_divergence_agreement">Accordo dei modelli · %1$d %%</string>
+    <string name="meteo_notification_divergence_compact">%1$s · solo %2$d %% di accordo tra i modelli</string>
+    <string name="meteo_notification_divergence_explanation">Gli scenari meteo divergono chiaramente. La previsione può ancora cambiare.</string>
+    <string name="meteo_notification_change_variable_temperature">Temperatura massima</string>
+    <string name="meteo_notification_change_variable_precipitation">Pioggia prevista</string>
+    <string name="meteo_notification_change_variable_wind">Vento massimo</string>
+    <string name="meteo_notification_change_revision_line">%1$s · %2$s</string>
+    <string name="meteo_notification_change_compact">%1$s · %2$s %3$s</string>
+    <string name="meteo_notification_change_volatile_line">%1$s · i modelli rivedono la previsione in direzioni diverse</string>
+    <string name="meteo_notification_change_volatile_compact">%1$s · %2$s · revisione incerta</string>
+    <string name="meteo_notification_change_consensus">%1$d modelli su %2$d confermano questa evoluzione</string>
+    <string name="meteo_notification_change_consensus_volatile">%1$d modelli confrontati · nessuna tendenza dominante</string>
+    <string name="meteo_notification_change_reference">Confrontato con la previsione di circa %1$d h fa</string>
+    <string name="meteo_settings_units">Unità</string>
+    <string name="meteo_settings_units_metric">Metrico (%1$s, %2$s, %3$s)</string>
+    <string name="meteo_settings_units_imperial">Imperiale (%1$s, %2$s, %3$s)</string>
+    <string name="meteo_settings_units_uk">Regno Unito (%1$s, %2$s, %4$s, %3$s)</string>
+    <string name="meteo_toast_units_updated">Unità aggiornate</string>
+    <string name="meteo_unit_degrees_celsius">gradi Celsius</string>
+    <string name="meteo_unit_degrees_fahrenheit">gradi Fahrenheit</string>
+    <string name="meteo_unit_miles_per_hour">miglia orarie</string>
+    <string name="meteo_unit_inches">pollici</string>
+    <string name="meteo_unit_millimetres">millimetri</string>
+    <string name="meteo_a11y_hourly_measure_template">%1$s: %2$s all’inizio, %3$s alla fine. Accordo %4$d percento all’inizio, %5$d percento alla fine.</string>
+
+    <string name="meteo_radar_open">Apri radar pioggia</string>
+    <string name="meteo_radar_title">Radar pioggia</string>
+    <string name="meteo_radar_enter_fullscreen">Mostra la mappa a schermo intero</string>
+    <string name="meteo_radar_exit_fullscreen">Esci dallo schermo intero</string>
+    <string name="meteo_radar_mode">Modalità radar</string>
+    <string name="meteo_radar_observation">Osservazioni</string>
+    <string name="meteo_radar_projection">Proiezione</string>
+    <string name="meteo_radar_range">Portata radar</string>
+    <string name="meteo_radar_range_near">Vicino</string>
+    <string name="meteo_radar_range_regional">Regionale</string>
+    <string name="meteo_radar_range_wide">Ampia</string>
+    <string name="meteo_radar_unavailable">Il radar pioggia non è temporaneamente disponibile.</string>
+    <string name="meteo_radar_observed_window">Osservazioni radar · ultime 2 ore</string>
+    <string name="meteo_radar_projection_ready">Proiezione pronta</string>
+    <string name="meteo_radar_projection_waiting">Proiezione non disponibile · osservazioni disponibili</string>
+    <string name="meteo_radar_nowcast_analyzing">Analisi del movimento delle aree di pioggia…</string>
+    <string name="meteo_radar_nowcast_unavailable">Proiezione radar non disponibile; l’animazione osservata resta utilizzabile.</string>
+    <string name="meteo_radar_nowcast_uncertain">Il movimento radar è troppo incerto per una proiezione affidabile; l’animazione osservata resta utilizzabile.</string>
+    <string name="meteo_radar_play">Riproduci animazione</string>
+    <string name="meteo_radar_pause">Metti in pausa</string>
+    <string name="meteo_radar_projection_recalculate">Ricalcola proiezione</string>
+    <string name="meteo_radar_projection_recalculating">Ricalcolo della proiezione…</string>
+    <string name="meteo_radar_projection_cells">Aree di pioggia seguite singolarmente: %1$d</string>
+    <string name="meteo_radar_projection_detail">Velocità mediana ≈ %1$d km/h · confidenza media %2$d %%</string>
+    <string name="meteo_radar_impact_none">Nessuna area seguita sembra raggiungere direttamente la località nella prossima ora.</string>
+    <string name="meteo_radar_impact_current">%1$s interessa già la località e potrebbe restare fino a circa +%2$d min.</string>
+    <string name="meteo_radar_impact_current_leaving">%1$s interessa attualmente la località ma dovrebbe allontanarsi progressivamente.</string>
+    <string name="meteo_radar_impact_at">%1$s potrebbe raggiungere la località verso +%2$d min.</string>
+    <string name="meteo_radar_impact_window">%1$s potrebbe raggiungere la località tra circa +%2$d e +%3$d min.</string>
+    <string name="meteo_radar_impact_approaching">%1$s si avvicina alla località senza impatto diretto identificato entro un’ora.</string>
+    <string name="meteo_radar_reading_title">Lettura</string>
+    <string name="meteo_radar_reading_body">La modalità Osservazioni anima le ultime 2 ore. In Proiezione scegli +15, +30, +45 o +60 minuti per vedere il contorno proiettato, l’area probabile e la traiettoria.</string>
+    <string name="meteo_radar_privacy_note">Il radar contatta RainViewer e OpenStreetMap solo all’apertura. Le coordinate della località servono a centrare l’immagine radar.</string>
+    <string name="meteo_radar_attribution_osm">© OpenStreetMap contributors</string>
+    <string name="meteo_radar_attribution_rainviewer">Radar meteo di RainViewer</string>
+    <string name="meteo_radar_recalculation_failed">Il ricalcolo non è riuscito; viene mantenuta l’ultima proiezione disponibile.</string>
+    <string name="meteo_radar_intensity">Intensità</string>
+    <string name="meteo_radar_intensity_light">Debole</string>
+    <string name="meteo_radar_intensity_moderate">Moderata</string>
+    <string name="meteo_radar_intensity_heavy">Forte</string>
+    <string name="meteo_radar_probable_zone">Inviluppo probabile</string>
+    <string name="meteo_radar_forecast_zone">Contorno proiettato</string>
+    <string name="meteo_radar_observed_trajectory">Traiettoria osservata</string>
+    <string name="meteo_radar_projected_trajectory">Traiettoria proiettata</string>
+
+    <!-- UV index forecast -->
+    <string name="meteo_uv_index_title">Indice UV</string>
+    <string name="meteo_uv_risk_low">Basso</string>
+    <string name="meteo_uv_risk_moderate">Moderato</string>
+    <string name="meteo_uv_risk_high">Alto</string>
+    <string name="meteo_uv_risk_very_high">Molto alto</string>
+    <string name="meteo_uv_risk_extreme">Estremo</string>
+    <string name="meteo_uv_index_value">%1$.1f</string>
+    <string name="meteo_uv_accessibility">Indice UV %1$s, %2$s</string>
+    <string name="meteo_uv_compact">UV %1$s</string>
+
+    <string name="meteo_detail_action_radar_short">Radar</string>
+    <string name="meteo_detail_action_models_short">Motori</string>
+    <string name="meteo_detail_action_charts_short">Grafici</string>
+    <string name="meteo_detail_solar_title">Sole</string>
+    <string name="meteo_detail_solar_sunrise">Alba</string>
+    <string name="meteo_detail_solar_sunset">Tramonto</string>
+    <string name="meteo_detail_solar_daylight">%1$d h %2$02d min di luce</string>
+
+    <string name="meteo_compare_overview_title">A colpo d’occhio · giornaliero</string>
+    <string name="meteo_compare_overview_tap_hint">Tocca un indicatore</string>
+    <string name="meteo_compare_timeline_title">Andamento orario</string>
+    <string name="meteo_compare_temperature_difference">Temperatura massima: %1$s ha %2$s in più di %3$s</string>
+    <string name="meteo_compare_show_details">Tutti i valori alle %1$s</string>
+    <string name="meteo_compare_hide_details">Nascondi dettagli per le %1$s</string>
+    <string name="meteo_compare_methodology">Come vengono calcolati i dati</string>
+    <string name="meteo_compare_rain_difference">%1$s: %2$s di pioggia in meno rispetto a %3$s</string>
+    <string name="meteo_home_city_card_expand">Tocca per espandere la scheda</string>
+    <string name="meteo_home_city_card_open_details">Tocca per aprire i dettagli della città</string>
+    <string name="meteo_current_location_title">La mia posizione</string>
+    <string name="meteo_current_location_add">Usa la mia posizione</string>
+    <string name="meteo_current_location_privacy_hint">La posizione precisa è facoltativa e facilita la localizzazione, soprattutto nell’emulatore. Si salva solo una zona approssimativa; nessun tracciamento in background.</string>
+    <string name="meteo_current_location_updated">Posizione aggiornata</string>
+    <string name="meteo_current_location_permission_required">Consenti la posizione approssimativa per aggiungere la scheda</string>
+    <string name="meteo_current_location_services_disabled">Servizi di localizzazione disattivati. Attiva la posizione nelle impostazioni Android.</string>
+    <string name="meteo_current_location_unavailable">Posizione non disponibile. Attiva la posizione e riprova.</string>
+    <string name="meteo_current_location_approximate_unavailable">Android non fornisce una posizione approssimativa. Nell’emulatore, consenti la posizione precisa nelle impostazioni dell’app e riprova.</string>
+    <string name="meteo_current_location_last_updated">Posizione: %1$s</string>
+    <string name="meteo_current_location_refresh_timestamp_description">Ultimo aggiornamento posizione: %1$s. Tocca per aggiornare solo la posizione.</string>
+    <string name="meteo_current_location_stale">Aggiornare la posizione</string>
+    <string name="meteo_current_location_widget_note">Il widget usa l’ultima zona salvata. Tocca ↻ se il pulsante è visibile oppure apri MeteoCompare per aggiornare la posizione (nessun monitoraggio in background).</string>
+    <string name="meteo_widget_current_location_refresh">Aggiorna la mia posizione</string>
+    <string name="meteo_widget_current_location_refresh_short">↻</string>
+    <string name="meteo_widget_current_location_refresh_title">Aggiornamento della posizione</string>
+    <string name="meteo_widget_current_location_close">Chiudi</string>
+    <string name="meteo_widget_current_location_recent">Puoi riprovare tra qualche secondo</string>
+    <string name="meteo_widget_current_location_disabled">Attiva prima «La mia posizione» nell’app.</string>
+    <string name="meteo_widget_current_location_retry">Riprova</string>
+    <string name="meteo_widget_current_location_interrupted">Aggiornamento interrotto; riprova.</string>
+    <string name="meteo_apparent_temperature_summary">Percepita %1$s</string>
+    <string name="meteo_apparent_temperature_label">Percepita stimata %1$s</string>
+    <string name="meteo_apparent_temperature_title">Temperatura percepita stimata</string>
+    <string name="meteo_apparent_temperature_explanation">La temperatura percepita stimata viene calcolata da temperatura, umidità, vento e radiazione solare. Non misura direttamente la sensazione personale.</string>
+    <string name="meteo_apparent_temperature_short">Perc. %1$s</string>
+    <string name="meteo_apparent_temperature_widget_prefix">Perc.</string>
+
+    <string name="meteo_metric_apparent_temperature">Temperatura percepita</string>
+    <string name="meteo_metric_atmospheric_pressure">Pressione atmosferica (livello del mare)</string>
+    <string name="meteo_metric_pressure_short">Pressione</string>
+    <string name="meteo_today_apparent_min_short">Perc. min</string>
+    <string name="meteo_today_apparent_max_short">Perc. max</string>
+    <string name="meteo_today_apparent_max_accessibility">Temperatura percepita massima</string>
+    <string name="meteo_today_apparent_min_accessibility">Temperatura percepita minima</string>
+
+    <!-- Écran de mise à jour de la localisation depuis le widget -->
+    <string name="meteo_widget_location_widget_context">Aggiornamento del widget</string>
+    <string name="meteo_widget_location_checking_title">Preparazione della posizione</string>
+    <string name="meteo_widget_location_checking_description">Verifica delle impostazioni e dei permessi di localizzazione…</string>
+    <string name="meteo_widget_location_permission_title">Autorizzazione necessaria</string>
+    <string name="meteo_widget_location_permission_description">Rispondi alla richiesta di autorizzazione di Android per continuare.</string>
+    <string name="meteo_widget_location_locating_title">Ricerca della posizione…</string>
+    <string name="meteo_widget_location_locating_description">La ricerca è in corso. Tieni aperta questa schermata fino al termine.</string>
+    <string name="meteo_widget_location_success_title">Posizione aggiornata</string>
+    <string name="meteo_widget_location_success_description">L’area salvata è aggiornata. Il widget la userà per i prossimi dati meteo.</string>
+    <string name="meteo_widget_location_no_change_title">Nessuna nuova posizione</string>
+    <string name="meteo_widget_location_error_title">Posizione non aggiornata</string>
+    <string name="meteo_widget_location_privacy_note">Viene salvata solo un’area approssimativa. Nessun tracciamento in background.</string>
+    <string name="meteo_metric_humidity">Umidità</string>
+    <string name="meteo_metric_dew_point">Punto di rugiada</string>
+    <string name="meteo_metric_dew_point_short">Rugiada</string>
+    <string name="meteo_detail_action_meteogram_short">Meteogr.</string>
+    <string name="meteo_meteogram_presets_title">3 meteogrammi complementari</string>
+    <string name="meteo_meteogram_compare_title">Confronto modelli</string>
+    <string name="meteo_meteogram_compare_action">Confronta</string>
+
+    <string name="meteo_meteogram_sun">Sole</string>
+    <string name="meteo_meteogram_warmer">Più caldo di ieri</string>
+    <string name="meteo_meteogram_colder">Più freddo di ieri</string>
+    <string name="meteo_meteogram_title">Meteogrammi</string>
+    <string name="meteo_meteogram_consensus">Consenso</string>
+    <string name="meteo_meteogram_browse_hint">Scorri orizzontalmente tra le ore. Tocca un grafico per selezionare un’ora.</string>
+    <string name="meteo_meteogram_weather">Nuvole / Pioggia / Pressione</string>
+    <string name="meteo_meteogram_temperature">Temperature</string>
+    <string name="meteo_meteogram_humidity">Umidità</string>
+    <string name="meteo_meteogram_pressure">Pressione</string>
+    <string name="meteo_meteogram_wind_origin">Vento da</string>
+    <string name="meteo_meteogram_wind_direction_short">Direzione</string>
+    <string name="meteo_meteogram_wind">Vento / Raffiche</string>
+
+    <string name="meteo_meteogram_no_data">Nessun dato disponibile</string>
+    <string name="meteo_meteogram_a11y">Previsioni dei modelli. I valori più bassi sono in basso.</string>
+
+    <string name="meteo_meteogram_rain">Pioggia</string>
+    <string name="meteo_meteogram_layout_separate">Meteogrammi separati</string>
+    <string name="meteo_meteogram_layout_combined">Tutto in uno</string>
+
+    <string name="meteo_meteogram_sunrise">Alba</string>
+    <string name="meteo_meteogram_sunset">Tramonto</string>
+        <string name="meteo_meteogram_cloud_low">Nubi basse</string>
+    <string name="meteo_meteogram_cloud_mid">Nubi medie</string>
+    <string name="meteo_meteogram_cloud_high">Nubi alte</string>
+    <string name="meteo_meteogram_choose_scale">Scala</string>
+    <string name="meteo_meteogram_cloud_picker">Nuvole</string>
+    <string name="meteo_meteogram_cloud_layers_unavailable">Strati nuvolosi bassi, medi e alti non disponibili per questo modello o per la vecchia cache.</string>
+    <string name="meteo_meteogram_axis_short_temperature">T°</string>
+    <string name="meteo_meteogram_axis_short_clouds">N</string>
+    <string name="meteo_meteogram_axis_short_rain">Pi</string>
+    <string name="meteo_meteogram_axis_short_wind">V</string>
+    <string name="meteo_meteogram_axis_short_humidity">UR</string>
+    <string name="meteo_meteogram_axis_short_pressure">Pr</string>
+    <string name="meteo_condition_period_day">Giorno</string>
+    <string name="meteo_condition_period_night">Notte</string>
+    <string name="meteo_condition_period_full_day">24 h</string>
+
+    <!-- Today summary: independent cloud-layer bands and model details -->
+    <string name="meteo_summary_cloud_layers_select_hour">Seleziona un’ora</string>
+    <string name="meteo_summary_cloud_layers_central">Previsione centrale dei modelli</string>
+    <string name="meteo_summary_cloud_layers_explain">Come si calcolano nubi e sole</string>
+    <string name="meteo_summary_cloud_layers_now_title">Nuvolosità · ora</string>
+    <string name="meteo_summary_cloud_layers_title">Strati nuvolosi · 9 h</string>
+    <string name="meteo_summary_cloud_layers_timeline">Copertura del cielo ora per ora</string>
+    <string name="meteo_summary_cloud_layers_total">Totale</string>
+    <string name="meteo_summary_cloud_layers_high">Alti</string>
+    <string name="meteo_summary_cloud_layers_mid">Medi</string>
+    <string name="meteo_summary_cloud_layers_low">Bassi</string>
+    <string name="meteo_summary_cloud_layers_details_hint">Tocca per i dettagli degli strati e dei modelli</string>
+    <string name="meteo_summary_cloud_layers_models">Previsioni dei modelli per questa ora</string>
+    <string name="meteo_summary_cloud_layers_guide">Ogni banda rappresenta la parte di cielo coperta dallo strato. Il valore centrale è una mediana ponderata che bilancia le famiglie dei modelli.</string>
+    <string name="meteo_summary_cloud_layers_not_sum">Gli strati si sovrappongono: le percentuali non vanno sommate. I dati mancanti sono indicati da un trattino, non da zero.</string>
+    <string name="meteo_summary_cloud_layers_veil">Con nubi alte sottili il sole può filtrare anche con un cielo molto nuvoloso. «Cielo velato» richiede dati solari dello stesso modello; pioggia e nebbia hanno priorità.</string>
+    <string name="meteo_summary_cloud_layers_sun_method">Sole previsto: prima durata del sole, poi radiazione diretta, poi stima per strati nuvolosi. I dati solari contrassegnati H si riferiscono alla precedente ora H−1–H. Non sono misure.</string>
+    <string name="meteo_summary_cloud_layers_solar_minutes">Sole previsto: %1$d min</string>
+    <string name="meteo_summary_cloud_layers_dni">Irraggiamento diretto: %1$d W/m²</string>
+    <string name="meteo_summary_cloud_layers_unavailable">Nessun dato sugli strati nuvolosi per questa ora.</string>
+
+    <!-- Condition engine V3: status, provenance, diagnostics and legend. -->
+    <string name="meteo_condition_status_reliable">Previsione supportata</string>
+    <string name="meteo_condition_status_estimated">Stima ≈</string>
+    <string name="meteo_condition_status_ambiguous">Alternative ≠</string>
+    <string name="meteo_condition_status_incomplete">Copertura parziale ◔</string>
+    <string name="meteo_condition_status_unavailable">Non disponibile —</string>
+
+    <string name="meteo_condition_status_reliable_desc">Condizione supportata da codici meteo originali o da una dominante coerente per tutto il periodo. Non garantisce che la previsione si avveri.</string>
+    <string name="meteo_condition_status_estimated_desc">Condizione ricavata dai dati meteo o poco corroborata. Ciò non significa che la previsione sia errata.</string>
+    <string name="meteo_condition_status_ambiguous_desc">Più condizioni sono plausibili, senza una dominante certa. Le piccole icone mostrano alternative e ≠ segnala il disaccordo.</string>
+    <string name="meteo_condition_status_incomplete_desc">Mancano alcune ore, parti del periodo o famiglie di modelli attese. La condizione può comunque essere mostrata se i dati disponibili la supportano. ◔ indica copertura parziale.</string>
+    <string name="meteo_condition_status_unavailable_desc">Dati insufficienti per identificare la condizione meteo. — significa che non ci sono previsioni utilizzabili.</string>
+
+
+    <string name="meteo_condition_explanation_close">Chiudi</string>
+    <string name="meteo_condition_legend_not_probability">Gli stati tecnici descrivono l’accordo tra modelli e i dati disponibili, non la probabilità di correttezza. Le diagnosi dettagliate sono disponibili nell’esportazione JSON.</string>
+
+    <!-- Themed condition explanation and contextual legend (V5). -->
+    <string name="meteo_condition_detail_title">Dettagli delle previsioni</string>
+    <string name="meteo_condition_explanation_no_condition">Tempo incerto</string>
+    <string name="meteo_condition_explanation_window_title">Ora prevista o periodo di calcolo</string>
+
+    <string name="meteo_condition_explanation_window_hourly_precip_note">La condizione usa le precipitazioni accumulate nell’ora precedente (H−1–H) e la temperatura all’ora H, se disponibile.</string>
+    <string name="meteo_condition_explanation_window_hourly_mixed_note">Il consenso combina dati validi all’ora H e precipitazioni dell’ora precedente. Sono mostrati entrambi gli orari.</string>
+    <string name="meteo_condition_explanation_window_precipitation_label">Periodo delle precipitazioni</string>
+
+    <string name="meteo_condition_explanation_alternatives_title">Scenari possibili</string>
+
+    <!-- Home card ordering -->
+    <string name="meteo_home_reorder_title">Riordina località</string>
+    <string name="meteo_home_reorder_hint">Tieni premuta la maniglia per trascinare una località oppure usa le frecce.</string>
+    <string name="meteo_home_reorder_up">Sposta %1$s su</string>
+    <string name="meteo_home_reorder_down">Sposta %1$s giù</string>
+    <string name="meteo_home_reorder_drag">Tieni premuto e trascina %1$s</string>
+    <string name="meteo_home_reorder_apply">Salva ordine</string>
+    <string name="meteo_home_reorder_save_error">Impossibile salvare il nuovo ordine.</string>
+    <string name="meteo_settings_units_custom">Personalizzato (scegli unità…)</string>
+    <string name="meteo_settings_units_custom_title">Unità personalizzate</string>
+    <string name="meteo_settings_units_temperature">Temperatura</string>
+    <string name="meteo_settings_units_wind">Vento e raffiche</string>
+    <string name="meteo_settings_units_precipitation">Precipitazioni</string>
+    <string name="meteo_settings_units_pressure">Pressione</string>
+    <string name="meteo_settings_units_height">Altitudine e altezza</string>
+    <string name="meteo_settings_units_distance">Distanza</string>
+    <string name="meteo_settings_units_save">Salva</string>
+    <string name="meteo_settings_units_cancel">Annulla</string>
+    <string name="meteo_settings_units_wind_knots">kn (nodi)</string>
+    <string name="meteo_unit_knots">nodi</string>
+    <string name="meteo_unit_metres_per_second">metri al secondo</string>
+    <string name="meteo_sunshine_actual_sources">Metodi utilizzati dai modelli inclusi nel calcolo:\n%1$s\nLe durate sono limitate alle ore di luce e aggregate tramite mediana. Non è una osservazione.</string>
+    <string name="meteo_sunshine_source_model">Durata del soleggiamento del modello (radiazione diretta superiore a 120 W/m²).</string>
+    <string name="meteo_sunshine_source_radiation">Stima dalla irradianza diretta normale media (DNI).</string>
+    <string name="meteo_sunshine_source_layers">Stima dagli strati di nubi basse, medie e alte.</string>
+    <string name="meteo_sunshine_source_total">Stima dalla nuvolosità totale (frazione di cielo sereno).</string>
+    <string name="meteo_sunshine_extrapolated">Per alcuni modelli la frazione soleggiata delle ore disponibili è estrapolata alla durata del giorno.</string>
+    <string name="meteo_home_manual_refresh_stale">Aggiorna le previsioni obsolete</string>
+
+    <string name="meteo_vigilance_unsupported_location">Servizio di allerta ufficiale non disponibile per questa località</string>
+    <string name="meteo_vigilance_data_unavailable">Dati di allerta temporaneamente non disponibili</string>
+    <string name="meteo_vigilance_incomplete_period">Le allerte non coprono tutto il periodo visualizzato</string>
+    <string name="meteo_model_outside_estimated_coverage">Fuori dalla zona di copertura stimata</string>
+    <string name="meteo_precipitation_peak_title">Picco di precipitazione in un’ora</string>
+    <string name="meteo_precipitation_peak_explanation">Massimo degli accumuli orari disponibili (pioggia e altre precipitazioni). La interpolazione può attenuare i picchi. Un giorno incompleto può sottostimare il massimo.</string>
+    <string name="meteo_precipitation_peak_summary">Mediana: %1$s · intervallo: %2$s – %3$s</string>
+    <string name="meteo_precipitation_peak_coverage">Modelli con dati: %1$d · giorni completi: %2$d</string>
+    <string name="meteo_precipitation_peak_window">Fascia oraria del picco più alto: %1$s – %2$s</string>
+    <string name="meteo_vigilance_loading_lot1">Caricamento delle allerte ufficiali…</string>
+    <string name="meteo_vigilance_timing_unavailable_lot1">Allerta segnalata, orari non disponibili</string>
+    <string name="meteo_model_discontinued_lot1">Fonte dismessa su Open-Meteo (BOM ACCESS)</string>
+
+    <!-- Issue #60, lot 2: climate and convection -->
+    <string name="meteo_timeline_thermal_short">Anomalia locale</string>
+    <string name="meteo_local_thermal_title">Anomalie termiche locali</string>
+    <string name="meteo_local_thermal_unavailable">Riferimento climatico o previsione giornaliera non disponibile.</string>
+    <string name="meteo_local_thermal_max">Massima</string>
+    <string name="meteo_local_thermal_min">Minima</string>
+    <string name="meteo_local_thermal_much_cooler">Molto più fresco</string>
+    <string name="meteo_local_thermal_cooler">Più fresco</string>
+    <string name="meteo_local_thermal_near">Vicino al riferimento</string>
+    <string name="meteo_local_thermal_warmer">Più caldo</string>
+    <string name="meteo_local_thermal_much_warmer">Molto più caldo</string>
+
+    <string name="meteo_local_thermal_explanation">Differenza tra mediana dei modelli e media ERA5 della stessa data su circa 10 anni. Soglie indicative a ±3 e ±5 °C, non percentili né avvisi sanitari.</string>
+    <string name="meteo_local_thermal_warm_insight">Calore sopra il riferimento locale</string>
+    <string name="meteo_local_thermal_warm_insight_detail">La temperatura supera nettamente la massima giornaliera abituale. Non è un avviso sanitario.</string>
+    <string name="meteo_convective_title">CAPE e potenziale temporalesco</string>
+    <string name="meteo_convective_cape_unavailable">CAPE non disponibile per le scadenze mostrate.</string>
+    <string name="meteo_convective_cape_peak">Picco della mediana disponibile: %1$s J/kg (%2$s–%3$s) alle %4$s</string>
+    <string name="meteo_convective_cape_coverage">CAPE: %1$d/%2$d modelli a tale ora · %3$d scadenze con CAPE</string>
+    <string name="meteo_convective_signal_thunder">Codici meteo temporaleschi previsti</string>
+    <string name="meteo_convective_signal_wet">Instabilità e precipitazioni previste</string>
+    <string name="meteo_convective_signal_unstable">Instabilità; nessun altro segnale accertato</string>
+    <string name="meteo_convective_signal_none">Nessun segnale elevato nei dati disponibili; sono ancora possibili temporali.</string>
+    <string name="meteo_convective_signal_counts">CAPE ≥ 1000: %1$d/%2$d · Precipitazioni tra modelli instabili con dati: %3$d/%6$d · Codici temporaleschi: %4$d/%5$d</string>
+    <string name="meteo_convective_explanation">Il CAPE misura energia potenziale (J/kg). La soglia 1000 è indicativa; le precipitazioni dell’ora successiva sono associate allo stesso modello. Non indica probabilità, intensità dei temporali o allerte ufficiali.</string>
+    <string name="meteo_adaptation_reference_zero">0 = riferimento climatico locale</string>
+    <string name="meteo_adaptation_median">Mediana dei picchi</string>
+    <string name="meteo_adaptation_range_count">Intervallo %1$s – %2$s · %3$d modelli</string>
+    <string name="meteo_adaptation_hourly_rain_max">Massimo dei modelli in questa ora</string>
+    <string name="meteo_adaptation_hourly_rain_explanation">Massimo accumulo orario disponibile tra i modelli. Non è un picco istantaneo; i dati interpolati possono attenuare le intensità.</string>
+    <string name="meteo_adaptation_rain_daily">Picco 1h med.</string>
+    <string name="meteo_adaptation_rain_hourly">Picco 1h max.</string>
+    <string name="meteo_adaptation_cape_daily">Picco CAPE</string>
+    <string name="meteo_adaptation_cape_hourly">CAPE</string>
+    <string name="meteo_adaptation_cape_peak_median">Picco della mediana</string>
+    <string name="meteo_adaptation_cape_chart_legend">J/kg · linea: mediana; barre: min–max</string>
+
+    <string name="meteo_adaptation_partial_day">Alcuni modelli coprono solo una parte del giorno.</string>
+    <string name="meteo_local_thermal_reference_label">Riferimento locale</string>
+    <string name="meteo_local_thermal_forecast_label">Mediana prevista</string>
+    <string name="meteo_convective_current_cape">CAPE attuale</string>
+    <string name="meteo_convective_summary_expanded">Espanso</string>
+    <string name="meteo_convective_summary_collapsed">Compresso</string>
+    <string name="meteo_adaptation_rain_peak_value">Picco %1$s</string>
+    <string name="meteo_home_scenario_details">Dettagli dello scenario</string>
+    <string name="meteo_home_scenario_wet_windows">Precipitazioni possibili: %1$s</string>
+    <string name="meteo_home_scenario_gust_rising">Raffiche in aumento dalle %1$s</string>
+    <string name="meteo_home_scenario_gust_easing">Raffiche in calo dalle %1$s</string>
+    <string name="meteo_home_scenario_support_explain">Supporto ponderato · %1$d/%2$d famiglie. Non è una probabilità.</string>
+    <string name="meteo_home_scenario_by_model">Intervalli per modello</string>
+    <string name="meteo_home_scenario_window_guide">1 cella = 1 h · totale di 12 h (— se incompleto).</string>
+    <string name="meteo_home_scenario_wet">Precip.</string>
+    <string name="meteo_home_scenario_dry">Secco</string>
+    <string name="meteo_home_scenario_unknown">Sconosciuto</string>
+    <string name="meteo_home_scenario_hourly_ranges">Intervalli orari</string>
+    <string name="meteo_home_scenario_hourly_guide">Linea: min–max · punto: mediana. —: dati mancanti. Rapporto: modelli disponibili. Pioggia e raffiche: intervallo; temperatura e nuvole: inizio.</string>
+    <string name="meteo_home_scenario_precipitation_uncertain">Precipitazioni possibili o di tipo incerto</string>
+    <string name="meteo_sunshine_evidence_range">Intervallo da dati e ipotesi: %1$d–%2$d min. Famiglie rappresentate: %3$d %%. Non è un intervallo di confidenza.</string>
+
+    <!-- Home forecast diagnostic export -->
+    <string name="meteo_forecast_export_action">Esporta dati (JSON)</string>
+    <string name="meteo_forecast_export_busy">Esportazione dei dati di previsione…</string>
+    <string name="meteo_forecast_export_unavailable">Nessun dato di previsione disponibile da esportare.</string>
+    <string name="meteo_forecast_export_success">Dati di previsione salvati.</string>
+    <string name="meteo_forecast_export_error">Impossibile salvare i dati di previsione.</string>
+
+    <string name="meteo_condition_weak_amount_wet_signal">Precipitazioni possibili; quantità misurabili senza sostegno maggioritario.</string>
+    <string name="meteo_condition_wet_zero_central">Scenario umido possibile nonostante un accumulo centrale nullo. Il valore centrale non rappresenta tutti gli scenari.</string>
+    <string name="meteo_weather_precip_type_uncertain">Precipitazioni</string>
+    <string name="meteo_condition_episode_summary">Episodi previsti</string>
+    <string name="meteo_condition_variable_sky">Cielo variabile (scenari divergenti)</string>
+
+
+
+    <string name="meteo_convergence_comprehensive_explanation">Punteggio globale: media degli accordi disponibili su temperature, occorrenza, accumuli, vento, raffiche e tipo WMO umido massimo. Non sono probabilità di accuratezza.</string>
+    <string name="meteo_condition_episode_icon">Episodio: %1$s</string>
+
+    <string name="meteo_solar_slot_sunrise">Intervallo del sorgere del sole</string>
+    <string name="meteo_solar_slot_sunset">Intervallo del tramonto</string>
+    <string name="meteo_solar_slot_both">Intervallo di alba e tramonto</string>
+    <string name="meteo_condition_forecast_unavailable">Previsione non disponibile</string>
+    <string name="meteo_condition_wet_agreement_short">Forte accordo sulle precipitazioni</string>
+    <string name="meteo_condition_dry_agreement_short">Forte accordo sul tempo asciutto</string>
+
+    <string name="meteo_divergence_temp_max">Massime molto discordanti</string>
+    <string name="meteo_divergence_temp_min">Minime molto discordanti</string>
+    <string name="meteo_divergence_precip_occurrence">Disaccordo sulle precipitazioni</string>
+    <string name="meteo_divergence_precip_amount">Accumuli molto discordanti</string>
+    <string name="meteo_divergence_wind">Vento molto discordante</string>
+    <string name="meteo_divergence_gusts">Raffiche molto discordanti</string>
+    <string name="meteo_divergence_precip_type">Disaccordo sul tipo di precipitazione</string>
+    <string name="meteo_condition_partial_data_short">Dati parziali</string>
+    <string name="meteo_public_rain_likely">Pioggia probabile</string>
+    <string name="meteo_public_precip_likely">Precipitazioni probabili</string>
+    <string name="meteo_public_cloudy_precip_possible">Coperto, possibile pioggia</string>
+    <string name="meteo_public_precip_possible">Possibili precipitazioni</string>
+    <string name="meteo_public_variable_precip">Tempo variabile con precipitazioni</string>
+    <string name="meteo_public_trace_possible">Possibili poche gocce</string>
+    <string name="meteo_public_trace_explanation">Il cielo resta la condizione principale. Sono possibili precipitazioni molto deboli.</string>
+    <string name="meteo_public_wet_disagreement_explanation">Il cielo rimane la condizione principale. I dati indicano anche un rischio di precipitazioni.</string>
+    <string name="meteo_public_variable_explanation">Durante la giornata possono alternarsi periodi asciutti e precipitazioni.</string>
+    <string name="meteo_public_type_explanation">I modelli prevedono precipitazioni, ma discordano sul tipo preciso.</string>
+    <string name="meteo_public_ambiguous_explanation">Sono possibili diverse evoluzioni del tempo.</string>
+    <string name="meteo_public_zero_amount_explanation">Sono possibili precipitazioni anche con accumulo centrale nullo.</string>
+    <string name="meteo_public_sky_explanation">I modelli discordano sulla nuvolosità.</string>
+    <string name="meteo_public_partial_explanation">Mancano alcuni dati per questo periodo.</string>
+    <string name="meteo_public_precip_probability">Probabilità di precipitazioni</string>
+    <string name="meteo_public_precip_amount">Quantità prevista</string>
+    <string name="meteo_home_scenario_trace_windows">Possibili tracce di precipitazioni: %1$s</string>
+    <string name="meteo_public_scenario_clear_between_rain">Schiarite tra le piogge</string>
+    <string name="meteo_public_variable_rain">Tempo variabile con pioggia</string>
+    <string name="meteo_condition_secondary_possible">Possibile anche: %1$s</string>
+
+    <!-- Public condition calculation explanation -->
+    <string name="meteo_condition_calculation_title">Come viene scelta questa condizione</string>
+    <string name="meteo_condition_calculation_source_title">Dati utilizzati</string>
+    <string name="meteo_condition_calculation_consensus">Le famiglie di modelli vengono bilanciate. Prima si distingue tra tempo asciutto e umido, poi si precisa lo stato del cielo o il tipo di precipitazione.</string>
+    <string name="meteo_condition_calculation_period_consensus">Le condizioni orarie vengono raggruppate nel periodo e confrontate tra famiglie di modelli tenendo conto della copertura temporale disponibile.</string>
+    <string name="meteo_condition_calculation_native">La condizione fornita dal modello per questa ora viene confrontata con le variabili disponibili, comprese le precipitazioni.</string>
+    <string name="meteo_condition_calculation_variables">La condizione è dedotta dalle variabili disponibili dello stesso modello, come nuvolosità, precipitazioni e temperatura.</string>
+    <string name="meteo_condition_calculation_hourly">Le condizioni orarie disponibili vengono raggruppate per identificare il tempo prevalente nel periodo.</string>
+    <string name="meteo_condition_calculation_daily_maximum">In assenza di una condizione oraria prevalente, si usa come riferimento il fenomeno giornaliero più intenso indicato dal modello. Non descrive necessariamente tutta la giornata.</string>
+
+    <string name="meteo_condition_calculation_votes_title">Distribuzione delle previsioni</string>
+    <string name="meteo_condition_calculation_dry">Senza precipitazioni</string>
+    <string name="meteo_condition_calculation_wet">Con precipitazioni</string>
+    <string name="meteo_condition_calculation_unresolved">Incerto o mancante</string>
+    <string name="meteo_condition_calculation_votes_note">Sostegno delle famiglie prima degli aggiustamenti del motore, incluse le tracce di precipitazione. Questa distribuzione non è la probabilità di precipitazioni.</string>
+    <string name="meteo_condition_calculation_reason_title">Perché questa scelta?</string>
+    <string name="meteo_condition_calculation_probable_reason">I voti non chiariscono se il tempo sarà asciutto o piovoso. Il rischio elevato e la quantità misurabile prevista favoriscono le precipitazioni.</string>
+    <string name="meteo_condition_calculation_sky_votes">Voti sul cielo</string>
+    <string name="meteo_condition_calculation_sky_majority">La maggioranza dei voti sul cielo sostiene la condizione scelta.</string>
+    <string name="meteo_condition_calculation_sky_departure">Nessuna categoria ha la maggioranza. La nuvolosità prevista aiuta a scegliere tra le categorie sostenute.</string>
+    <string name="meteo_condition_calculation_sky_interpolation">Nessuna categoria ha la maggioranza. La nuvolosità prevista indica uno stato intermedio tra le categorie sostenute.</string>
+    <string name="meteo_condition_calculation_sky_mode">Si sceglie la categoria del cielo più sostenuta.</string>
+    <string name="meteo_condition_calculation_sky_independent">Le indicazioni indipendenti sul cielo forniscono un contesto, non una seconda previsione.</string>
+    <string name="meteo_condition_calculation_cloud_value">Nuvolosità prevista: %1$s</string>
+    <string name="meteo_condition_calculation_sky_note">Quote dei voti disponibili sul cielo dopo la ponderazione, non probabilità di accuratezza.</string>
+    <string name="meteo_condition_calculation_zero">Nessun accumulo</string>
+    <string name="meteo_condition_calculation_trace">Tracce di precipitazioni</string>
+    <string name="meteo_condition_calculation_measurable">Precipitazioni misurabili</string>
+    <string name="meteo_condition_calculation_amount_note">Quote delle famiglie per quantità prevista, non probabilità di precipitazioni. Le tracce sono quantità positive fino a 0,1 mm all’ora.</string>
+    <string name="meteo_public_snow_possible">Possibile neve</string>
+    <string name="meteo_public_freezing_possible">Possibile pioggia gelata</string>
+    <string name="meteo_public_thunder_possible">Possibile temporale</string>
+    <string name="meteo_public_variable_sky_explanation">Le indicazioni sul cielo variano. Nessuna singola condizione descrive tutto il periodo.</string>
+
+    <!-- Persistent weather (issue #69) -->
+    <string name="meteo_persistent_weather_title">Notifiche meteo persistenti</string>
+    <string name="meteo_persistent_weather_channel_desc">Previsione locale silenziosa nell’area delle notifiche. Disattivabile in qualsiasi momento.</string>
+    <string name="meteo_persistent_weather_enable">Attiva notifica persistente</string>
+    <string name="meteo_persistent_weather_disable">Disattiva notifica persistente</string>
+    <string name="meteo_persistent_weather_cadence">Aggiornamento dalla cache ogni 15 min circa; Android può ritardarlo.</string>
+    <string name="meteo_persistent_weather_temperature_icon">Temperatura nella barra di stato</string>
+    <string name="meteo_persistent_weather_hourly">Prossime sei ore</string>
+    <string name="meteo_persistent_weather_convergence">Mostra convergenza</string>
+    <string name="meteo_persistent_weather_open">Vedi previsione</string>
+    <string name="meteo_persistent_weather_data_time">Dati del %1$s</string>
+    <string name="meteo_persistent_weather_no_data">Dati non disponibili</string>
+    <string name="meteo_persistent_weather_wind">Vento · %1$s</string>
+    <string name="meteo_persistent_weather_precip_short">Precip.</string>
+    <string name="meteo_persistent_weather_agreement_short">Accordo</string>
+    <string name="meteo_public_cloudy_snow_possible">Coperto, possibile neve</string>
+    <string name="meteo_public_rain_possible">Possibile pioggia</string>
+    <string name="meteo_public_variable_rain_possible">Cielo variabile, possibile pioggia</string>
+    <string name="meteo_home_scenario_timing_early">%1$s · soprattutto all’inizio</string>
+    <string name="meteo_home_scenario_timing_middle">%1$s · verso metà periodo</string>
+    <string name="meteo_home_scenario_timing_late">%1$s · soprattutto più tardi</string>
+    <string name="meteo_home_scenario_timing_throughout">%1$s · nel corso del periodo</string>
+    <string name="meteo_home_scenario_fog_windows">Possibile nebbia: %1$s</string>
+
+    <!-- Convergence explanation dashboard -->
+    <string name="meteo_explain_dimensions_available">%1$d/%2$d dimensioni calcolabili</string>
+    <string name="meteo_explain_dimensions">Accordo per dimensione</string>
+    <string name="meteo_explain_occurrence">Occorrenza delle precipitazioni</string>
+    <string name="meteo_explain_amount">Quantità di precipitazioni</string>
+    <string name="meteo_explain_wet_type">Tipo WMO umido massimo</string>
+    <string name="meteo_explain_missing" formatted="false">—: accordo non calcolabile, ad esempio con meno di due famiglie indipendenti. Non significa 0%.</string>
+    <string name="meteo_explain_models_families">%1$d modelli · %2$d famiglie</string>
+    <string name="meteo_explain_hourly">Accordo ora per ora</string>
+    <string name="meteo_explain_hourly_guide">Scorri orizzontalmente. Ogni cella indica l’accordo a un’ora locale. Il punteggio orario globale usa temperatura, occorrenza, vento e condizioni; quantità e nuvole sono complementari.</string>
+    <string name="meteo_explain_condition">Condizioni meteorologiche</string>
+    <string name="meteo_explain_native_pop">Probabilità massime native per modello</string>
+    <string name="meteo_explain_native_type_guide">Il codice WMO giornaliero rappresenta il fenomeno umido massimo del modello, non la condizione dominante del giorno. Contano solo i codici umidi.</string>
+    <string name="meteo_explain_coverage">Copertura: %1$s</string>
+    <string name="meteo_explain_sky">Accordo sul cielo</string>
+    <string name="meteo_explain_phase">Accordo sulla fase</string>
+    <string name="meteo_explain_other">Altri dati e dispersione</string>
+    <string name="meteo_explain_ranges_only">Gli intervalli min–max descrivono i valori disponibili, non un punteggio globale o un intervallo probabilistico. Ogni variabile ha una propria scala.</string>
+    <string name="meteo_explain_uv_history">Gli UV provengono da una previsione separata senza accordo tra modelli. La fiducia storica locale misura le prestazioni passate a un giorno, non l’accordo di questa giornata.</string>
+    <string name="meteo_convergence_intensity_dimension">Intensità (accumuli e raffiche): %1$d %%</string>
+    <string name="meteo_help_status_diagnostics">I cinque stati sono diagnosi tecniche. ✓ e ≈ non sono aggiunti alle icone meteo ordinarie. ≠ e ◔ possono indicare alternative o copertura parziale; una descrizione semplificata può sostituirli. — indica assenza di previsioni utilizzabili.</string>
+    <string name="meteo_help_calc_engines_title">Come i quattro motori calcolano il valore centrale</string>
+    <string name="meteo_help_calc_engines_body" formatted="false">I modelli affini condividono il peso: a parità di pesi locali, due modelli della stessa famiglia valgono insieme uno di un’altra famiglia. Multi-consenso parte dalla mediana ponderata, attenua i valori lontani e calcola la media ponderata.\n\nCalibrazione corregge alcuni bias di Tmax, vento massimo e pioggia a D+1…D+7 con almeno 14 campioni per profilo, copertura sufficiente e due famiglie calibrate. Scenari cerca due gruppi; quello dominante deve pesare almeno 55 %. Adattivo combina i motori secondo i dati. Se insufficienti, può tornare al multi-consenso. L’accordo usa i dati grezzi.</string>
+    <string name="meteo_help_calc_conditions_title">Come viene scelta l’icona meteo</string>
+    <string name="meteo_help_calc_conditions_body" formatted="false">Ogni modello è interpretato separatamente: codice WMO nativo o deduzione dai dati. Si valuta prima asciutto/umido, poi cielo o fase/tipo di precipitazione. Le famiglie condividono i pesi; alternative e copertura sono conservate. Giorno, notte e giornata intera usano la durata reale degli intervalli. Copertura sotto 75 % può dare diagnosi incompleta. Pericoli ed eventi secondari possono restare visibili con quantità centrale zero.</string>
+    <string name="meteo_help_calc_scores_title">Come si calcolano i punteggi</string>
+    <string name="meteo_help_calc_scores_body" formatted="false">La deviazione standard ponderata σ misura la dispersione dei valori grezzi. Servono due famiglie. Fino alla soglia a: 100 %; da b: 0 %; fra le due, arrotondato: 100 × (b − σ) / (b − a).\n\nSoglie a → b: temperatura e percepita 0,5 → 3 °C; vento e raffiche 2 → 12 km/h; nuvole orarie 10 → 50 punti percentuali; cumuli giornalieri 1 → 8 mm, orari 0,5 → 4 mm; occorrenza 5 → 30 punti. σ = 1,5 °C dà 60 %. Tipo WMO umido: quota ponderata del tipo dominante, esclusi cielo asciutto e nebbia. Globale giornaliero: media dei punteggi disponibili fra i sette (parte intera). Globale orario: media arrotondata di temperatura, occorrenza, vento e condizione; quantità e nuvole separate. Per l’occorrenza, σ si calcola sulle probabilità medie delle famiglie, non sui cumuli.</string>
+    <string name="meteo_help_calc_rain_title">Come si calcola la pioggia</string>
+    <string name="meteo_help_calc_rain_body" formatted="false">Rischio = media ponderata delle probabilità native; se mancano, 100 % oltre 0,1 mm, altrimenti 0 %. Il dato giornaliero nativo è il massimo fornito, non il prodotto dei rischi orari. Il motore può correggere il rischio con lo storico.\n\nQuantità se piove = centrale dei soli cumuli umidi; accordo quantità include tutti i cumuli noti, anche zero. Se il rischio non arrotondato raggiunge 50 %, centrale = quantità condizionale disponibile; altrimenti 0 mm (se le quantità sono note). Attesa = rischio × quantità condizionale. Esempio: 40 %, 10 mm → centrale 0 mm, attesa 4 mm. Tre famiglie con 40 % danno accordo di occorrenza 100 %, non probabilità di correttezza.</string>
+    <string name="meteo_help_calc_other_title">Come si calcolano le altre variabili</string>
+    <string name="meteo_help_calc_other_body" formatted="false">Percepita: valori orari, estremi per modello e motore senza calibrazione. Pressione: media giornaliera per modello, poi motore; umidità e rugiada: medie giornaliere poi mediana bilanciata per famiglia. Serve almeno metà delle ore locali valide.\n\nNuvole: media giornaliera per modello (almeno 75 % delle ore distribuite nella giornata) poi motore; gli strati si sovrappongono. Direzione vento: media circolare delle direzioni valide con vento non nullo (359° e 1° danno nord). CAPE: mediana oraria dei modelli, poi picco giornaliero; instabilità da sola non prevede temporali. UV: previsione separata senza consenso. Min–max non è una garanzia.</string>
+    <string name="meteo_help_calc_history_title">Come si calcola l’affidabilità storica</string>
+    <string name="meteo_help_calc_history_body" formatted="false">Confronto fra previsioni passate e riferimenti storici per Tmax, pioggia e vento massimo a D+1…D+7. Errore = previsione − riferimento; bias = media con segno; MAE = errore assoluto medio. Punteggio: accuratezza (42 %), bias (20 %), regolarità (16 %), vicinanza entro tolleranza (17 %) e copertura (5 %). Le prime tre diminuiscono esponenzialmente con errore, bias assoluto e deviazione standard. Minimo 14 campioni. Non misura l’accordo attuale.</string>
+    <string name="meteo_help_calc_sun_title">Come si aggrega la durata del sole</string>
+    <string name="meteo_help_calc_sun_body">Per intervallo: durata nativa, poi radiazione diretta, poi stima da nubi. Limitata alla parte diurna. Alba alle 7:40: tra 7 e 8 al massimo 20 minuti di sole. Mediana in ogni famiglia e fra famiglie; serve la maggioranza delle famiglie attese. Il totale somma gli intervalli diurni senza colmare lacune. I limiti riflettono ipotesi e famiglie, non un intervallo di confidenza.</string>
+    <string name="meteo_help_calc_evolution_title">Evoluzione, clima e dati marini</string>
+    <string name="meteo_help_calc_evolution_body" formatted="false">Evoluzione: stessi modelli e stessa data a circa 24, 48 e 72 ore di distanza. Mediana delle differenze per modello = revisione; almeno due modelli comuni. Una direzione richiede il 60 % dei modelli, con fasce stabili ±0,5 °C, ±1 mm o ±3 km/h.\n\nClima: circa dieci anni ERA5 per lo stesso giorno, non normale ufficiale trentennale. Anomalia termica = mediana degli estremi previsti meno riferimento; soglie indicative ±3 e ±5 °C.\n\nMare: livello marino da previsione separata. Picchi e minimi orari danno maree stimate; escursione 24 h = max − min. Non sono orari ufficiali per la navigazione.</string>
+    <string name="meteo_convergence_expand_hint">Tocca una scheda per mostrare o nascondere i dettagli. I valori principali restano visibili.</string>
+</resources>

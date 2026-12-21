@@ -25,9 +25,9 @@ internal fun NetworkDiagnosticsCopyButton(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val label = stringResource(R.string.network_diagnostics_copy)
-    val copied = stringResource(R.string.network_diagnostics_copied)
-    val copyFailed = stringResource(R.string.network_diagnostics_copy_failed)
+    val label = stringResource(R.string.meteo_network_diagnostics_copy)
+    val copied = stringResource(R.string.meteo_network_diagnostics_copied)
+    val copyFailed = stringResource(R.string.meteo_network_diagnostics_copy_failed)
     TextButton(
         modifier = modifier.testTag(TAG_COPY_NETWORK_DIAGNOSTICS),
         onClick = {

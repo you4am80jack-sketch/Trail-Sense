@@ -521,7 +521,7 @@ internal fun SettingsContent(
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = stringResource(R.string.model_metadata_explanation),
+                    text = stringResource(R.string.meteo_model_metadata_explanation),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -606,13 +606,13 @@ internal fun SettingsContent(
 
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    text = stringResource(R.string.network_diagnostics_title),
+                    text = stringResource(R.string.meteo_network_diagnostics_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = stringResource(R.string.network_diagnostics_description),
+                    text = stringResource(R.string.meteo_network_diagnostics_description),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -827,7 +827,7 @@ private fun CompactModelRow(
             Spacer(Modifier.height(2.dp))
             Text(
                 text = stringResource(
-                    R.string.model_metadata_provider_resolution,
+                    R.string.meteo_model_metadata_provider_resolution,
                     model.family.institutionName,
                     formatResolution(model.resolutionKm, units = units)
                 ),
@@ -836,7 +836,7 @@ private fun CompactModelRow(
             )
             Text(
                 text = stringResource(
-                    R.string.model_metadata_temporal,
+                    R.string.meteo_model_metadata_temporal,
                     nativeTimeStepLabel(model),
                     formatForecastHorizon(model.forecastHorizonHours),
                     model.updateFrequencyHours
@@ -857,17 +857,17 @@ private fun CompactModelRow(
 private fun nativeTimeStepLabel(model: WeatherModel): String = when {
     model.threeHourlyFromHour != null && model.sixHourlyFromHour != null ->
         stringResource(
-            R.string.model_step_hourly_three_six,
+            R.string.meteo_model_step_hourly_three_six,
             model.threeHourlyFromHour,
             model.sixHourlyFromHour
         )
     model.threeHourlyFromHour != null ->
-        stringResource(R.string.model_step_hourly_three, model.threeHourlyFromHour)
-    model.nativeStepMinutes == 15 -> stringResource(R.string.model_step_15_minutes)
-    model.nativeStepMinutes == 60 -> stringResource(R.string.model_step_1_hour)
-    model.nativeStepMinutes == 180 -> stringResource(R.string.model_step_3_hours)
-    model.nativeStepMinutes == 360 -> stringResource(R.string.model_step_6_hours)
-    else -> stringResource(R.string.model_step_minutes, model.nativeStepMinutes)
+        stringResource(R.string.meteo_model_step_hourly_three, model.threeHourlyFromHour)
+    model.nativeStepMinutes == 15 -> stringResource(R.string.meteo_model_step_15_minutes)
+    model.nativeStepMinutes == 60 -> stringResource(R.string.meteo_model_step_1_hour)
+    model.nativeStepMinutes == 180 -> stringResource(R.string.meteo_model_step_3_hours)
+    model.nativeStepMinutes == 360 -> stringResource(R.string.meteo_model_step_6_hours)
+    else -> stringResource(R.string.meteo_model_step_minutes, model.nativeStepMinutes)
 }
 
 /**

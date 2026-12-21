@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Couleur de fond de l'icône adaptive.
+         Échantillonnée sur le fond bleu du source v3 (image ChatGPT 27/06/2026 16:53).
+         Le foreground étant un PNG transparent (fond enlevé par color-key luminance),
+         le launcher background remplit toute la zone du mask sans transition visible. -->
+    
+</resources>

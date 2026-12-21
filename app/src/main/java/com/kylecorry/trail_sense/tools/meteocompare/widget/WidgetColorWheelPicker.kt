@@ -99,7 +99,7 @@ internal fun WidgetCustomColorButton(color: Int?, labelRes: Int, tag: String, on
                 Text(
                     text = color?.let {
                         formatWidgetHexColor(it)
-                    } ?: stringResource(R.string.widget_color_picker_hint),
+                    } ?: stringResource(R.string.meteo_widget_color_picker_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -216,14 +216,14 @@ internal fun WidgetColorWheelDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.widget_color_wheel_title)) },
+        title = { Text(stringResource(R.string.meteo_widget_color_wheel_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    stringResource(R.string.widget_color_wheel_hint),
+                    stringResource(R.string.meteo_widget_color_wheel_hint),
                     style = MaterialTheme.typography.bodySmall
                 )
                 Spacer(Modifier.height(12.dp))
@@ -275,7 +275,7 @@ internal fun WidgetColorWheelDialog(
                         style = Stroke(2.dp.toPx()))
                 }
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.widget_color_brightness),
+                Text(stringResource(R.string.meteo_widget_color_brightness),
                     style = MaterialTheme.typography.bodySmall)
                 Slider(
                     value = brightness,
@@ -308,12 +308,12 @@ internal fun WidgetColorWheelDialog(
                             }
                         }
                     },
-                    label = { Text(stringResource(R.string.widget_color_hex_label)) },
+                    label = { Text(stringResource(R.string.meteo_widget_color_hex_label)) },
                     placeholder = { Text("#RRGGBB") },
                     supportingText = {
                         Text(stringResource(
-                            if (hexIsValid) R.string.widget_color_hex_hint
-                            else R.string.widget_color_hex_invalid
+                            if (hexIsValid) R.string.meteo_widget_color_hex_hint
+                            else R.string.meteo_widget_color_hex_invalid
                         ))
                     },
                     isError = !hexIsValid,
@@ -337,7 +337,7 @@ internal fun WidgetColorWheelDialog(
                 enabled = hexIsValid,
                 modifier = Modifier.testTag(TAG_WIDGET_COLOR_APPLY)
             ) {
-                Text(stringResource(R.string.widget_color_apply))
+                Text(stringResource(R.string.meteo_widget_color_apply))
             }
         },
         dismissButton = {
