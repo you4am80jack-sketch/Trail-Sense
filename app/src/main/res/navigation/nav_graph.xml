@@ -872,5 +872,10 @@
             android:defaultValue=""
             app:argType="string" />
     </fragment>
+        <fragment
+        android:id="@+id/meteocompareFragment"
+        android:name="com.kylecorry.trail_sense.tools.meteocompare.ui.ToolMeteoCompareFragment"
+        android:label="MeteoCompareFragment"
+        tools:layout="@layout/fragment_tool_meteocompare" />
 
 </navigation>
