@@ -161,7 +161,7 @@ internal suspend fun Call.awaitBodyBytes(urlForError: String = request().url.toS
                         // reading/decompressing a body that the screen no longer needs.
                         if (!continuation.isActive) return
                         if (!it.isSuccessful) throw IOException("HTTP ${it.code} for $urlForError")
-                        val bytes = it.body.bytes()
+                        val bytes = it.body?.bytes() ?: throw IOException("Empty response")
                         if (continuation.isActive) continuation.resume(bytes)
                     }
                 } catch (error: Exception) {
