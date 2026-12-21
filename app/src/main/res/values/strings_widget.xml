@@ -19,4 +19,15 @@
     <string name="widget_color_orange">Orange</string>
     <string name="widget_color_red">Red</string>
     <string name="widget_color_purple">Purple</string>
+    <string name="widget_value_now">Maintenant</string>
+    <string name="widget_value_hour">Heure</string>
+    <string name="widget_value_next">Suivant</string>
+    <string name="widget_value_detail_consensus">Consensus</string>
+    <string name="widget_value_detail_range_consensus">Consensus</string>
+    <string name="widget_value_detail_range_models">Modèles</string>
+    <string name="widget_value_temperature_range">Température</string>
+    <string name="widget_value_wind_range">Vent</string>
+    <string name="widget_value_probability_range">Risque</string>
+    <string name="widget_value_precip_range">Pluie</string>
+    <string name="error_network_dns">Serveur introuvable</string>
 </resources>
