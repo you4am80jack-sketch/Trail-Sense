@@ -206,6 +206,8 @@ dependencies {
     implementation(libs.camera.view)
     implementation(libs.androidx.core.remoteviews)
     implementation(libs.androidx.exifinterface)
+    implementation("androidx.glance:glance:1.2.0")
+    implementation("androidx.glance:glance-appwidget:1.2.0")
 
     // Material
     implementation(libs.material)
