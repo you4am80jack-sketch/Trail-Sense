@@ -14,12 +14,19 @@ jobs:
         with:
           ref: Compose_teast
 
-      - name: Copy MeteoCompare code and strings
+      - name: Copy MeteoCompare code and resources
         run: |
           set -e
           git clone --depth 1 https://github.com/Pat0chat/meteocompare.git /tmp/meteo
           SRC=/tmp/meteo/app/src/main/java/com/meteocompare/app
-          ls "$SRC"
+          RES=/tmp/meteo/app/src/main/res
+          echo "===== res folders in MeteoCompare ====="
+          ls "$RES"
+          for d in "$RES"/*/; do echo "-- $d : $(ls "$d" | wc -l) files"; done
+          echo "===== AndroidManifest of MeteoCompare ====="
+          cat /tmp/meteo/app/src/main/AndroidManifest.xml || true
+          echo "===== buildConfigField lines ====="
+          grep -rn "buildConfigField\|METEOCOMPARE" /tmp/meteo/app/build.gradle* || echo "none found"
           DST=app/src/main/java/com/kylecorry/trail_sense/tools/meteocompare
           mkdir -p "$DST"
           FRAG="$DST/ui/ToolMeteoCompareFragment.kt"
@@ -29,48 +36,112 @@ jobs:
             if [ -d "$SRC/$d" ]; then cp -r "$SRC/$d" "$DST/"; else echo "MISSING: $d"; fi
           done
           [ -f /tmp/ToolMeteoCompareFragment.kt ] && cp /tmp/ToolMeteoCompareFragment.kt "$DST/ui/" || true
+          # Every res folder except values (handled below) and mipmap
+          # (that is their app icon, we do not want it).
+          # cp -n means an existing Trail Sense file is never overwritten.
+          for d in "$RES"/*/; do
+            name=$(basename "$d")
+            case "$name" in
+              values*|mipmap*) echo "skip $name"; continue ;;
+            esac
+            mkdir -p "app/src/main/res/$name"
+            cp -rn "$d"* "app/src/main/res/$name/" 2>/dev/null || true
+            echo "copied $name"
+          done
+          if [ -d /tmp/meteo/app/src/main/assets ]; then
+            mkdir -p app/src/main/assets
+            cp -rn /tmp/meteo/app/src/main/assets/* app/src/main/assets/ 2>/dev/null || true
+            echo "copied assets"
+          fi
           find "$DST" -name "*.kt" -exec sed -i \
             -e 's/com\.meteocompare\.app/com.kylecorry.trail_sense.tools.meteocompare/g' \
             -e 's/com\.meteocompare/com.kylecorry.trail_sense.tools.meteocompare/g' \
             -e 's/com\.kylecorry\.trail_sense\.tools\.meteocompare\.R\./com.kylecorry.trail_sense.R./g' \
             -e 's/com\.kylecorry\.trail_sense\.tools\.meteocompare\.BuildConfig/com.kylecorry.trail_sense.BuildConfig/g' \
             -e 's/import com\.kylecorry\.trail_sense\.tools\.meteocompare\.R$/import com.kylecorry.trail_sense.R/' \
+            -e 's/import com\.kylecorry\.trail_sense\.tools\.meteocompare\.MainActivity/import com.kylecorry.trail_sense.MainActivity/' \
+            -e 's/com\.kylecorry\.trail_sense\.tools\.meteocompare\.MainActivity/com.kylecorry.trail_sense.MainActivity/g' \
             {} +
           python3 - <<'PY'
           import os, re, glob
+          # Names Trail Sense already defines, per resource type.
+          # Anything with the same name must not be added again,
+          # or the build stops with "duplicate resource".
+          existing = {}
+          for p in glob.glob("app/src/main/res/values*/*.xml"):
+              if os.path.basename(p).startswith("meteocompare_"):
+                  continue
+              t = open(p, encoding="utf-8", errors="ignore").read()
+              for tag, name in re.findall(r'<([a-zA-Z-]+)[^>]*\bname="([A-Za-z0-9_]+)"', t):
+                  existing.setdefault(tag, set()).add(name)
+          print("existing Trail Sense value names:",
+                {k: len(v) for k, v in sorted(existing.items())})
           names = []
-          for src, out in [("strings.xml", "meteocompare_strings.xml"),
-                           ("plurals.xml", "meteocompare_plurals.xml"),
-                           ("arrays.xml", "meteocompare_arrays.xml")]:
-              p = f"/tmp/meteo/app/src/main/res/values/{src}"
-              if not os.path.exists(p):
-                  print("No", src); continue
-              text = open(p, encoding="utf-8").read()
-              found = re.findall(r'name="([A-Za-z0-9_]+)"', text)
-              names += found
-              text = re.sub(r'name="([A-Za-z0-9_]+)"', r'name="meteo_\1"', text)
-              text = re.sub(r'@(string|plurals|array)/([A-Za-z0-9_]+)', r'@\1/meteo_\2', text)
-              open(f"app/src/main/res/values/{out}", "w", encoding="utf-8").write(text)
-              print(out, len(found), "names")
+          for vdir in sorted(glob.glob("/tmp/meteo/app/src/main/res/values*")):
+              if not os.path.isdir(vdir):
+                  continue
+              outdir = "app/src/main/res/" + os.path.basename(vdir)
+              os.makedirs(outdir, exist_ok=True)
+              for p in sorted(glob.glob(vdir + "/*.xml")):
+                  base = os.path.basename(p)
+                  text = open(p, encoding="utf-8").read()
+                  # Drop non-string entries whose name already exists here.
+                  dropped = []
+                  def drop(m):
+                      tag, name = m.group(1), m.group(2)
+                      if tag in ("string", "plurals", "string-array"):
+                          return m.group(0)
+                      if name in existing.get(tag, set()):
+                          dropped.append(tag + "/" + name)
+                          return ""
+                      return m.group(0)
+                  text = re.sub(r'<([a-zA-Z-]+)[^>]*\bname="([A-Za-z0-9_]+)"[^>]*/>', drop, text)
+                  text = re.sub(r'<([a-zA-Z-]+)[^>]*\bname="([A-Za-z0-9_]+)"[^>]*>.*?</\1>',
+                                lambda m: drop(m) if m.group(0) else m.group(0),
+                                text, flags=re.S)
+                  if dropped:
+                      print(base, "dropped duplicates:", dropped)
+                  # Strings get the meteo_ prefix, everything else keeps
+                  # its name because the code uses it without a prefix.
+                  found = re.findall(r'<(?:string|plurals|string-array)[^>]*name="([A-Za-z0-9_]+)"', text)
+                  names += found
+                  for n in sorted(set(found), key=len, reverse=True):
+                      text = re.sub(r'name="' + n + r'"', 'name="meteo_' + n + '"', text)
+                      text = re.sub(r'@(string|plurals|array)/' + n + r'\b', r'@\1/meteo_' + n, text)
+                  print(os.path.basename(vdir), base, len(found), "strings")
+                  open(os.path.join(outdir, "meteocompare_" + base), "w", encoding="utf-8").write(text)
+          names = sorted(set(names), key=len, reverse=True)
+          print("total string names:", len(names))
           for kt in glob.glob("app/src/main/java/com/kylecorry/trail_sense/tools/meteocompare/**/*.kt", recursive=True):
               t = open(kt, encoding="utf-8").read()
-              for n in sorted(set(names), key=len, reverse=True):
+              for n in names:
                   t = re.sub(r'R\.(string|plurals|array)\.' + n + r'\b', r'R.\1.meteo_' + n, t)
               open(kt, "w", encoding="utf-8").write(t)
+          # Every copied xml may point at a string: layouts, widget
+          # provider files, menus, drawables.
+          for xml in glob.glob("app/src/main/res/**/*.xml", recursive=True):
+              if "/values" in xml:
+                  continue
+              t = open(xml, encoding="utf-8", errors="ignore").read()
+              orig = t
+              for n in names:
+                  t = re.sub(r'@(string|plurals|array)/' + n + r'\b', r'@\1/meteo_' + n, t)
+              if t != orig:
+                  open(xml, "w", encoding="utf-8").write(t)
+                  print("fixed string refs in", xml)
           PY
-          echo "--- Files copied ---"
-          find "$DST" -name "*.kt" | sort
-          echo "--- Old package name left? ---"
-          grep -rn "com.meteocompare" "$DST" || echo "None. Clean."
-          echo "--- BuildConfig used where? ---"
+          echo "===== notification layouts now present? ====="
+          ls app/src/main/res/layout/ | grep -i notif || echo "STILL NONE"
+          echo "===== BuildConfig used where? ====="
           grep -rn "BuildConfig" "$DST" || echo "Not used."
-          echo "--- Hilt annotations? ---"
-          grep -rn "HiltViewModel\|javax.inject" "$DST" | head -20 || echo "None."
-
+          echo "===== NetworkModule around line 222 ====="
+          sed -n '210,235p' "$DST/di/NetworkModule.kt" || true
+          echo "===== RadarRepository around line 164 ====="
+          sed -n '155,175p' "$DST/data/radar/RadarRepository.kt" || true
       - name: Commit
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add app/src/main/java/com/kylecorry/trail_sense/tools/meteocompare app/src/main/res/values/
-          git diff --cached --quiet || git commit -m "Sync MeteoCompare"
+          git add app/src/main/java/com/kylecorry/trail_sense/tools/meteocompare app/src/main/res/ app/src/main/assets/ || true
+          git diff --cached --quiet || git commit -m "Sync MeteoCompare code and resources"
           git push origin HEAD:Compose_teast
