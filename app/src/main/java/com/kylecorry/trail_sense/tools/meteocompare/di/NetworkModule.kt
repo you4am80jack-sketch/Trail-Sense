@@ -219,7 +219,7 @@ object NetworkModule {
         json: Json
     ): Retrofit =
         Retrofit.Builder()
-            .baseUrl(BuildConfig.METEOCOMPARE_BASE_URL)
+            .baseUrl("https://meteocompare.app/")
             .client(client)
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
