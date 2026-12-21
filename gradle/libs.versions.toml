@@ -11,6 +11,7 @@ androidXExifinterfaceVersion = "1.4.2"
 andromedaVersion = "25.2.1"
 cameraxVersion = "1.6.2"
 coreKtx = "1.19.1"
+coreSplashscreen = "1.2.0"
 appcompat = "1.8.0"
 constraintlayout = "2.2.2"
 detekt = "2.0.0-alpha.6"
@@ -88,6 +89,7 @@ camera-view = { module = "androidx.camera:camera-view", version.ref = "cameraxVe
 camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "cameraxVersion" }
 camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "cameraxVersion" }
 core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
 appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintlayout" }
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
