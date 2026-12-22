@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meteo_history_title">История</string>
+    <string name="meteo_history_past">Прошлое</string>
+    <string name="meteo_history_reference">Исторический эталон</string>
+    <string name="meteo_history_provisional">Предварительная оценка модели</string>
+    <string name="meteo_history_calibration">Эталон калибровки</string>
+    <string name="meteo_history_missing">Нет данных</string>
+    <string name="meteo_history_reference_explanation">Расчётный эталон, не измерение станции. Предварительные оценки исключены из расчёта ошибок.</string>
+    <string name="meteo_history_load">Загрузить / обновить</string>
+    <string name="meteo_history_verification">Проверка прогноза</string>
+    <string name="meteo_history_lead">Д+%1$d</string>
+    <string name="meteo_history_tmax">Макс. темп.</string>
+    <string name="meteo_history_rain">Осадки</string>
+    <string name="meteo_history_wind">Ветер</string>
+    <string name="meteo_history_fixed_lead">Ошибка = прогноз − эталон. Фиксированный шаг заблаговременности 24 ч на день (Previous Runs).</string>
+    <string name="meteo_history_no_pairs">Недостаточно пар прогноз/эталон.</string>
+    <string name="meteo_history_fetch_archived">Загрузить архив прогнозов</string>
+    <string name="meteo_history_local_evolution">Сохранённая динамика</string>
+    <string name="meteo_history_no_snapshots">Нет предыдущих снимков.</string>
+    <string name="meteo_history_engine_snapshots">Историческое сравнение четырёх движков</string>
+    <string name="meteo_history_no_engines">Нет общего снимка четырёх движков.</string>
+    <string name="meteo_history_statistics">Статистика точности</string>
+    <string name="meteo_history_days">%1$d дн.</string>
+    <string name="meteo_history_off">Выкл.</string>
+    <string name="meteo_history_bias">Смещение</string>
+    <string name="meteo_history_stats_explanation">MAE: средняя абсолютная ошибка (меньше = ближе). Смещение: средняя знаковая ошибка. Учитываются только сопоставимые дни.</string>
+    <string name="meteo_history_today">Сегодня</string>
+    <string name="meteo_history_predicted">Прогноз</string>
+    <string name="meteo_history_reference_short">Эталон</string>
+    <string name="meteo_history_fetch_window">Дополнить данные за %1$d дней</string>
+    <string name="meteo_history_tab_models">Модели</string>
+    <string name="meteo_history_tab_evolution">Динамика</string>
+    <string name="meteo_history_tab_statistics">Статистика</string>
+    <string name="meteo_history_lead_title">Заблаговременность прогноза</string>
+    <string name="meteo_history_mae">MAE</string>
+    <string name="meteo_history_coverage">%1$d / %2$d сопоставимых дней</string>
+    <string name="meteo_history_under">Занижение</string>
+    <string name="meteo_history_over">Завышение</string>
+    <string name="meteo_history_snapshot_count">Локальных снимков: %1$d</string>
+    <string name="meteo_history_gust_short">Порывы</string>
+    <string name="meteo_history_model_summary_hint">Сравнивайте полосы одной и той же величины. Нажмите на модель, чтобы увидеть значения и эталон.</string>
+    <string name="meteo_history_stats_summary_hint">Под каждой ошибкой: сопоставимые дни / период. Нажмите на модель, чтобы увидеть смещение.</string>
+    <string name="meteo_history_forecast">Прогноз</string>
+    <string name="meteo_history_review_short">Итоги</string>
+    <string name="meteo_history_mode_weather">История погоды</string>
+    <string name="meteo_history_mode_forecast">Прошлые прогнозы</string>
+    <string name="meteo_history_forecast_hint">Консенсус сохраняется локально до целевой даты. Хранится последний доступный прогноз; прошлые данные не восстанавливаются.</string>
+    <string name="meteo_history_snapshot_lead">Прогноз Д−%1$d</string>
+    <string name="meteo_history_snapshot_lead_short">Д−%1$d</string>
+    <string name="meteo_history_snapshot_missing_short">Нет в архиве</string>
+    <string name="meteo_history_snapshot_missing">Для этой даты нет сохранённого консенсуса. Регулярно открывайте сведения о городе, чтобы накопить историю.</string>
+    <string name="meteo_history_snapshot_captured">Сохранено %1$s</string>
+    <string name="meteo_history_snapshot_fetched">Данные получены %1$s</string>
+    <string name="meteo_history_snapshot_read_error">Не удалось прочитать сохранённые прогнозы.</string>
+    <string name="meteo_history_compare_cached">Сравнить с сохранёнными данными</string>
+    <string name="meteo_history_compare_missing">Нет сохранённых эталонных данных за эту дату. Откройте режим исторической погоды для загрузки.</string>
+    <string name="meteo_history_compare_error">Не удалось прочитать локальные эталонные данные.</string>
+    <string name="meteo_history_compare_delta">Разница = прогноз − эталон. Для предварительных оценок разница не рассчитывается.</string>
+    <string name="meteo_history_consensus_score">Сходимость</string>
+    <string name="meteo_history_weather_details">Подробности погоды</string>
+</resources>

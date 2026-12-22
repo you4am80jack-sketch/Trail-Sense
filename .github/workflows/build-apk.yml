@@ -12,8 +12,36 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: ./gradlew assembleDebug
+      - run: ./gradlew assembleDebug assembleRelease
+      - name: Sign release APK for installation
+        run: |
+          missing=()
+          [[ -n "$KEYSTORE_BASE64" ]] || missing+=("KEYSTORE_BASE64")
+          [[ -n "$KEYSTORE_PASSWORD" ]] || missing+=("KEYSTORE_PASSWORD")
+          [[ -n "$KEY_ALIAS" ]] || missing+=("KEY_ALIAS")
+          [[ -n "$KEY_PASSWORD" ]] || missing+=("KEY_PASSWORD")
+          if ((${#missing[@]})); then
+            printf 'Missing required GitHub Secret(s): %s\n' "${missing[*]}" >&2
+            exit 1
+          fi
+
+          KEYSTORE_DIR="$RUNNER_TEMP/trail-sense-signing"
+          mkdir -p "$KEYSTORE_DIR"
+          chmod 700 "$KEYSTORE_DIR"
+          KEYSTORE_PATH="$KEYSTORE_DIR/release.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          chmod 600 "$KEYSTORE_PATH"
+
+          APK=app/build/outputs/apk/release/app-release-unsigned.apk
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/apksigner sign --ks "$KEYSTORE_PATH" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out TrailSense-Release.apk "$APK"
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       - uses: actions/upload-artifact@v4
         with:
           name: Trail-Sense-with-weather
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            TrailSense-Release.apk

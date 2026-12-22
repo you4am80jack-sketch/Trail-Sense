@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meteo_history_title">Geçmiş</string>
+    <string name="meteo_history_past">Geçmiş gün</string>
+    <string name="meteo_history_reference">Tarihsel referans</string>
+    <string name="meteo_history_provisional">Geçici model tahmini</string>
+    <string name="meteo_history_calibration">Kalibrasyon referansı</string>
+    <string name="meteo_history_missing">Veri yok</string>
+    <string name="meteo_history_reference_explanation">Tahmini referans, istasyon ölçümü değil. Geçici tahminler hata hesabına katılmaz.</string>
+    <string name="meteo_history_load">Yükle / yenile</string>
+    <string name="meteo_history_verification">Tahmin doğrulaması</string>
+    <string name="meteo_history_lead">G+%1$d</string>
+    <string name="meteo_history_tmax">Maks. sıcaklık</string>
+    <string name="meteo_history_rain">Yağış</string>
+    <string name="meteo_history_wind">Rüzgâr</string>
+    <string name="meteo_history_fixed_lead">Hata = tahmin − referans. Her gün için sabit 24 saatlik vade (Previous Runs).</string>
+    <string name="meteo_history_no_pairs">Yeterli tahmin/referans çifti yok.</string>
+    <string name="meteo_history_fetch_archived">Arşiv tahminlerini yükle</string>
+    <string name="meteo_history_local_evolution">Kaydedilen yerel değişim</string>
+    <string name="meteo_history_no_snapshots">Önceki kayıt yok.</string>
+    <string name="meteo_history_engine_snapshots">Dört motorun geçmiş karşılaştırması</string>
+    <string name="meteo_history_no_engines">Dört motorun ortak kaydı yok.</string>
+    <string name="meteo_history_statistics">Doğruluk istatistikleri</string>
+    <string name="meteo_history_days">%1$d g</string>
+    <string name="meteo_history_off">Kapalı</string>
+    <string name="meteo_history_bias">Sapma</string>
+    <string name="meteo_history_stats_explanation">MAE: ortalama mutlak hata (küçük = daha yakın). Sapma: işaretli ortalama hata. Yalnızca karşılaştırılabilir günler sayılır.</string>
+    <string name="meteo_history_today">Bugün</string>
+    <string name="meteo_history_predicted">Tahmin</string>
+    <string name="meteo_history_reference_short">Ref.</string>
+    <string name="meteo_history_fetch_window">%1$d günlük verileri tamamla</string>
+    <string name="meteo_history_tab_models">Modeller</string>
+    <string name="meteo_history_tab_evolution">Değişim</string>
+    <string name="meteo_history_tab_statistics">İstatistikler</string>
+    <string name="meteo_history_lead_title">Tahmin vadesi</string>
+    <string name="meteo_history_mae">MAE</string>
+    <string name="meteo_history_coverage">%1$d / %2$d karşılaştırılabilir gün</string>
+    <string name="meteo_history_under">Düşük tahmin</string>
+    <string name="meteo_history_over">Yüksek tahmin</string>
+    <string name="meteo_history_snapshot_count">%1$d yerel anlık görüntü</string>
+    <string name="meteo_history_gust_short">Hamleler</string>
+    <string name="meteo_history_model_summary_hint">Aynı değişkene ait çubukları karşılaştırın. Değerleri ve referansı görmek için modele dokunun.</string>
+    <string name="meteo_history_stats_summary_hint">Her hatanın altında: karşılaştırılabilir günler / dönem. Sapmayı görmek için modele dokunun.</string>
+    <string name="meteo_history_forecast">Tahmin</string>
+    <string name="meteo_history_review_short">Özet</string>
+    <string name="meteo_history_mode_weather">Geçmiş hava durumu</string>
+    <string name="meteo_history_mode_forecast">Geçmiş tahminler</string>
+    <string name="meteo_history_forecast_hint">Uzlaşı hedef tarihten önce yerel olarak kaydedilir. Mevcut en son tahmin korunur; geçmiş veriler yeniden oluşturulmaz.</string>
+    <string name="meteo_history_snapshot_lead">Tahmin G−%1$d</string>
+    <string name="meteo_history_snapshot_lead_short">G−%1$d</string>
+    <string name="meteo_history_snapshot_missing_short">Arşivlenmedi</string>
+    <string name="meteo_history_snapshot_missing">Bu tarih için kayıtlı uzlaşı yok. Geçmişi oluşturmak için şehir ayrıntılarını düzenli olarak açın.</string>
+    <string name="meteo_history_snapshot_captured">Kaydedilme: %1$s</string>
+    <string name="meteo_history_snapshot_fetched">Veri alınma: %1$s</string>
+    <string name="meteo_history_snapshot_read_error">Kaydedilmiş tahminler okunamadı.</string>
+    <string name="meteo_history_compare_cached">Önbellekteki referansla karşılaştır</string>
+    <string name="meteo_history_compare_missing">Bu tarih için önbellekte referans yok. Almak için geçmiş hava durumu modunu açın.</string>
+    <string name="meteo_history_compare_error">Yerel referans okunamadı.</string>
+    <string name="meteo_history_compare_delta">Fark = tahmin − referans. Geçici tahminler için fark hesaplanmaz.</string>
+    <string name="meteo_history_consensus_score">Uyum</string>
+    <string name="meteo_history_weather_details">Hava durumu ayrıntıları</string>
+</resources>

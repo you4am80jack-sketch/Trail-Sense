@@ -3,8 +3,11 @@ import java.time.LocalDate
 plugins {
     id("com.android.application")
     id("com.google.devtools.ksp")
+    id("com.google.dagger.hilt.android") version "2.60.1"
     id("dev.detekt")
     id("kotlin-parcelize")
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -54,6 +57,7 @@ android {
         // Support for view binding
         viewBinding = true
         buildConfig = true
+        compose = true
     }
     buildTypes {
         // ------- RELEASES -------
@@ -133,7 +137,6 @@ android {
         }
     }
 
-
     lint {
         abortOnError = false
     }
@@ -160,11 +163,33 @@ dependencies {
     // Kotlin
     implementation(libs.kotlinx.coroutines.android)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation("androidx.datastore:datastore-preferences:1.1.7")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0")
+
+    // Compose
+        // Compose
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.activity.compose)
+    implementation("androidx.compose.material:material-icons-extended")
+    implementation("com.google.dagger:hilt-android:2.60.1")
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+    ksp("com.google.dagger:hilt-compiler:2.60.1")
+    implementation("androidx.navigation:navigation-compose:2.9.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.1")
 
     // AndroidX
     implementation(libs.constraintlayout)
     implementation(libs.appcompat)
     implementation(libs.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.documentfile)
     implementation(libs.gridlayout)
     implementation(libs.preference.ktx)
@@ -182,6 +207,8 @@ dependencies {
     implementation(libs.camera.view)
     implementation(libs.androidx.core.remoteviews)
     implementation(libs.androidx.exifinterface)
+    implementation("androidx.glance:glance:1.2.0")
+    implementation("androidx.glance:glance-appwidget:1.2.0")
 
     // Material
     implementation(libs.material)

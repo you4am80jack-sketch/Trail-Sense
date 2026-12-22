@@ -1,0 +1,198 @@
+package com.kylecorry.trail_sense.tools.meteocompare.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.kylecorry.trail_sense.R
+import com.kylecorry.trail_sense.tools.meteocompare.core.locale.forecastConditionLabelRes
+import com.kylecorry.trail_sense.tools.meteocompare.core.locale.weatherConditionLabelRes
+import com.kylecorry.trail_sense.tools.meteocompare.domain.model.WeatherCondition
+import com.kylecorry.trail_sense.tools.meteocompare.domain.util.ConditionDecision
+import com.kylecorry.trail_sense.tools.meteocompare.domain.util.ConditionStatus
+import com.kylecorry.trail_sense.tools.meteocompare.domain.util.ConditionVisualTreatment
+import com.kylecorry.trail_sense.tools.meteocompare.domain.util.conditionVisualTreatment
+import com.kylecorry.trail_sense.tools.meteocompare.domain.util.visibleConditionAlternatives
+
+/** Shared visual state for forecast icons; all surfaces open the same explanation. */
+@Composable
+internal fun ConditionStatusIcon(
+    condition: WeatherCondition?,
+    decision: ConditionDecision?,
+    modifier: Modifier = Modifier,
+    size: Dp = 28.dp,
+    isNight: Boolean = false,
+    tint: Color = Color.Unspecified,
+    solarSlotPhase: com.kylecorry.trail_sense.tools.meteocompare.domain.util.SolarSlotPhase? = null
+) {
+    val public = com.kylecorry.trail_sense.tools.meteocompare.domain.util.publicForecastCondition(condition, decision)
+    val displayCondition = public.condition
+    val secondary = public.secondaryCondition?.takeIf { it != displayCondition }
+    val treatment = conditionVisualTreatment(condition, decision)
+    val alternatives = visibleConditionAlternatives(decision)
+    val label = com.kylecorry.trail_sense.tools.meteocompare.core.locale.conditionScenarioSummaryRes(decision)?.let { stringResource(it) }
+    val conditionText = stringResource(forecastConditionLabelRes(condition, decision))
+    val alternativeText = if (treatment == ConditionVisualTreatment.ALTERNATIVES && alternatives.isNotEmpty()) {
+        val first = stringResource(weatherConditionLabelRes(alternatives[0]))
+        val second = if (alternatives.size >= 2) stringResource(weatherConditionLabelRes(alternatives[1]))
+                     else null
+        listOfNotNull(first, second).joinToString(" / ")
+    } else null
+    val transition = when (solarSlotPhase) {
+        com.kylecorry.trail_sense.tools.meteocompare.domain.util.SolarSlotPhase.SUNRISE_TRANSITION -> "↗" to R.string.meteo_solar_slot_sunrise
+        com.kylecorry.trail_sense.tools.meteocompare.domain.util.SolarSlotPhase.SUNSET_TRANSITION -> "↘" to R.string.meteo_solar_slot_sunset
+        com.kylecorry.trail_sense.tools.meteocompare.domain.util.SolarSlotPhase.BOTH_TRANSITIONS -> "↕" to R.string.meteo_solar_slot_both
+        else -> null
+    }
+    val transitionText = transition?.second?.let { stringResource(it) }
+    val secondaryText = secondary?.let { stringResource(R.string.meteo_condition_secondary_possible, stringResource(weatherConditionLabelRes(it))) }
+    val talkback = listOfNotNull(conditionText, secondaryText, alternativeText, label, transitionText).joinToString(" · ")
+    var showDetails by remember(condition, decision) { mutableStateOf(false) }
+
+    Box(
+        modifier = modifier
+            .size(size)
+            .clickable(role = Role.Button, onClick = { showDetails = true })
+            .semantics { contentDescription = talkback },
+        contentAlignment = Alignment.Center
+    ) {
+        when (treatment) {
+            ConditionVisualTreatment.ALTERNATIVES -> {
+                if (alternatives.size >= 2) {
+                    // Diagonal overlap gives each condition 76% of the full icon
+                    // size instead of two illegible 50%-width icons side by side.
+                    Box(modifier = Modifier.size(size)) {
+                        WeatherIconDecorative(alternatives[0],
+                            modifier = Modifier.align(Alignment.TopStart).testTag("condition_alternative_primary"),
+                            size = size * 0.76f, isNight = isNight)
+                        WeatherIconDecorative(alternatives[1],
+                            modifier = Modifier.align(Alignment.BottomEnd).testTag("condition_alternative_secondary"),
+                            size = size * 0.76f, isNight = isNight)
+                    }
+                } else if (alternatives.size == 1) {
+                    WeatherIconDecorative(alternatives[0], size = size * 0.78f, isNight = isNight)
+                } else {
+                    Text("≠", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold)
+                }
+                StatusMarker("≠", Modifier.align(Alignment.TopEnd))
+            }
+            ConditionVisualTreatment.NO_DATA -> Text("—", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            else -> {
+                if (displayCondition != null) {
+                    val displayTint = if (displayCondition == condition) tint else Color.Unspecified
+                    if (secondary == null) {
+                        WeatherIconDecorative(displayCondition, size = size, tint = displayTint, isNight = isNight)
+                    } else {
+                        // Reserve the bottom-end corner for the secondary badge;
+                        // the larger primary remains the visual anchor.
+                        Box(Modifier.align(Alignment.TopStart).size(size * 0.78f).testTag("condition_dominant_icon")) {
+                            WeatherIconDecorative(displayCondition, size = size * 0.78f,
+                                tint = displayTint, isNight = isNight)
+                        }
+                        SecondaryConditionBadge(secondary, size = size * 0.62f,
+                            modifier = Modifier.align(Alignment.BottomEnd).testTag("condition_secondary_badge"),
+                            isNight = isNight)
+                    }
+                } else {
+                    Text("—", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                when (treatment) {
+                    ConditionVisualTreatment.PARTIAL_MARKER -> StatusMarker("◔", Modifier.align(if (secondary == null) Alignment.BottomEnd else Alignment.TopEnd))
+                    else -> Unit
+                }
+            }
+        }
+        transition?.let { StatusMarker(it.first, Modifier.align(Alignment.BottomStart)) }
+    }
+    if (showDetails) {
+        ConditionExplanationDialog(condition, decision, isNight, onDismiss = { showDetails = false })
+    }
+}
+
+/** Secondary event is visually separated from the dominant weather, not an alternative vote. */
+@Composable
+internal fun SecondaryConditionBadge(
+    condition: WeatherCondition,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    isNight: Boolean = false
+) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier.size(size),
+        shape = CircleShape,
+        color = scheme.surfaceContainerHigh,
+        border = BorderStroke(1.dp, scheme.outline)
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            WeatherIconDecorative(condition, size = size * 0.86f, isNight = isNight)
+        }
+    }
+}
+
+@Composable
+private fun StatusMarker(value: String, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.background(MaterialTheme.colorScheme.surface, CircleShape).padding(horizontal = 1.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            value, fontSize = 11.sp, lineHeight = 11.sp, fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.tertiary
+        )
+    }
+}
+
+internal fun statusSymbol(status: ConditionStatus): String = when (status) {
+    ConditionStatus.RELIABLE -> "✓"
+    ConditionStatus.ESTIMATED -> "≈"
+    ConditionStatus.AMBIGUOUS -> "≠"
+    ConditionStatus.INCOMPLETE -> "◔"
+    ConditionStatus.UNAVAILABLE -> "—"
+}
+
+@Composable
+internal fun statusAccent(status: ConditionStatus): Color = when (status) {
+    ConditionStatus.RELIABLE -> MaterialTheme.colorScheme.primary
+    ConditionStatus.ESTIMATED -> MaterialTheme.colorScheme.secondary
+    ConditionStatus.AMBIGUOUS, ConditionStatus.INCOMPLETE -> MaterialTheme.colorScheme.tertiary
+    ConditionStatus.UNAVAILABLE -> MaterialTheme.colorScheme.onSurfaceVariant
+}
+
+internal fun statusLabelRes(status: ConditionStatus): Int = when (status) {
+    ConditionStatus.RELIABLE -> R.string.meteo_condition_status_reliable
+    ConditionStatus.ESTIMATED -> R.string.meteo_condition_status_estimated
+    ConditionStatus.AMBIGUOUS -> R.string.meteo_condition_status_ambiguous
+    ConditionStatus.INCOMPLETE -> R.string.meteo_condition_status_incomplete
+    ConditionStatus.UNAVAILABLE -> R.string.meteo_condition_status_unavailable
+}
+internal fun statusDescriptionRes(status: ConditionStatus): Int = when (status) {
+    ConditionStatus.RELIABLE -> R.string.meteo_condition_status_reliable_desc
+    ConditionStatus.ESTIMATED -> R.string.meteo_condition_status_estimated_desc
+    ConditionStatus.AMBIGUOUS -> R.string.meteo_condition_status_ambiguous_desc
+    ConditionStatus.INCOMPLETE -> R.string.meteo_condition_status_incomplete_desc
+    ConditionStatus.UNAVAILABLE -> R.string.meteo_condition_status_unavailable_desc
+}

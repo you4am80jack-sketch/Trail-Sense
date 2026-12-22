@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meteo_history_title">Historial</string>
+    <string name="meteo_history_past">Pasado</string>
+    <string name="meteo_history_reference">Referencia histórica</string>
+    <string name="meteo_history_provisional">Estimación reciente provisional</string>
+    <string name="meteo_history_calibration">Referencia de calibración</string>
+    <string name="meteo_history_missing">Datos no disponibles</string>
+    <string name="meteo_history_reference_explanation">Referencia estimada, no una medición de estación. Las estimaciones provisionales no se usan para calcular errores.</string>
+    <string name="meteo_history_load">Cargar / actualizar</string>
+    <string name="meteo_history_verification">Verificación del pronóstico</string>
+    <string name="meteo_history_lead">D+%1$d</string>
+    <string name="meteo_history_tmax">T. máx.</string>
+    <string name="meteo_history_rain">Lluvia</string>
+    <string name="meteo_history_wind">Viento</string>
+    <string name="meteo_history_fixed_lead">Error = pronóstico − referencia. Antelación fija de 24 h por día (Previous Runs).</string>
+    <string name="meteo_history_no_pairs">No hay suficientes pares pronóstico/referencia.</string>
+    <string name="meteo_history_fetch_archived">Cargar pronósticos archivados</string>
+    <string name="meteo_history_local_evolution">Evolución local registrada</string>
+    <string name="meteo_history_no_snapshots">No hay capturas anteriores.</string>
+    <string name="meteo_history_engine_snapshots">Comparación histórica de los cuatro motores</string>
+    <string name="meteo_history_no_engines">No hay una captura común de los cuatro motores.</string>
+    <string name="meteo_history_statistics">Estadísticas de precisión</string>
+    <string name="meteo_history_days">%1$d d</string>
+    <string name="meteo_history_off">No</string>
+    <string name="meteo_history_bias">Sesgo</string>
+    <string name="meteo_history_stats_explanation">MAE: error absoluto medio (menor = más cercano). Sesgo: error medio con signo. Solo cuentan los días comparables.</string>
+    <string name="meteo_history_today">Hoy</string>
+    <string name="meteo_history_predicted">Previsto</string>
+    <string name="meteo_history_reference_short">Ref.</string>
+    <string name="meteo_history_fetch_window">Completar datos de %1$d días</string>
+    <string name="meteo_history_tab_models">Modelos</string>
+    <string name="meteo_history_tab_evolution">Evolución</string>
+    <string name="meteo_history_tab_statistics">Estadísticas</string>
+    <string name="meteo_history_lead_title">Antelación del pronóstico</string>
+    <string name="meteo_history_mae">MAE</string>
+    <string name="meteo_history_coverage">%1$d / %2$d días comparables</string>
+    <string name="meteo_history_under">Subestimación</string>
+    <string name="meteo_history_over">Sobreestimación</string>
+    <string name="meteo_history_snapshot_count">%1$d capturas locales</string>
+    <string name="meteo_history_gust_short">Rachas</string>
+    <string name="meteo_history_model_summary_hint">Compara las barras de una misma variable. Toca un modelo para ver sus valores y su referencia.</string>
+    <string name="meteo_history_stats_summary_hint">Bajo cada error: días comparables / periodo. Toca un modelo para ver su sesgo.</string>
+    <string name="meteo_history_forecast">Previsión</string>
+    <string name="meteo_history_review_short">Balance</string>
+    <string name="meteo_history_mode_weather">Tiempo histórico</string>
+    <string name="meteo_history_mode_forecast">Pronósticos pasados</string>
+    <string name="meteo_history_forecast_hint">Consenso guardado localmente antes de la fecha objetivo. Se conserva el último pronóstico disponible; no se reconstruyen datos pasados.</string>
+    <string name="meteo_history_snapshot_lead">Pronóstico D−%1$d</string>
+    <string name="meteo_history_snapshot_lead_short">D−%1$d</string>
+    <string name="meteo_history_snapshot_missing_short">Sin archivar</string>
+    <string name="meteo_history_snapshot_missing">No hay consenso guardado para esta fecha. Abre regularmente los detalles de la ciudad para crear este historial.</string>
+    <string name="meteo_history_snapshot_captured">Guardado el %1$s</string>
+    <string name="meteo_history_snapshot_fetched">Datos obtenidos el %1$s</string>
+    <string name="meteo_history_snapshot_read_error">No se pueden leer los pronósticos guardados.</string>
+    <string name="meteo_history_compare_cached">Comparar con la referencia en caché</string>
+    <string name="meteo_history_compare_missing">No hay referencia en caché para esta fecha. Abre Tiempo histórico para recuperarla.</string>
+    <string name="meteo_history_compare_error">No se pudo leer la referencia local.</string>
+    <string name="meteo_history_compare_delta">Diferencia = previsión − referencia. No se calcula la diferencia para estimaciones provisionales.</string>
+    <string name="meteo_history_consensus_score">Convergencia</string>
+    <string name="meteo_history_weather_details">Detalles meteorológicos</string>
+</resources>

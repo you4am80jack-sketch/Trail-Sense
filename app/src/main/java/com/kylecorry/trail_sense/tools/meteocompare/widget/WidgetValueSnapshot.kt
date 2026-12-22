@@ -1,0 +1,324 @@
+package com.kylecorry.trail_sense.tools.meteocompare.widget
+
+import com.kylecorry.trail_sense.tools.meteocompare.core.units.WeatherUnits
+
+import com.kylecorry.trail_sense.tools.meteocompare.core.units.weatherString
+
+import android.content.Context
+import com.kylecorry.trail_sense.R
+import com.kylecorry.trail_sense.tools.meteocompare.core.util.resolveZoneOrUtc
+import com.kylecorry.trail_sense.tools.meteocompare.domain.model.CityForecast
+import com.kylecorry.trail_sense.tools.meteocompare.domain.model.ForecastEngineContext
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.DisplayMode
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.DivergenceReason
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.ForecastInsight
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.ForecastInsightKind
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.ForecastInsightLevel
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.ForecastMetric
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.OverviewTimeline
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.SimplifiedTimelinePoint
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.buildForecastInsights
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.buildOverviewTimeline
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.disagreementTitleRes
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.likelyPrecipitationTitleRes
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.temperatureChangeTitleRes
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.weatherChangeTitleRes
+import com.kylecorry.trail_sense.tools.meteocompare.ui.citydetail.windEventTitleRes
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlin.math.abs
+
+internal enum class WidgetInsightIcon {
+    RAIN,
+    WIND,
+    TEMPERATURE,
+    WEATHER,
+    UNCERTAINTY,
+    STABLE
+}
+
+internal data class WidgetKeyInsight(
+    val title: String,
+    val detail: String?,
+    val timeLabel: String?,
+    val level: ForecastInsightLevel,
+    val icon: WidgetInsightIcon
+)
+
+internal enum class WidgetMetricType {
+    TEMPERATURE,
+    PRECIPITATION,
+    WIND
+}
+
+internal data class WidgetMetricSnapshot(
+    val type: WidgetMetricType,
+    val consensusPercent: Int?,
+    val divergent: Boolean
+)
+
+internal data class WidgetComparisonSnapshot(
+    val atLabel: String,
+    val overallConsensusPercent: Int?,
+    val metrics: List<WidgetMetricSnapshot>
+)
+
+internal data class WidgetValueSnapshot(
+    val keyInsight: WidgetKeyInsight?,
+    val comparison: WidgetComparisonSnapshot?
+)
+
+/**
+ * Construit le signal éditorial et ses indicateurs compacts depuis la même
+ * chaîne d'agrégation que CityDetail : points multi-modèles -> événements -> insights.
+ */
+internal fun buildWidgetValueSnapshot(
+    context: Context,
+    forecast: CityForecast,
+    now: Instant = Instant.now(),
+    engineContext: ForecastEngineContext = ForecastEngineContext.DEFAULT,
+    units: WeatherUnits = WeatherUnits()
+): WidgetValueSnapshot {
+    val overview = buildOverviewTimeline(forecast, now, engineContext)
+    val insights = buildForecastInsights(overview)
+    val comparisonPoint = overview.analysisPoints.firstOrNull { it.hasMultiModelEvidence }
+        ?: overview.analysisPoints.firstOrNull()
+    val comparison = comparisonPoint?.toWidgetComparisonSnapshot(context, overview, now)
+    val keyInsight = selectWidgetKeyInsight(insights)?.toWidgetKeyInsight(context, overview, units = units)
+        ?: comparison?.let { snapshot ->
+            WidgetKeyInsight(
+                title = context.getString(R.string.meteo_forecast_insight_title_stable_compact),
+                detail = snapshot.overallConsensusPercent?.let { percent ->
+                    context.getString(R.string.meteo_widget_value_detail_consensus, percent)
+                } ?: context.getString(R.string.meteo_forecast_insight_detail_stable_compact),
+                timeLabel = snapshot.atLabel,
+                level = ForecastInsightLevel.POSITIVE,
+                icon = WidgetInsightIcon.STABLE
+            )
+        }
+    return WidgetValueSnapshot(
+        keyInsight = keyInsight,
+        comparison = comparison
+    )
+}
+
+/** Le widget met en avant l'impact, pas la simple proximité temporelle. */
+internal fun selectWidgetKeyInsight(insights: List<ForecastInsight>): ForecastInsight? =
+    insights.maxWithOrNull(
+        compareBy<ForecastInsight> { widgetInsightLevelWeight(it.level) }
+            .thenBy(ForecastInsight::priority)
+            .thenByDescending { insightInstantKey(it) }
+    )
+
+private fun widgetInsightLevelWeight(level: ForecastInsightLevel): Int = when (level) {
+    ForecastInsightLevel.ALERT -> 4
+    ForecastInsightLevel.WATCH -> 3
+    ForecastInsightLevel.INFO -> 2
+    ForecastInsightLevel.POSITIVE -> 1
+}
+
+private fun insightInstantKey(insight: ForecastInsight): Long =
+    insight.point?.instant?.toEpochMilli()
+        ?: insight.point?.date?.toEpochDay()
+        ?: Long.MAX_VALUE
+
+private fun ForecastInsight.toWidgetKeyInsight(
+    context: Context,
+    overview: OverviewTimeline,
+    units: WeatherUnits
+): WidgetKeyInsight {
+    val evidence = event?.evidence
+    val consensus = evidence?.consensus?.percent
+    val range = widgetEvidenceRange(context, this, units = units)
+    val models = evidence?.contributingModelCount?.takeIf { it > 0 }
+    val detail = when {
+        range != null && consensus != null -> context.getString(
+            R.string.meteo_widget_value_detail_range_consensus,
+            range,
+            consensus
+        )
+        range != null && models != null -> context.resources.getQuantityString(
+            R.plurals.meteo_widget_value_detail_range_models,
+            models,
+            range,
+            models
+        )
+        consensus != null -> context.getString(
+            R.string.meteo_widget_value_detail_consensus,
+            consensus
+        )
+        kind == ForecastInsightKind.HIGH_AGREEMENT ->
+            context.getString(R.string.meteo_forecast_insight_detail_stable_compact)
+        else -> null
+    }
+
+    return WidgetKeyInsight(
+        title = widgetInsightTitle(context, this),
+        detail = detail,
+        timeLabel = widgetInsightTimeLabel(context, this, overview),
+        level = level,
+        icon = when (kind) {
+            ForecastInsightKind.RAIN_LIKELY,
+            ForecastInsightKind.RAIN_UNCERTAIN -> WidgetInsightIcon.RAIN
+            ForecastInsightKind.WIND_EVENT -> WidgetInsightIcon.WIND
+            ForecastInsightKind.TEMPERATURE_CHANGE -> WidgetInsightIcon.TEMPERATURE
+            ForecastInsightKind.WEATHER_CHANGE -> WidgetInsightIcon.WEATHER
+            ForecastInsightKind.DISAGREEMENT -> WidgetInsightIcon.UNCERTAINTY
+            ForecastInsightKind.HIGH_AGREEMENT -> WidgetInsightIcon.STABLE
+        }
+    )
+}
+
+private fun widgetInsightTitle(context: Context, insight: ForecastInsight): String = when (insight.kind) {
+    ForecastInsightKind.HIGH_AGREEMENT ->
+        context.getString(R.string.meteo_forecast_insight_title_stable_compact)
+    ForecastInsightKind.DISAGREEMENT -> context.getString(disagreementTitleRes(insight.divergenceReasons))
+    ForecastInsightKind.RAIN_LIKELY -> context.getString(likelyPrecipitationTitleRes(insight))
+    ForecastInsightKind.RAIN_UNCERTAIN ->
+        context.getString(R.string.meteo_forecast_insight_title_rain_uncertain)
+    ForecastInsightKind.WIND_EVENT -> context.getString(windEventTitleRes(insight))
+    ForecastInsightKind.TEMPERATURE_CHANGE -> context.getString(temperatureChangeTitleRes(insight))
+    ForecastInsightKind.WEATHER_CHANGE -> context.getString(weatherChangeTitleRes(insight))
+}
+
+private fun widgetEvidenceRange(context: Context, insight: ForecastInsight, units: WeatherUnits): String? {
+    val evidence = insight.event?.evidence ?: return null
+    val min = evidence.minimumValue
+    val max = evidence.maximumValue
+    return when (evidence.metric) {
+        ForecastMetric.TEMPERATURE -> if (min != null && max != null) {
+            weatherString(context.resources, units,
+                R.string.meteo_widget_value_temperature_range,
+                min,
+                max
+            )
+        } else null
+        ForecastMetric.WIND -> if (min != null && max != null) {
+            weatherString(context.resources, units,
+                R.string.meteo_widget_value_wind_range,
+                min,
+                max
+            )
+        } else null
+        ForecastMetric.PRECIPITATION -> {
+            val pMin = evidence.probabilityMinimum
+            val pMax = evidence.probabilityMaximum
+            when {
+                pMin != null && pMax != null -> context.getString(
+                    R.string.meteo_widget_value_probability_range,
+                    pMin,
+                    pMax
+                )
+                min != null && max != null -> weatherString(context.resources, units,
+                    R.string.meteo_widget_value_precip_range,
+                    min,
+                    max
+                )
+                else -> null
+            }
+        }
+        ForecastMetric.CONDITION,
+        null -> null
+    }
+}
+
+private fun widgetInsightTimeLabel(
+    context: Context,
+    insight: ForecastInsight,
+    overview: OverviewTimeline
+): String? {
+    val point = insight.point ?: return null
+    return when (overview.mode) {
+        DisplayMode.HOURLY -> {
+            val instant = point.instant ?: return null
+            val zone = resolveWidgetZone(overview.timezone)
+            context.getString(R.string.meteo_widget_value_hour, instant.atZone(zone).hour)
+        }
+        DisplayMode.DAILY -> {
+            val date = point.date ?: return null
+            val formatter = DateTimeFormatter.ofPattern("EEE d", currentLocale(context))
+            date.format(formatter).replaceFirstChar { char ->
+                if (char.isLowerCase()) char.titlecase(currentLocale(context)) else char.toString()
+            }
+        }
+    }
+}
+
+private fun SimplifiedTimelinePoint.toWidgetComparisonSnapshot(
+    context: Context,
+    overview: OverviewTimeline,
+    now: Instant
+): WidgetComparisonSnapshot {
+    val metrics = buildList {
+        if (temperatureC != null || tempMaxC != null) {
+            val consensus = consensusFor(ForecastMetric.TEMPERATURE)
+            add(
+                WidgetMetricSnapshot(
+                    type = WidgetMetricType.TEMPERATURE,
+                    consensusPercent = consensus?.percent,
+                    divergent = consensus?.isDivergent == true ||
+                        DivergenceReason.TEMPERATURE in divergenceReasons
+                )
+            )
+        }
+
+        if (precipitationPercent != null || precipitationMm != null) {
+            val consensus = consensusFor(ForecastMetric.PRECIPITATION)
+            add(
+                WidgetMetricSnapshot(
+                    type = WidgetMetricType.PRECIPITATION,
+                    consensusPercent = consensus?.percent,
+                    divergent = consensus?.isDivergent == true ||
+                        DivergenceReason.PRECIPITATION in divergenceReasons
+                )
+            )
+        }
+
+        if (windKmh != null) {
+            val consensus = consensusFor(ForecastMetric.WIND)
+            add(
+                WidgetMetricSnapshot(
+                    type = WidgetMetricType.WIND,
+                    consensusPercent = consensus?.percent,
+                    divergent = consensus?.isDivergent == true ||
+                        DivergenceReason.WIND in divergenceReasons
+                )
+            )
+        }
+    }
+
+    return WidgetComparisonSnapshot(
+        atLabel = comparisonTimeLabel(context, overview, this, now),
+        overallConsensusPercent = consensusPercent,
+        metrics = metrics
+    )
+}
+
+private fun comparisonTimeLabel(
+    context: Context,
+    overview: OverviewTimeline,
+    point: SimplifiedTimelinePoint,
+    now: Instant
+): String = when (overview.mode) {
+    DisplayMode.HOURLY -> {
+        val instant = point.instant
+        if (instant != null && abs(instant.toEpochMilli() - now.toEpochMilli()) <= 90 * 60 * 1000L) {
+            context.getString(R.string.meteo_widget_value_now)
+        } else if (instant != null) {
+            val hour = instant.atZone(resolveWidgetZone(overview.timezone)).hour
+            context.getString(R.string.meteo_widget_value_hour, hour)
+        } else {
+            context.getString(R.string.meteo_widget_value_next)
+        }
+    }
+    DisplayMode.DAILY -> point.date?.format(
+        DateTimeFormatter.ofPattern("EEE d", currentLocale(context))
+    ) ?: context.getString(R.string.meteo_widget_value_next)
+}
+
+private fun resolveWidgetZone(timezone: String?): ZoneId = resolveZoneOrUtc(timezone)
+
+private fun currentLocale(context: Context): Locale =
+    context.resources.configuration.locales[0]

@@ -530,6 +530,68 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/app_widget_map_info" />
         </receiver>
+                <!-- MeteoCompare -->
+        <receiver
+            android:name="com.kylecorry.trail_sense.tools.meteocompare.notification.PersistentWeatherReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.kylecorry.trail_sense.tools.meteocompare.notification.WeatherNotificationAlarmReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.kylecorry.trail_sense.tools.meteocompare.widget.WidgetRefreshRepairReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name="com.kylecorry.trail_sense.tools.meteocompare.widget.MeteoWeatherWidgetReceiver"
+            android:exported="true"
+            android:label="MeteoCompare Weather">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/meteocompare_widget_info_weather" />
+        </receiver>
+
+        <receiver
+            android:name="com.kylecorry.trail_sense.tools.meteocompare.widget.MeteoInsightWidgetReceiver"
+            android:exported="true"
+            android:label="MeteoCompare Insight">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/meteocompare_widget_info_insight" />
+        </receiver>
+
+        <activity
+            android:name="com.kylecorry.trail_sense.tools.meteocompare.widget.WidgetLocationRefreshActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+
+        <activity
+            android:name="com.kylecorry.trail_sense.tools.meteocompare.widget.MeteoWidgetConfigActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AppTheme"
+            android:label="MeteoCompare Widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>
