@@ -11,9 +11,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.shared.extensions.TrailSenseReactiveFragment
 import com.kylecorry.trail_sense.tools.meteocompare.ui.navigation.AppNavHost
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class ToolMeteoCompareFragment :
     TrailSenseReactiveFragment(R.layout.fragment_tool_meteocompare) {
 
